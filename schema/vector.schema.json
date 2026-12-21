@@ -389,6 +389,10 @@
         "result": {
           "$ref": "#/$defs/payload",
           "description": "The full result record, including valid and disposition"
+        },
+        "contested": {
+          "type": "boolean",
+          "description": "Whether the call is contested (EFF-30). Omitted means not compared."
         }
       }
     },

@@ -31,6 +31,6 @@ Out of scope: anything outside protocol version 0.1 ([spec scope](../spec/README
 
 All of these, then a maintainer go-ahead:
 
-1. Specification 0.1.0 approved (no longer a draft), with ND-1 to ND-5 decided.
+1. Specification 0.1.0 approved (no longer a draft), with no normative decision open.
 2. The initial vector batch approved under blind review.
 3. A Go harness (planned as D4, not yet authorized) runs the same vectors against the Go runtime, so both implementations are measured by the same suite.

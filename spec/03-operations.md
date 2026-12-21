@@ -6,7 +6,7 @@ These are the externally visible operations of version 0.1. An operation either 
 
 **[OP-CREATE-1]** `create(profile, programs, runs, grants, routes)` makes a new store with a fresh namespace ([STATE-1]), the given profile, owner epoch 1, the given programs, one run per subject with its program and initial projection, the capability grants, and, if the profile has `peer_settlement`, the routes ([STATE-18]). The creating process is its owner.
 
-**[OP-CREATE-2]** Create fails with `invalid` if any program is not well formed ([PROG-4]), if an initial projection's status is not `open`, its program counter is not an index into the program, or a run names a program that is not provided. It fails with `version` if the profile names a protocol version or feature the implementation does not support. A failed create leaves no store.
+**[OP-CREATE-2]** Create fails with `invalid` if any program is not well formed ([PROG-4]), if an initial projection's status is not `open`, its program counter is not an index into the program, or a run names a program that is not provided, or if a program, an initial projection's data or an identifier in the arguments is over a protocol object limit ([ENC-22], [ENC-25]). It fails with `version` if the profile names a protocol version or feature the implementation does not support. A failed create leaves no store.
 
 ## Open
 
@@ -38,7 +38,7 @@ These are the externally visible operations of version 0.1. An operation either 
 
 **[OP-ADMIT-5]** If an accepted admission would record an observation whose identity already exists with different content, admit fails with `conflict` and records nothing.
 
-**[OP-ADMIT-6]** Admit fails with `invalid` if `transport_id`, `logical_id` or `target` is empty or any argument is not a valid value of its type.
+**[OP-ADMIT-6]** Admit fails with `invalid` if `transport_id`, `logical_id` or `target` is empty, any argument is not a valid value of its type, or any argument is over a protocol object limit ([ENC-22], [ENC-24]).
 
 **[OP-ADMIT-7]** Admit applies its checks in this order, and the first that applies decides: `invalid` ([OP-ADMIT-6]); `fenced`, if a fence is recorded under the transport identity; the recorded result or `conflict` ([OP-ADMIT-3]); `conflict` under [OP-ADMIT-5]; then the refusal reasons of [OP-ADMIT-1].
 
@@ -71,7 +71,7 @@ These are the externally visible operations of version 0.1. An operation either 
 
 ## Adopt
 
-**[OP-ADOPT-1]** `adopt(call, statement)` resolves one unknown call from a peer's settlement statement ([EFF-24]), as described in [EFF-19] to [EFF-27]. It fails with `precondition` when the store's profile lacks `peer_settlement` or the call is not in a state [EFF-19] allows, with `invalid` when the statement is not applicable to the call ([EFF-25]), and with `conflict` as described in [EFF-22].
+**[OP-ADOPT-1]** `adopt(call, statement)` resolves one unknown call from a peer's settlement statement ([EFF-24]), as described in [EFF-19] to [EFF-27]. It fails with `precondition` when the store's profile lacks `peer_settlement` or the call is not in a state [EFF-19] allows, with `invalid` when the statement is not internally consistent ([EFF-29]) or not applicable to the call ([EFF-25]), and with `conflict` as described in [EFF-22].
 
 ## Replay
 
@@ -85,7 +85,7 @@ These are the externally visible operations of version 0.1. An operation either 
 
 - each run: identity, status, program counter, data, sequence, and *waiting*: for an open run whose instruction is `receive` or `await`, that instruction's kind and what it waits for, otherwise none;
 - each observation: identity, run, kind, obligation, operation, payload, and whether it is pending or consumed and by which entry;
-- each call: intent identity, effect, capability, payload, state ([EFF-1]), the owner epoch of its dispatch record if any, its settlement and result record if any, and a release's reason;
+- each call: intent identity, effect, capability, payload, state ([EFF-1]), the owner epoch of its dispatch record if any, its settlement and result record if any, a release's reason, the statement an adoption recorded ([EFF-27]), whether the call is *contested* ([EFF-30]) and the conflicting statements retained for it;
 - each admission: transport identity, result (`accepted`, `refused` or `fenced`) and, for a refusal, the reason;
 - each admission's and settlement's commit position ([STATE-19]);
 - the owner epoch, the profile and the routes.

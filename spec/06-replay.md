@@ -18,13 +18,16 @@ Replay verifies that a store's recorded state is one the protocol could have pro
 
 **[REPLAY-7]** Every retained program MUST be well formed ([PROG-4]) and its identity MUST equal the identity computed from its encoding ([08](08-encoding.md#program-identity)). A store whose profile or program semantics names a version the implementation does not support fails with `version`, not `corrupt`.
 
-**[REPLAY-8]** A replay that finds nothing wrong returns `accepted` and a *report*: for each run, its identity, status, sequence and the program identity ([ENC-11]); the number of observations, consumed and pending; and the number of calls in each state. A vector compares the report field by field.
+**[REPLAY-8]** A replay that finds nothing wrong returns `accepted` and a *report*: for each run, its identity, status, sequence and the program identity ([ENC-11]); the number of observations, consumed and pending; the number of calls in each state; and the number of *contested* calls ([EFF-30]). A report that omits the contested count means zero. A vector compares the report field by field.
 
 **[REPLAY-9]** *Integrity of committed state.* Replay MUST detect a modification of any committed observation, whether or not an entry has consumed it, and of any other committed record, whether or not re-execution reads it. Detection must not depend on whether the record lies on an execution path. To make this possible, every store keeps an *integrity record*: for each commit in commit-position order, a digest of exactly what the commit recorded, chained to the digest before it. Its *head* is the digest of the last commit. The form of the digests and chain is implementation-defined in version 0.1 (a future store profile fixes it); its coverage is not: it covers every record of [PERSIST-1].
 
 **[REPLAY-10]** *Order.* Replay checks that commit positions run without gaps, that each history entry at `receive` consumed, among the input observations eligible for that `receive` and pending when the entry was committed (admitted at a lower commit position and not yet consumed), the one with the lowest commit position ([OP-RUN-3]). A violation is `corrupt`.
 
 **[REPLAY-11]** *Trust anchors.* `replay(store, anchor)` MAY be given an *anchor*: a commit position and an integrity head that the caller obtained earlier from this implementation and kept outside the store. With an anchor, replay additionally fails with `corrupt` unless the store's integrity record at that position has that head.
+
+
+**[REPLAY-13]** *Limits.* Replay checks every committed object against the protocol object limits of the protocol version named by the store's profile ([ENC-27]), applied as [ENC-25] applies them when the object enters (a result record, which is derived, is not checked against the payload or field limit); an object over them could not have been committed by a conforming implementation and is `corrupt`. Replay never checks a committed object against another version's limits or against a deployment quota. A verifier whose own quotas are too small for the store fails with `resource_exhausted` ([ENC-15]).
 
 ## Threat model
 

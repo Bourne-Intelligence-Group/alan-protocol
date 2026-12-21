@@ -37,7 +37,7 @@ A call settled by decision is never dispatched, and the external world sees noth
 | World answer | Result record |
 | --- | --- |
 | Output payload that satisfies the effect's output schema | valid true, disposition `validated`, the payload's fields |
-| Output payload that does not satisfy the output schema | valid false, disposition `schema_invalid` |
+| Output payload that does not satisfy the output schema, or that is over the payload limit or the depth limit ([ENC-22]) | valid false, disposition `schema_invalid` |
 | A known failure with disposition *d*, where *d* is a nonempty string of at most 128 bytes and not a reserved disposition ([EFF-8]) | valid false, disposition *d* |
 | A known failure whose disposition is empty, longer than 128 bytes, or reserved | valid false, disposition `protocol_invalid` |
 | *Cannot tell*: the world cannot say whether the call was applied | No result. The call becomes `unknown`. |
@@ -102,6 +102,8 @@ Peer settlement resolves an unknown call from a statement by the peer store that
 | `payload` | For `admitted`, the admission's payload |
 | `attempt` | For `admitted`, the attempt epoch the admission recorded; absent if it recorded none, in which case [EFF-25] rejects the statement |
 
+Which fields a statement must and must not carry for each answer is fixed by [EFF-29].
+
 **[EFF-25]** *Applicability.* A statement applies to a call only when all of these hold. A statement that fails any of them is rejected with `invalid`, and adopt records nothing.
 
 1. *Key.* `key` equals the call's external key ([EFF-17]). This binds the statement to this store's namespace and to the call's intent identity.
@@ -112,16 +114,71 @@ Peer settlement resolves an unknown call from a statement by the peer store that
 
 **[EFF-26]** *Authenticity.* The store MUST have evidence that the statement was made by the store named in `issuer`. How it obtains that evidence (a call made in the same trusted process, an authenticated channel, a signature) is outside version 0.1 and is not part of conformance. Authenticity is necessary but not sufficient: an authentic statement that fails [EFF-25] is rejected.
 
-**[EFF-19]** A call may be adopted only when the store's profile has `peer_settlement`, the call is `unknown` or is already settled by adoption ([EFF-22]), and its dispatch record's owner epoch is less than the current owner epoch. Otherwise adopt fails with `precondition`. Applicability ([EFF-25]) is checked after these conditions.
+**[EFF-19]** A call may be adopted only when the store's profile has `peer_settlement`, the call is `unknown` or is already settled by adoption ([EFF-22]), and its dispatch record's owner epoch is less than the current owner epoch. Otherwise adopt fails with `precondition`. Internal consistency ([EFF-29]) and then applicability ([EFF-25]) are checked after these conditions.
 
 **[EFF-20]** Adopting an applicable `admitted` statement with payload *p* settles the call with settlement `adopted`: valid true, disposition `validated`, the fields of *p*.
 
 **[EFF-21]** Adopting an applicable `refused` or `fenced` statement settles the call with settlement `adopted`: valid false, disposition `peer_not_applied`, every output field at its typed default.
 
-**[EFF-22]** The first adoption wins. Adopting an equal statement again returns the recorded result and records nothing. Adopting a different applicable statement for a call settled by adoption fails with `conflict`; the implementation MAY retain it, and it never replaces the settlement. A statement that is not applicable fails with `invalid`, also for a call already settled by adoption.
+**[EFF-22]** The first adoption wins. Adopting an equal statement again returns the recorded result and records nothing. Adopting a different applicable statement for a call settled by adoption fails with `conflict`, makes the call contested and is retained as [EFF-30] requires; it never replaces the settlement. A statement that is not applicable, or not internally consistent, fails with `invalid`, also for a call already settled by adoption.
 
 **[EFF-23]** Release and adoption are exclusive. Adopting a released call fails with `precondition`, and releasing an adopted call fails with `precondition` ([EFF-16]).
 
 **[EFF-27]** The adoption commit records the statement it adopted ([PERSIST-1]), and inspection shows it with the call.
 
-**Note (informative).** The protocol checks that a statement applies to the call, and requires evidence that it is authentic. It cannot check that the peer told the truth or never rolled back; a truthful peer is an assumption, as in alan-research Phase 4I.
+## Peer truthfulness
+
+Decision [0003](../decisions/0003-limits-peer-truthfulness-security.md) makes peer truthfulness an explicit assumption of protocol version 0.1. This section says what the adopting store checks, what it assumes, and what fails when the assumption does not hold.
+
+**[EFF-28]** *Four properties of a statement.* A settlement statement can have four separate properties. The first three are checked; the fourth is assumed.
+
+| Property | Meaning | How it is established |
+| --- | --- | --- |
+| *Authenticity* | The store named in `issuer` made the statement | Required, by means outside version 0.1 ([EFF-26]) |
+| *Applicability* | The statement is about this call, from the route's peer, in the route's scope, for this attempt ([EFF-25]) | Checked by adopt |
+| *Internal consistency* | The statement's fields agree with each other and with the protocol's limits ([EFF-29]) | Checked by adopt |
+| *Truthfulness* | What the statement says is what the issuer has durably recorded under `key`, and will go on recording | **Assumed.** Not checkable from the adopting store's evidence |
+
+Verifying authenticity, applicability and internal consistency does not establish truthfulness. An authentic, applicable, internally consistent statement can be false.
+
+**[EFF-29]** *Internal consistency.* A statement is internally consistent only when all of these hold; otherwise adopt fails with `invalid` and records nothing:
+
+1. For `admitted`: `subject`, `obligation`, `payload` and `attempt` are all present.
+2. For `refused`: `subject` and `obligation` are present, and `payload` and `attempt` are absent.
+3. For `fenced`: `subject`, `obligation`, `payload` and `attempt` are all absent.
+4. `issuer`, `key`, `subject` and `obligation` are identifiers within the limit, or for `key` an external key ([ENC-24]); `payload`, if present, is within the payload and depth limits ([ENC-22]); `attempt`, if present, is a structural integer of at least 1 ([ENC-18]).
+
+**[EFF-30]** *Locally detectable contradictions.* The adopting store's retained evidence about a call is its intent, its dispatch record (with the attempt epoch), its settlement with the adopted statement ([EFF-27]), any late result ([EFF-11]) and any retained conflicting statement. A contradiction that this evidence shows MUST NOT be ignored:
+
+1. A statement that contradicts the call's own dispatch record (another attempt epoch, another key) is rejected with `invalid` ([EFF-25]).
+2. An applicable, internally consistent statement that differs from the adopted statement is rejected with `conflict` ([EFF-22]). Two statements are equal when every member is equal ([EFF-24]; values by [VAL-2], payloads member by member) and differ otherwise. The store MUST retain the first differing statement with the call, in one commit that also marks the call *contested* ([PERSIST-1]), even though adopt returns `conflict`; a later attempt with a statement equal to a retained one records nothing new; it MAY retain later ones, within its quotas. If a quota prevents retaining the first, adopt fails with `resource_exhausted` and records nothing ([ENC-28]).
+3. A late result that the store retains for a call settled by adoption, and that disagrees with the adopted result (an output when the adopted result is `peer_not_applied`, or a different output), also makes the call contested.
+
+Contested is permanent. It never changes the call's settlement or result record ([INV-8]); it is shown by inspect ([OP-INSPECT-1]) and counted by replay ([REPLAY-8]). Version 0.1 does not resolve a contest: an implementation MUST NOT settle it automatically by preferring the later statement, by re-dispatching, or by discarding either side. The truthfulness assumption is a premise of the guarantees below, never a reason to disregard evidence against a particular statement.
+
+**[EFF-31]** *Guarantees that do not depend on truthful peers.* Whatever any peer states, a conforming store keeps every invariant of [chapter 07](07-invariants.md) over its own state and its own external effect trace. In particular: each of its calls is dispatched at most once ([INV-4]); no call is settled by an adoption whose statement is not authentic, applicable and internally consistent ([INV-15]); a call has one settlement, which never changes ([INV-8]); a contradiction its retained evidence shows is rejected and made visible ([EFF-30]); and replay detects modification of its committed records within the threat model of [REPLAY-12].
+
+**[EFF-32]** *Guarantees conditional on truthful peers.* These hold only if every statement the store adopts is truthful:
+
+| Guarantee | What can fail if a peer's statement is false |
+| --- | --- |
+| An adopted `validated` result reflects an admission the peer actually holds under the call's key, with that payload | The run continues on a payload the peer never received: a fabricated delivery |
+| An adopted `peer_not_applied` result means the delivery was not, and will never be, applied at the peer | *False fencing*: the delivery was applied. A program that reacts to `peer_not_applied` by making a new call (a retry) causes the effect to happen twice across the two stores. Each store's own invariants still hold, because the retry is a different call with its own intent and its own external key |
+| Settlement at the two stores stays consistent over time: the peer never later accepts under a key it stated was fenced or refused | The peer's own fence permanence ([INV-13]) fails, for example after the peer is rolled back; the adopting store's settlement then disagrees with the peer's state |
+
+Cross-store at-most-once application of a peer delivery is therefore conditional on truthfulness. The adopting store's evidence cannot establish it in version 0.1.
+
+**[EFF-33]** *Honest faults and dishonesty.* A false statement can come from a dishonest peer or from an honest peer with a fault. The protocol treats them alike at the adopting store, which cannot tell them apart, but it places these obligations on every conforming peer, so that an honest peer's faults do not produce false statements:
+
+| Situation | Obligation of a conforming peer, and what the adopting store sees |
+| --- | --- |
+| The peer crashes | A statement is made only from committed state, and a fence is committed before its statement is returned ([EFF-18]). A crash therefore never makes an earlier statement false. A statement lost in a crash was never adopted |
+| The adopting store holds a stale statement (from an earlier attempt, or about another call) | Rejected by applicability ([EFF-25]). A `fenced` statement cannot go stale, because the fence prevents every later admission under the key |
+| The peer's store is corrupted | The peer verifies its store on open ([OP-OPEN-1]) and makes no statement from a store that fails verification. A corruption that verification does not detect, such as a coordinated rewrite without a trust anchor ([REPLAY-12]), can produce a false statement, which the adopting store cannot distinguish from dishonesty |
+| The peer is rolled back (restored from a backup or an earlier copy) | A peer MUST NOT make statements from a store that has been rolled back past a statement it already made. Doing so, even unintentionally, violates truthfulness |
+| The peer has an implementation defect | Not detectable by the adopting store. Conformance vectors are the defence; a defect that produces a false statement violates truthfulness |
+| The peer is dishonest | Outside the guarantees of [EFF-32]. Only the contradictions of [EFF-30] are detected |
+
+**[EFF-34]** *The false-fencing counterexample.* The vector `peer/false-fence-counterexample` is retained as an explicit counterexample to cross-store at-most-once application. Store B admits a delivery for store A's call, then store A adopts a false `fenced` statement attributed to B, settles the call as `peer_not_applied`, and its program retries with a second call, which B also receives. Every invariant of chapter 07 holds at A throughout, and the effect is applied twice. When B's true statement later reaches A, A rejects it with `conflict` and marks the call contested ([EFF-30]); it does not and cannot undo the second delivery.
+
+**Note (informative).** Version 0.1 does not include Byzantine fault tolerance, distributed consensus or cryptographic attestation of peer state, and conformance does not require them. Independently verifiable peer-state evidence, which would let an adopting store check a statement against something other than the peer's word (for example a signed, anchored record of the peer's admissions), is a possible future research direction and is not part of this protocol. The truthfulness assumption corresponds to the trusted-peer assumption of alan-research Phase 4I.
