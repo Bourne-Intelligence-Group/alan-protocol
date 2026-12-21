@@ -1,6 +1,6 @@
 # Size limits: proposal for ND-5 (approved)
 
-**Status.** Approved as proposed by decision [0003](../decisions/0003-limits-peer-truthfulness-security.md). The normative text, with exact measurement rules, is [ENC-22](../spec/08-encoding.md#size-limits) onwards; this page keeps the rationale. The instruction and depth values are open again as ND-7.
+**Status.** Approved as proposed by decision [0003](../decisions/0003-limits-peer-truthfulness-security.md). The normative text, with exact measurement rules, is [ENC-22](../spec/08-encoding.md#size-limits) onwards; this page keeps the rationale. Decision [0004](../decisions/0004-instruction-limit.md) later set the instruction limit to 32,768, because 65,536 instructions cannot fit in 1 MiB.
 
 Decision 0002 separates three kinds of limit ([ENC-15](../spec/08-encoding.md#size-limits)). This page proposes the numbers for the second kind, the protocol object limits, for protocol version 0.1. Representation limits are already fixed by their clauses, and deployment quotas are each deployment's own.
 

@@ -1,6 +1,6 @@
 # ALAN protocol specification
 
-**Version 0.1.0-draft.4.** Draft. Not approved. Normative decisions still open are listed in [decisions/README.md](../decisions/README.md#open-normative-decisions); until each is decided, the clauses that depend on it are marked **[pending ND-n]** and no vector may depend on them.
+**Version 0.1.0.** Approved by the maintainer on 2026-12-21 ([decision 0005](../decisions/0005-approve-0.1.0.md)). No normative decision is open. A later change follows the rules for revisions in [chapter 00](00-conventions.md).
 
 | Chapter | Subject |
 | --- | --- |

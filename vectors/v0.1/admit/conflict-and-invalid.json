@@ -156,10 +156,10 @@
     }
   ],
   "provenance": {
-    "status": "reviewed",
+    "status": "approved",
     "spec": {
-      "version": "0.1.0-draft.4",
-      "sha256": "26d284b2b193ae2acfdc9b1ff47a113d3c2810c10bdcc0e15ae6b61214bfd215"
+      "version": "0.1.0",
+      "sha256": "873936e13ea11f8546f3b99ce99ae1c249aece883425745939f6359f3fb4674c"
     },
     "author": "Claude (claude-opus-5-5), author session",
     "reviews": [
@@ -171,6 +171,6 @@
         "record": "reviews/2026-12-21-initial.md"
       }
     ],
-    "notes": "Derived blind against 0.1.0-draft.1; re-pinned to draft.3 by reviews/2026-12-21-round2.md: the draft.2 and draft.3 changes alter no expectation in this vector. Re-pinned to 0.1.0-draft.4 by reviews/2026-12-21-round3.md: the draft.4 changes alter no expectation in this vector."
+    "notes": "Derived blind against 0.1.0-draft.1; re-pinned to draft.3 by reviews/2026-12-21-round2.md: the draft.2 and draft.3 changes alter no expectation in this vector. Re-pinned to 0.1.0-draft.4 by reviews/2026-12-21-round3.md: the draft.4 changes alter no expectation in this vector. Approved with specification 0.1.0 (decision 0005); re-pinned to it, since decisions 0004 and 0005 alter no expectation in this vector."
   }
 }
