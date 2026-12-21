@@ -1,0 +1,11 @@
+# The only dependencies are the pinned GitHub Actions. Tools are standard-library
+# Python, and gitleaks is installed at a pinned version (bump it by hand).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]

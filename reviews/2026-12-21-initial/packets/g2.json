@@ -1,0 +1,2838 @@
+[
+ {
+  "vector": "v0.1/crash/admit-after",
+  "summary": "The inbox program. A signup admit crashes after its commit and before it returns. The store is opened, and the same admit is retried and the store run.",
+  "level": "executor",
+  "programs": {
+   "inbox": {
+    "semantics": "alan-protocol/program/0.1",
+    "inputs": {
+     "signup": {
+      "email": {
+       "kind": "str",
+       "max_bytes": 64
+      }
+     }
+    },
+    "effects": {},
+    "output": {
+     "e": {
+      "kind": "str",
+      "max_bytes": 64
+     }
+    },
+    "code": [
+     {
+      "op": "receive",
+      "obligation": "signup",
+      "bind": {
+       "email": "e"
+      }
+     },
+     {
+      "op": "end",
+      "outcome": "succeeded"
+     }
+    ]
+   }
+  },
+  "world": {
+   "answers": []
+  },
+  "steps": [
+   {
+    "op": "create",
+    "store": "A",
+    "args": {
+     "profile": {
+      "version": "0.1",
+      "features": []
+     },
+     "runs": [
+      {
+       "subject": "alice",
+       "program": "inbox",
+       "pc": 0,
+       "data": {}
+      }
+     ],
+     "grants": {
+      "alice": []
+     }
+    }
+   },
+   {
+    "op": "admit",
+    "store": "A",
+    "args": {
+     "transport_id": "t-1",
+     "logical_id": "signup-ada",
+     "target": "alice",
+     "obligation": "signup",
+     "operation": "submit",
+     "payload": {
+      "email": {
+       "str": "ada@example.org"
+      }
+     }
+    },
+    "crash": {
+     "at": "CP-ADMIT-AFTER"
+    }
+   },
+   {
+    "op": "open",
+    "store": "A"
+   },
+   {
+    "op": "admit",
+    "store": "A",
+    "args": {
+     "transport_id": "t-1",
+     "logical_id": "signup-ada",
+     "target": "alice",
+     "obligation": "signup",
+     "operation": "submit",
+     "payload": {
+      "email": {
+       "str": "ada@example.org"
+      }
+     }
+    }
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 10
+    }
+   }
+  ]
+ },
+ {
+  "vector": "v0.1/crash/admit-before",
+  "summary": "The inbox program. A signup admit crashes before its commit. The store is opened, and the same signup is admitted again and run.",
+  "level": "executor",
+  "programs": {
+   "inbox": {
+    "semantics": "alan-protocol/program/0.1",
+    "inputs": {
+     "signup": {
+      "email": {
+       "kind": "str",
+       "max_bytes": 64
+      }
+     }
+    },
+    "effects": {},
+    "output": {
+     "e": {
+      "kind": "str",
+      "max_bytes": 64
+     }
+    },
+    "code": [
+     {
+      "op": "receive",
+      "obligation": "signup",
+      "bind": {
+       "email": "e"
+      }
+     },
+     {
+      "op": "end",
+      "outcome": "succeeded"
+     }
+    ]
+   }
+  },
+  "world": {
+   "answers": []
+  },
+  "steps": [
+   {
+    "op": "create",
+    "store": "A",
+    "args": {
+     "profile": {
+      "version": "0.1",
+      "features": []
+     },
+     "runs": [
+      {
+       "subject": "alice",
+       "program": "inbox",
+       "pc": 0,
+       "data": {}
+      }
+     ],
+     "grants": {
+      "alice": []
+     }
+    }
+   },
+   {
+    "op": "admit",
+    "store": "A",
+    "args": {
+     "transport_id": "t-1",
+     "logical_id": "signup-ada",
+     "target": "alice",
+     "obligation": "signup",
+     "operation": "submit",
+     "payload": {
+      "email": {
+       "str": "ada@example.org"
+      }
+     }
+    },
+    "crash": {
+     "at": "CP-ADMIT-BEFORE"
+    }
+   },
+   {
+    "op": "open",
+    "store": "A"
+   },
+   {
+    "op": "admit",
+    "store": "A",
+    "args": {
+     "transport_id": "t-1",
+     "logical_id": "signup-ada",
+     "target": "alice",
+     "obligation": "signup",
+     "operation": "submit",
+     "payload": {
+      "email": {
+       "str": "ada@example.org"
+      }
+     }
+    }
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 10
+    }
+   }
+  ]
+ },
+ {
+  "vector": "v0.1/crash/open-while-owned",
+  "summary": "A store is created, which makes the creating process its owner. A second open is attempted without closing.",
+  "level": "executor",
+  "programs": {
+   "inbox": {
+    "semantics": "alan-protocol/program/0.1",
+    "inputs": {
+     "signup": {
+      "email": {
+       "kind": "str",
+       "max_bytes": 64
+      }
+     }
+    },
+    "effects": {},
+    "output": {
+     "e": {
+      "kind": "str",
+      "max_bytes": 64
+     }
+    },
+    "code": [
+     {
+      "op": "receive",
+      "obligation": "signup",
+      "bind": {
+       "email": "e"
+      }
+     },
+     {
+      "op": "end",
+      "outcome": "succeeded"
+     }
+    ]
+   }
+  },
+  "world": {
+   "answers": []
+  },
+  "steps": [
+   {
+    "op": "create",
+    "store": "A",
+    "args": {
+     "profile": {
+      "version": "0.1",
+      "features": []
+     },
+     "runs": [
+      {
+       "subject": "alice",
+       "program": "inbox",
+       "pc": 0,
+       "data": {}
+      }
+     ],
+     "grants": {
+      "alice": []
+     }
+    }
+   },
+   {
+    "op": "open",
+    "store": "A"
+   }
+  ]
+ },
+ {
+  "vector": "v0.1/crash/result-after",
+  "summary": "The echo program. The world applies the mail and answers with output id m-1. The run crashes after the result is committed and before the run consumes it. The store is opened and run.",
+  "level": "executor",
+  "programs": {
+   "echo": {
+    "semantics": "alan-protocol/program/0.1",
+    "inputs": {
+     "signup": {
+      "email": {
+       "kind": "str",
+       "max_bytes": 64
+      }
+     }
+    },
+    "effects": {
+     "mail": {
+      "capability": "mailer",
+      "input": {
+       "to": {
+        "kind": "str",
+        "max_bytes": 64
+       }
+      },
+      "output": {
+       "id": {
+        "kind": "str",
+        "max_bytes": 32
+       }
+      }
+     }
+    },
+    "output": {
+     "id": {
+      "kind": "str",
+      "max_bytes": 32
+     }
+    },
+    "code": [
+     {
+      "op": "receive",
+      "obligation": "signup",
+      "bind": {
+       "email": "e"
+      }
+     },
+     {
+      "op": "request",
+      "effect": "mail",
+      "payload": {
+       "to": {
+        "ref": "e"
+       }
+      },
+      "dst": "r"
+     },
+     {
+      "op": "await",
+      "effect": "mail",
+      "request": "r",
+      "bind": {
+       "valid": "ok",
+       "id": "mid",
+       "disposition": "d"
+      }
+     },
+     {
+      "op": "branch",
+      "a": {
+       "ref": "ok"
+      },
+      "b": {
+       "lit": {
+        "bool": true
+       }
+      },
+      "target": 4,
+      "otherwise": 6
+     },
+     {
+      "op": "set",
+      "dst": "id",
+      "a": {
+       "ref": "mid"
+      }
+     },
+     {
+      "op": "end",
+      "outcome": "succeeded"
+     },
+     {
+      "op": "end",
+      "outcome": "failed"
+     }
+    ]
+   }
+  },
+  "world": {
+   "answers": [
+    {
+     "call": {
+      "store": "A",
+      "subject": "alice",
+      "sequence": 2,
+      "ordinal": 0
+     },
+     "applied": true,
+     "answer": {
+      "output": {
+       "id": {
+        "str": "m-1"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "op": "create",
+    "store": "A",
+    "args": {
+     "profile": {
+      "version": "0.1",
+      "features": []
+     },
+     "runs": [
+      {
+       "subject": "alice",
+       "program": "echo",
+       "pc": 0,
+       "data": {}
+      }
+     ],
+     "grants": {
+      "alice": [
+       "mailer"
+      ]
+     }
+    }
+   },
+   {
+    "op": "admit",
+    "store": "A",
+    "args": {
+     "transport_id": "t-1",
+     "logical_id": "signup-ada",
+     "target": "alice",
+     "obligation": "signup",
+     "operation": "submit",
+     "payload": {
+      "email": {
+       "str": "ada@example.org"
+      }
+     }
+    }
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 20
+    },
+    "crash": {
+     "at": "CP-RESULT-AFTER",
+     "call": {
+      "store": "A",
+      "subject": "alice",
+      "sequence": 2,
+      "ordinal": 0
+     }
+    }
+   },
+   {
+    "op": "open",
+    "store": "A"
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 20
+    }
+   }
+  ]
+ },
+ {
+  "vector": "v0.1/crash/send-after",
+  "summary": "The echo program. The run crashes after the mail call's dispatch record is committed and after the world applied it; no answer reaches the store. The store is opened and run.",
+  "level": "executor",
+  "programs": {
+   "echo": {
+    "semantics": "alan-protocol/program/0.1",
+    "inputs": {
+     "signup": {
+      "email": {
+       "kind": "str",
+       "max_bytes": 64
+      }
+     }
+    },
+    "effects": {
+     "mail": {
+      "capability": "mailer",
+      "input": {
+       "to": {
+        "kind": "str",
+        "max_bytes": 64
+       }
+      },
+      "output": {
+       "id": {
+        "kind": "str",
+        "max_bytes": 32
+       }
+      }
+     }
+    },
+    "output": {
+     "id": {
+      "kind": "str",
+      "max_bytes": 32
+     }
+    },
+    "code": [
+     {
+      "op": "receive",
+      "obligation": "signup",
+      "bind": {
+       "email": "e"
+      }
+     },
+     {
+      "op": "request",
+      "effect": "mail",
+      "payload": {
+       "to": {
+        "ref": "e"
+       }
+      },
+      "dst": "r"
+     },
+     {
+      "op": "await",
+      "effect": "mail",
+      "request": "r",
+      "bind": {
+       "valid": "ok",
+       "id": "mid",
+       "disposition": "d"
+      }
+     },
+     {
+      "op": "branch",
+      "a": {
+       "ref": "ok"
+      },
+      "b": {
+       "lit": {
+        "bool": true
+       }
+      },
+      "target": 4,
+      "otherwise": 6
+     },
+     {
+      "op": "set",
+      "dst": "id",
+      "a": {
+       "ref": "mid"
+      }
+     },
+     {
+      "op": "end",
+      "outcome": "succeeded"
+     },
+     {
+      "op": "end",
+      "outcome": "failed"
+     }
+    ]
+   }
+  },
+  "world": {
+   "answers": [
+    {
+     "call": {
+      "store": "A",
+      "subject": "alice",
+      "sequence": 2,
+      "ordinal": 0
+     },
+     "applied": true,
+     "answer": {
+      "none": true
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "op": "create",
+    "store": "A",
+    "args": {
+     "profile": {
+      "version": "0.1",
+      "features": []
+     },
+     "runs": [
+      {
+       "subject": "alice",
+       "program": "echo",
+       "pc": 0,
+       "data": {}
+      }
+     ],
+     "grants": {
+      "alice": [
+       "mailer"
+      ]
+     }
+    }
+   },
+   {
+    "op": "admit",
+    "store": "A",
+    "args": {
+     "transport_id": "t-1",
+     "logical_id": "signup-ada",
+     "target": "alice",
+     "obligation": "signup",
+     "operation": "submit",
+     "payload": {
+      "email": {
+       "str": "ada@example.org"
+      }
+     }
+    }
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 20
+    },
+    "crash": {
+     "at": "CP-SEND-AFTER",
+     "call": {
+      "store": "A",
+      "subject": "alice",
+      "sequence": 2,
+      "ordinal": 0
+     }
+    }
+   },
+   {
+    "op": "open",
+    "store": "A"
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 20
+    }
+   }
+  ]
+ },
+ {
+  "vector": "v0.1/crash/send-before",
+  "summary": "The echo program. The run crashes after the mail call's dispatch record is committed and before the world receives it; no answer reaches the store. The store is opened and run.",
+  "level": "executor",
+  "programs": {
+   "echo": {
+    "semantics": "alan-protocol/program/0.1",
+    "inputs": {
+     "signup": {
+      "email": {
+       "kind": "str",
+       "max_bytes": 64
+      }
+     }
+    },
+    "effects": {
+     "mail": {
+      "capability": "mailer",
+      "input": {
+       "to": {
+        "kind": "str",
+        "max_bytes": 64
+       }
+      },
+      "output": {
+       "id": {
+        "kind": "str",
+        "max_bytes": 32
+       }
+      }
+     }
+    },
+    "output": {
+     "id": {
+      "kind": "str",
+      "max_bytes": 32
+     }
+    },
+    "code": [
+     {
+      "op": "receive",
+      "obligation": "signup",
+      "bind": {
+       "email": "e"
+      }
+     },
+     {
+      "op": "request",
+      "effect": "mail",
+      "payload": {
+       "to": {
+        "ref": "e"
+       }
+      },
+      "dst": "r"
+     },
+     {
+      "op": "await",
+      "effect": "mail",
+      "request": "r",
+      "bind": {
+       "valid": "ok",
+       "id": "mid",
+       "disposition": "d"
+      }
+     },
+     {
+      "op": "branch",
+      "a": {
+       "ref": "ok"
+      },
+      "b": {
+       "lit": {
+        "bool": true
+       }
+      },
+      "target": 4,
+      "otherwise": 6
+     },
+     {
+      "op": "set",
+      "dst": "id",
+      "a": {
+       "ref": "mid"
+      }
+     },
+     {
+      "op": "end",
+      "outcome": "succeeded"
+     },
+     {
+      "op": "end",
+      "outcome": "failed"
+     }
+    ]
+   }
+  },
+  "world": {
+   "answers": [
+    {
+     "call": {
+      "store": "A",
+      "subject": "alice",
+      "sequence": 2,
+      "ordinal": 0
+     },
+     "applied": false,
+     "answer": {
+      "none": true
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "op": "create",
+    "store": "A",
+    "args": {
+     "profile": {
+      "version": "0.1",
+      "features": []
+     },
+     "runs": [
+      {
+       "subject": "alice",
+       "program": "echo",
+       "pc": 0,
+       "data": {}
+      }
+     ],
+     "grants": {
+      "alice": [
+       "mailer"
+      ]
+     }
+    }
+   },
+   {
+    "op": "admit",
+    "store": "A",
+    "args": {
+     "transport_id": "t-1",
+     "logical_id": "signup-ada",
+     "target": "alice",
+     "obligation": "signup",
+     "operation": "submit",
+     "payload": {
+      "email": {
+       "str": "ada@example.org"
+      }
+     }
+    }
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 20
+    },
+    "crash": {
+     "at": "CP-SEND-BEFORE",
+     "call": {
+      "store": "A",
+      "subject": "alice",
+      "sequence": 2,
+      "ordinal": 0
+     }
+    }
+   },
+   {
+    "op": "open",
+    "store": "A"
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 20
+    }
+   }
+  ]
+ },
+ {
+  "vector": "v0.1/crash/step-after",
+  "summary": "The echo program. The run crashes right after committing the history entry that makes the mail request (alice, entry 2), before any decision or dispatch record. The store is opened and run. The world applies the mail and answers with output id m-1.",
+  "level": "executor",
+  "programs": {
+   "echo": {
+    "semantics": "alan-protocol/program/0.1",
+    "inputs": {
+     "signup": {
+      "email": {
+       "kind": "str",
+       "max_bytes": 64
+      }
+     }
+    },
+    "effects": {
+     "mail": {
+      "capability": "mailer",
+      "input": {
+       "to": {
+        "kind": "str",
+        "max_bytes": 64
+       }
+      },
+      "output": {
+       "id": {
+        "kind": "str",
+        "max_bytes": 32
+       }
+      }
+     }
+    },
+    "output": {
+     "id": {
+      "kind": "str",
+      "max_bytes": 32
+     }
+    },
+    "code": [
+     {
+      "op": "receive",
+      "obligation": "signup",
+      "bind": {
+       "email": "e"
+      }
+     },
+     {
+      "op": "request",
+      "effect": "mail",
+      "payload": {
+       "to": {
+        "ref": "e"
+       }
+      },
+      "dst": "r"
+     },
+     {
+      "op": "await",
+      "effect": "mail",
+      "request": "r",
+      "bind": {
+       "valid": "ok",
+       "id": "mid",
+       "disposition": "d"
+      }
+     },
+     {
+      "op": "branch",
+      "a": {
+       "ref": "ok"
+      },
+      "b": {
+       "lit": {
+        "bool": true
+       }
+      },
+      "target": 4,
+      "otherwise": 6
+     },
+     {
+      "op": "set",
+      "dst": "id",
+      "a": {
+       "ref": "mid"
+      }
+     },
+     {
+      "op": "end",
+      "outcome": "succeeded"
+     },
+     {
+      "op": "end",
+      "outcome": "failed"
+     }
+    ]
+   }
+  },
+  "world": {
+   "answers": [
+    {
+     "call": {
+      "store": "A",
+      "subject": "alice",
+      "sequence": 2,
+      "ordinal": 0
+     },
+     "applied": true,
+     "answer": {
+      "output": {
+       "id": {
+        "str": "m-1"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "op": "create",
+    "store": "A",
+    "args": {
+     "profile": {
+      "version": "0.1",
+      "features": []
+     },
+     "runs": [
+      {
+       "subject": "alice",
+       "program": "echo",
+       "pc": 0,
+       "data": {}
+      }
+     ],
+     "grants": {
+      "alice": [
+       "mailer"
+      ]
+     }
+    }
+   },
+   {
+    "op": "admit",
+    "store": "A",
+    "args": {
+     "transport_id": "t-1",
+     "logical_id": "signup-ada",
+     "target": "alice",
+     "obligation": "signup",
+     "operation": "submit",
+     "payload": {
+      "email": {
+       "str": "ada@example.org"
+      }
+     }
+    }
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 20
+    },
+    "crash": {
+     "at": "CP-STEP-AFTER",
+     "entry": {
+      "subject": "alice",
+      "sequence": 2
+     }
+    }
+   },
+   {
+    "op": "open",
+    "store": "A"
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 20
+    }
+   }
+  ]
+ },
+ {
+  "vector": "v0.1/peer/adopt-admitted",
+  "summary": "Store A runs echo with the peer_settlement feature only; store B runs mailbox for bob. A's run crashes after the world applied the mail call; the world's application is B admitting the mail under the call's external key with id m-7. A is opened. Release is attempted on A. B is fenced for the call's key, A adopts that answer, then adopts it again, then tries to adopt the answer fenced, then runs.",
+  "level": "executor",
+  "programs": {
+   "echo": {
+    "semantics": "alan-protocol/program/0.1",
+    "inputs": {
+     "signup": {
+      "email": {
+       "kind": "str",
+       "max_bytes": 64
+      }
+     }
+    },
+    "effects": {
+     "mail": {
+      "capability": "mailer",
+      "input": {
+       "to": {
+        "kind": "str",
+        "max_bytes": 64
+       }
+      },
+      "output": {
+       "id": {
+        "kind": "str",
+        "max_bytes": 32
+       }
+      }
+     }
+    },
+    "output": {
+     "id": {
+      "kind": "str",
+      "max_bytes": 32
+     }
+    },
+    "code": [
+     {
+      "op": "receive",
+      "obligation": "signup",
+      "bind": {
+       "email": "e"
+      }
+     },
+     {
+      "op": "request",
+      "effect": "mail",
+      "payload": {
+       "to": {
+        "ref": "e"
+       }
+      },
+      "dst": "r"
+     },
+     {
+      "op": "await",
+      "effect": "mail",
+      "request": "r",
+      "bind": {
+       "valid": "ok",
+       "id": "mid",
+       "disposition": "d"
+      }
+     },
+     {
+      "op": "branch",
+      "a": {
+       "ref": "ok"
+      },
+      "b": {
+       "lit": {
+        "bool": true
+       }
+      },
+      "target": 4,
+      "otherwise": 6
+     },
+     {
+      "op": "set",
+      "dst": "id",
+      "a": {
+       "ref": "mid"
+      }
+     },
+     {
+      "op": "end",
+      "outcome": "succeeded"
+     },
+     {
+      "op": "end",
+      "outcome": "failed"
+     }
+    ]
+   },
+   "mailbox": {
+    "semantics": "alan-protocol/program/0.1",
+    "inputs": {
+     "mail": {
+      "id": {
+       "kind": "str",
+       "max_bytes": 32
+      }
+     }
+    },
+    "effects": {},
+    "output": {},
+    "code": [
+     {
+      "op": "receive",
+      "obligation": "mail",
+      "bind": {
+       "id": "got"
+      }
+     },
+     {
+      "op": "end",
+      "outcome": "succeeded"
+     }
+    ]
+   }
+  },
+  "world": {
+   "answers": [
+    {
+     "call": {
+      "store": "A",
+      "subject": "alice",
+      "sequence": 2,
+      "ordinal": 0
+     },
+     "applied": true,
+     "answer": {
+      "none": true
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "op": "create",
+    "store": "A",
+    "args": {
+     "profile": {
+      "version": "0.1",
+      "features": [
+       "peer_settlement"
+      ]
+     },
+     "runs": [
+      {
+       "subject": "alice",
+       "program": "echo",
+       "pc": 0,
+       "data": {}
+      }
+     ],
+     "grants": {
+      "alice": [
+       "mailer"
+      ]
+     }
+    }
+   },
+   {
+    "op": "create",
+    "store": "B",
+    "args": {
+     "profile": {
+      "version": "0.1",
+      "features": []
+     },
+     "runs": [
+      {
+       "subject": "bob",
+       "program": "mailbox",
+       "pc": 0,
+       "data": {}
+      }
+     ],
+     "grants": {
+      "bob": []
+     }
+    }
+   },
+   {
+    "op": "admit",
+    "store": "A",
+    "args": {
+     "transport_id": "t-1",
+     "logical_id": "signup-ada",
+     "target": "alice",
+     "obligation": "signup",
+     "operation": "submit",
+     "payload": {
+      "email": {
+       "str": "ada@example.org"
+      }
+     }
+    }
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 20
+    },
+    "crash": {
+     "at": "CP-SEND-AFTER",
+     "call": {
+      "store": "A",
+      "subject": "alice",
+      "sequence": 2,
+      "ordinal": 0
+     }
+    }
+   },
+   {
+    "op": "admit",
+    "store": "B",
+    "args": {
+     "transport_id": {
+      "external_key_of": {
+       "store": "A",
+       "subject": "alice",
+       "sequence": 2,
+       "ordinal": 0
+      }
+     },
+     "logical_id": "mail-1",
+     "target": "bob",
+     "obligation": "mail",
+     "operation": "deliver",
+     "payload": {
+      "id": {
+       "str": "m-7"
+      }
+     }
+    }
+   },
+   {
+    "op": "open",
+    "store": "A"
+   },
+   {
+    "op": "release",
+    "store": "A",
+    "args": {
+     "call": {
+      "store": "A",
+      "subject": "alice",
+      "sequence": 2,
+      "ordinal": 0
+     },
+     "reason": "x"
+    }
+   },
+   {
+    "op": "fence",
+    "store": "B",
+    "args": {
+     "key": {
+      "external_key_of": {
+       "store": "A",
+       "subject": "alice",
+       "sequence": 2,
+       "ordinal": 0
+      }
+     }
+    }
+   },
+   {
+    "op": "adopt",
+    "store": "A",
+    "args": {
+     "call": {
+      "store": "A",
+      "subject": "alice",
+      "sequence": 2,
+      "ordinal": 0
+     },
+     "answer": {
+      "answer": "admitted",
+      "payload": {
+       "id": {
+        "str": "m-7"
+       }
+      }
+     }
+    }
+   },
+   {
+    "op": "adopt",
+    "store": "A",
+    "args": {
+     "call": {
+      "store": "A",
+      "subject": "alice",
+      "sequence": 2,
+      "ordinal": 0
+     },
+     "answer": {
+      "answer": "admitted",
+      "payload": {
+       "id": {
+        "str": "m-7"
+       }
+      }
+     }
+    }
+   },
+   {
+    "op": "adopt",
+    "store": "A",
+    "args": {
+     "call": {
+      "store": "A",
+      "subject": "alice",
+      "sequence": 2,
+      "ordinal": 0
+     },
+     "answer": {
+      "answer": "fenced"
+     }
+    }
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 20
+    }
+   }
+  ]
+ },
+ {
+  "vector": "v0.1/peer/adopt-fenced",
+  "summary": "Store A runs echo with both the release and peer_settlement features; store B runs mailbox for bob. A's run crashes after the mail call's dispatch record and before the world receives it. A is opened. B is fenced for the call's key; an admit on B under that key is attempted; A adopts the fenced answer; release is attempted on A; A runs.",
+  "level": "executor",
+  "programs": {
+   "echo": {
+    "semantics": "alan-protocol/program/0.1",
+    "inputs": {
+     "signup": {
+      "email": {
+       "kind": "str",
+       "max_bytes": 64
+      }
+     }
+    },
+    "effects": {
+     "mail": {
+      "capability": "mailer",
+      "input": {
+       "to": {
+        "kind": "str",
+        "max_bytes": 64
+       }
+      },
+      "output": {
+       "id": {
+        "kind": "str",
+        "max_bytes": 32
+       }
+      }
+     }
+    },
+    "output": {
+     "id": {
+      "kind": "str",
+      "max_bytes": 32
+     }
+    },
+    "code": [
+     {
+      "op": "receive",
+      "obligation": "signup",
+      "bind": {
+       "email": "e"
+      }
+     },
+     {
+      "op": "request",
+      "effect": "mail",
+      "payload": {
+       "to": {
+        "ref": "e"
+       }
+      },
+      "dst": "r"
+     },
+     {
+      "op": "await",
+      "effect": "mail",
+      "request": "r",
+      "bind": {
+       "valid": "ok",
+       "id": "mid",
+       "disposition": "d"
+      }
+     },
+     {
+      "op": "branch",
+      "a": {
+       "ref": "ok"
+      },
+      "b": {
+       "lit": {
+        "bool": true
+       }
+      },
+      "target": 4,
+      "otherwise": 6
+     },
+     {
+      "op": "set",
+      "dst": "id",
+      "a": {
+       "ref": "mid"
+      }
+     },
+     {
+      "op": "end",
+      "outcome": "succeeded"
+     },
+     {
+      "op": "end",
+      "outcome": "failed"
+     }
+    ]
+   },
+   "mailbox": {
+    "semantics": "alan-protocol/program/0.1",
+    "inputs": {
+     "mail": {
+      "id": {
+       "kind": "str",
+       "max_bytes": 32
+      }
+     }
+    },
+    "effects": {},
+    "output": {},
+    "code": [
+     {
+      "op": "receive",
+      "obligation": "mail",
+      "bind": {
+       "id": "got"
+      }
+     },
+     {
+      "op": "end",
+      "outcome": "succeeded"
+     }
+    ]
+   }
+  },
+  "world": {
+   "answers": [
+    {
+     "call": {
+      "store": "A",
+      "subject": "alice",
+      "sequence": 2,
+      "ordinal": 0
+     },
+     "applied": false,
+     "answer": {
+      "none": true
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "op": "create",
+    "store": "A",
+    "args": {
+     "profile": {
+      "version": "0.1",
+      "features": [
+       "release",
+       "peer_settlement"
+      ]
+     },
+     "runs": [
+      {
+       "subject": "alice",
+       "program": "echo",
+       "pc": 0,
+       "data": {}
+      }
+     ],
+     "grants": {
+      "alice": [
+       "mailer"
+      ]
+     }
+    }
+   },
+   {
+    "op": "create",
+    "store": "B",
+    "args": {
+     "profile": {
+      "version": "0.1",
+      "features": []
+     },
+     "runs": [
+      {
+       "subject": "bob",
+       "program": "mailbox",
+       "pc": 0,
+       "data": {}
+      }
+     ],
+     "grants": {
+      "bob": []
+     }
+    }
+   },
+   {
+    "op": "admit",
+    "store": "A",
+    "args": {
+     "transport_id": "t-1",
+     "logical_id": "signup-ada",
+     "target": "alice",
+     "obligation": "signup",
+     "operation": "submit",
+     "payload": {
+      "email": {
+       "str": "ada@example.org"
+      }
+     }
+    }
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 20
+    },
+    "crash": {
+     "at": "CP-SEND-BEFORE",
+     "call": {
+      "store": "A",
+      "subject": "alice",
+      "sequence": 2,
+      "ordinal": 0
+     }
+    }
+   },
+   {
+    "op": "open",
+    "store": "A"
+   },
+   {
+    "op": "fence",
+    "store": "B",
+    "args": {
+     "key": {
+      "external_key_of": {
+       "store": "A",
+       "subject": "alice",
+       "sequence": 2,
+       "ordinal": 0
+      }
+     }
+    }
+   },
+   {
+    "op": "admit",
+    "store": "B",
+    "args": {
+     "transport_id": {
+      "external_key_of": {
+       "store": "A",
+       "subject": "alice",
+       "sequence": 2,
+       "ordinal": 0
+      }
+     },
+     "logical_id": "mail-1",
+     "target": "bob",
+     "obligation": "mail",
+     "operation": "deliver",
+     "payload": {
+      "id": {
+       "str": "m-7"
+      }
+     }
+    }
+   },
+   {
+    "op": "adopt",
+    "store": "A",
+    "args": {
+     "call": {
+      "store": "A",
+      "subject": "alice",
+      "sequence": 2,
+      "ordinal": 0
+     },
+     "answer": {
+      "answer": "fenced"
+     }
+    }
+   },
+   {
+    "op": "release",
+    "store": "A",
+    "args": {
+     "call": {
+      "store": "A",
+      "subject": "alice",
+      "sequence": 2,
+      "ordinal": 0
+     },
+     "reason": "x"
+    }
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 20
+    }
+   }
+  ]
+ },
+ {
+  "vector": "v0.1/peer/fence-unseen-key",
+  "summary": "Store B runs the mailbox program for subject bob. Fence is called on B for key k-1, which no admission used, then again. Then an admit under transport identity k-1 is attempted.",
+  "level": "executor",
+  "programs": {
+   "mailbox": {
+    "semantics": "alan-protocol/program/0.1",
+    "inputs": {
+     "mail": {
+      "id": {
+       "kind": "str",
+       "max_bytes": 32
+      }
+     }
+    },
+    "effects": {},
+    "output": {},
+    "code": [
+     {
+      "op": "receive",
+      "obligation": "mail",
+      "bind": {
+       "id": "got"
+      }
+     },
+     {
+      "op": "end",
+      "outcome": "succeeded"
+     }
+    ]
+   }
+  },
+  "world": {
+   "answers": []
+  },
+  "steps": [
+   {
+    "op": "create",
+    "store": "B",
+    "args": {
+     "profile": {
+      "version": "0.1",
+      "features": []
+     },
+     "runs": [
+      {
+       "subject": "bob",
+       "program": "mailbox",
+       "pc": 0,
+       "data": {}
+      }
+     ],
+     "grants": {
+      "bob": []
+     }
+    }
+   },
+   {
+    "op": "fence",
+    "store": "B",
+    "args": {
+     "key": "k-1"
+    }
+   },
+   {
+    "op": "fence",
+    "store": "B",
+    "args": {
+     "key": "k-1"
+    }
+   },
+   {
+    "op": "admit",
+    "store": "B",
+    "args": {
+     "transport_id": "k-1",
+     "logical_id": "mail-1",
+     "target": "bob",
+     "obligation": "mail",
+     "operation": "deliver",
+     "payload": {
+      "id": {
+       "str": "m-7"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "vector": "v0.1/release/duplicate-not-sent",
+  "summary": "The retry program, on a store with the release feature: it receives a signup, requests a mail, awaits it, and if the result is not valid requests the same mail again and awaits that. The first run crashes after the first mail's dispatch record, after the world applied it. The store is opened, the first call is released, and the store is run.",
+  "level": "executor",
+  "programs": {
+   "retry": {
+    "semantics": "alan-protocol/program/0.1",
+    "inputs": {
+     "signup": {
+      "email": {
+       "kind": "str",
+       "max_bytes": 64
+      }
+     }
+    },
+    "effects": {
+     "mail": {
+      "capability": "mailer",
+      "input": {
+       "to": {
+        "kind": "str",
+        "max_bytes": 64
+       }
+      },
+      "output": {
+       "id": {
+        "kind": "str",
+        "max_bytes": 32
+       }
+      }
+     }
+    },
+    "output": {},
+    "code": [
+     {
+      "op": "receive",
+      "obligation": "signup",
+      "bind": {
+       "email": "e"
+      }
+     },
+     {
+      "op": "request",
+      "effect": "mail",
+      "payload": {
+       "to": {
+        "ref": "e"
+       }
+      },
+      "dst": "r"
+     },
+     {
+      "op": "await",
+      "effect": "mail",
+      "request": "r",
+      "bind": {
+       "valid": "ok"
+      }
+     },
+     {
+      "op": "branch",
+      "a": {
+       "ref": "ok"
+      },
+      "b": {
+       "lit": {
+        "bool": true
+       }
+      },
+      "target": 7,
+      "otherwise": 4
+     },
+     {
+      "op": "request",
+      "effect": "mail",
+      "payload": {
+       "to": {
+        "ref": "e"
+       }
+      },
+      "dst": "r2"
+     },
+     {
+      "op": "await",
+      "effect": "mail",
+      "request": "r2",
+      "bind": {
+       "valid": "ok2",
+       "disposition": "d2"
+      }
+     },
+     {
+      "op": "end",
+      "outcome": "failed"
+     },
+     {
+      "op": "end",
+      "outcome": "succeeded"
+     }
+    ]
+   }
+  },
+  "world": {
+   "answers": [
+    {
+     "call": {
+      "store": "A",
+      "subject": "alice",
+      "sequence": 2,
+      "ordinal": 0
+     },
+     "applied": true,
+     "answer": {
+      "none": true
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "op": "create",
+    "store": "A",
+    "args": {
+     "profile": {
+      "version": "0.1",
+      "features": [
+       "release"
+      ]
+     },
+     "runs": [
+      {
+       "subject": "alice",
+       "program": "retry",
+       "pc": 0,
+       "data": {}
+      }
+     ],
+     "grants": {
+      "alice": [
+       "mailer"
+      ]
+     }
+    }
+   },
+   {
+    "op": "admit",
+    "store": "A",
+    "args": {
+     "transport_id": "t-1",
+     "logical_id": "signup-ada",
+     "target": "alice",
+     "obligation": "signup",
+     "operation": "submit",
+     "payload": {
+      "email": {
+       "str": "ada@example.org"
+      }
+     }
+    }
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 20
+    },
+    "crash": {
+     "at": "CP-SEND-AFTER",
+     "call": {
+      "store": "A",
+      "subject": "alice",
+      "sequence": 2,
+      "ordinal": 0
+     }
+    }
+   },
+   {
+    "op": "open",
+    "store": "A"
+   },
+   {
+    "op": "release",
+    "store": "A",
+    "args": {
+     "call": {
+      "store": "A",
+      "subject": "alice",
+      "sequence": 2,
+      "ordinal": 0
+     },
+     "reason": "unknown after crash"
+    }
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 20
+    }
+   }
+  ]
+ },
+ {
+  "vector": "v0.1/release/release-after-reopen",
+  "summary": "The echo program on a store created with the release feature. The world does not apply the mail and answers cannot-tell. Release is attempted in the same owner epoch; then the store is closed and opened, the call is released with a reason, release is attempted again, and the store is run.",
+  "level": "executor",
+  "programs": {
+   "echo": {
+    "semantics": "alan-protocol/program/0.1",
+    "inputs": {
+     "signup": {
+      "email": {
+       "kind": "str",
+       "max_bytes": 64
+      }
+     }
+    },
+    "effects": {
+     "mail": {
+      "capability": "mailer",
+      "input": {
+       "to": {
+        "kind": "str",
+        "max_bytes": 64
+       }
+      },
+      "output": {
+       "id": {
+        "kind": "str",
+        "max_bytes": 32
+       }
+      }
+     }
+    },
+    "output": {
+     "id": {
+      "kind": "str",
+      "max_bytes": 32
+     }
+    },
+    "code": [
+     {
+      "op": "receive",
+      "obligation": "signup",
+      "bind": {
+       "email": "e"
+      }
+     },
+     {
+      "op": "request",
+      "effect": "mail",
+      "payload": {
+       "to": {
+        "ref": "e"
+       }
+      },
+      "dst": "r"
+     },
+     {
+      "op": "await",
+      "effect": "mail",
+      "request": "r",
+      "bind": {
+       "valid": "ok",
+       "id": "mid",
+       "disposition": "d"
+      }
+     },
+     {
+      "op": "branch",
+      "a": {
+       "ref": "ok"
+      },
+      "b": {
+       "lit": {
+        "bool": true
+       }
+      },
+      "target": 4,
+      "otherwise": 6
+     },
+     {
+      "op": "set",
+      "dst": "id",
+      "a": {
+       "ref": "mid"
+      }
+     },
+     {
+      "op": "end",
+      "outcome": "succeeded"
+     },
+     {
+      "op": "end",
+      "outcome": "failed"
+     }
+    ]
+   }
+  },
+  "world": {
+   "answers": [
+    {
+     "call": {
+      "store": "A",
+      "subject": "alice",
+      "sequence": 2,
+      "ordinal": 0
+     },
+     "applied": false,
+     "answer": {
+      "cannot_tell": true
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "op": "create",
+    "store": "A",
+    "args": {
+     "profile": {
+      "version": "0.1",
+      "features": [
+       "release"
+      ]
+     },
+     "runs": [
+      {
+       "subject": "alice",
+       "program": "echo",
+       "pc": 0,
+       "data": {}
+      }
+     ],
+     "grants": {
+      "alice": [
+       "mailer"
+      ]
+     }
+    }
+   },
+   {
+    "op": "admit",
+    "store": "A",
+    "args": {
+     "transport_id": "t-1",
+     "logical_id": "signup-ada",
+     "target": "alice",
+     "obligation": "signup",
+     "operation": "submit",
+     "payload": {
+      "email": {
+       "str": "ada@example.org"
+      }
+     }
+    }
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 20
+    }
+   },
+   {
+    "op": "release",
+    "store": "A",
+    "args": {
+     "call": {
+      "store": "A",
+      "subject": "alice",
+      "sequence": 2,
+      "ordinal": 0
+     },
+     "reason": "operator checked mailbox"
+    }
+   },
+   {
+    "op": "close",
+    "store": "A"
+   },
+   {
+    "op": "open",
+    "store": "A"
+   },
+   {
+    "op": "release",
+    "store": "A",
+    "args": {
+     "call": {
+      "store": "A",
+      "subject": "alice",
+      "sequence": 2,
+      "ordinal": 0
+     },
+     "reason": "operator checked mailbox"
+    }
+   },
+   {
+    "op": "release",
+    "store": "A",
+    "args": {
+     "call": {
+      "store": "A",
+      "subject": "alice",
+      "sequence": 2,
+      "ordinal": 0
+     },
+     "reason": "again"
+    }
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 20
+    }
+   }
+  ]
+ },
+ {
+  "vector": "v0.1/replay/corrupt-deleted-intent",
+  "summary": "The echo program runs to completion with the world answering output id m-1. The store is closed, and alice's intent from entry 2 is deleted together with its call. Replay is called, then open.",
+  "level": "verifier",
+  "programs": {
+   "echo": {
+    "semantics": "alan-protocol/program/0.1",
+    "inputs": {
+     "signup": {
+      "email": {
+       "kind": "str",
+       "max_bytes": 64
+      }
+     }
+    },
+    "effects": {
+     "mail": {
+      "capability": "mailer",
+      "input": {
+       "to": {
+        "kind": "str",
+        "max_bytes": 64
+       }
+      },
+      "output": {
+       "id": {
+        "kind": "str",
+        "max_bytes": 32
+       }
+      }
+     }
+    },
+    "output": {
+     "id": {
+      "kind": "str",
+      "max_bytes": 32
+     }
+    },
+    "code": [
+     {
+      "op": "receive",
+      "obligation": "signup",
+      "bind": {
+       "email": "e"
+      }
+     },
+     {
+      "op": "request",
+      "effect": "mail",
+      "payload": {
+       "to": {
+        "ref": "e"
+       }
+      },
+      "dst": "r"
+     },
+     {
+      "op": "await",
+      "effect": "mail",
+      "request": "r",
+      "bind": {
+       "valid": "ok",
+       "id": "mid",
+       "disposition": "d"
+      }
+     },
+     {
+      "op": "branch",
+      "a": {
+       "ref": "ok"
+      },
+      "b": {
+       "lit": {
+        "bool": true
+       }
+      },
+      "target": 4,
+      "otherwise": 6
+     },
+     {
+      "op": "set",
+      "dst": "id",
+      "a": {
+       "ref": "mid"
+      }
+     },
+     {
+      "op": "end",
+      "outcome": "succeeded"
+     },
+     {
+      "op": "end",
+      "outcome": "failed"
+     }
+    ]
+   }
+  },
+  "world": {
+   "answers": [
+    {
+     "call": {
+      "store": "A",
+      "subject": "alice",
+      "sequence": 2,
+      "ordinal": 0
+     },
+     "applied": true,
+     "answer": {
+      "output": {
+       "id": {
+        "str": "m-1"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "op": "create",
+    "store": "A",
+    "args": {
+     "profile": {
+      "version": "0.1",
+      "features": []
+     },
+     "runs": [
+      {
+       "subject": "alice",
+       "program": "echo",
+       "pc": 0,
+       "data": {}
+      }
+     ],
+     "grants": {
+      "alice": [
+       "mailer"
+      ]
+     }
+    }
+   },
+   {
+    "op": "admit",
+    "store": "A",
+    "args": {
+     "transport_id": "t-1",
+     "logical_id": "signup-ada",
+     "target": "alice",
+     "obligation": "signup",
+     "operation": "submit",
+     "payload": {
+      "email": {
+       "str": "ada@example.org"
+      }
+     }
+    }
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 20
+    }
+   },
+   {
+    "op": "close",
+    "store": "A"
+   },
+   {
+    "op": "corrupt",
+    "store": "A",
+    "args": {
+     "operation": "delete_intent",
+     "intent": {
+      "store": "A",
+      "subject": "alice",
+      "sequence": 2,
+      "ordinal": 0
+     }
+    }
+   },
+   {
+    "op": "replay",
+    "store": "A"
+   },
+   {
+    "op": "open",
+    "store": "A"
+   }
+  ]
+ },
+ {
+  "vector": "v0.1/replay/corrupt-second-dispatch",
+  "summary": "The echo program runs to completion with the world answering output id m-1. The store is closed, and a second dispatch record for the mail call, with owner epoch 1, is added. Replay is called, then open.",
+  "level": "verifier",
+  "programs": {
+   "echo": {
+    "semantics": "alan-protocol/program/0.1",
+    "inputs": {
+     "signup": {
+      "email": {
+       "kind": "str",
+       "max_bytes": 64
+      }
+     }
+    },
+    "effects": {
+     "mail": {
+      "capability": "mailer",
+      "input": {
+       "to": {
+        "kind": "str",
+        "max_bytes": 64
+       }
+      },
+      "output": {
+       "id": {
+        "kind": "str",
+        "max_bytes": 32
+       }
+      }
+     }
+    },
+    "output": {
+     "id": {
+      "kind": "str",
+      "max_bytes": 32
+     }
+    },
+    "code": [
+     {
+      "op": "receive",
+      "obligation": "signup",
+      "bind": {
+       "email": "e"
+      }
+     },
+     {
+      "op": "request",
+      "effect": "mail",
+      "payload": {
+       "to": {
+        "ref": "e"
+       }
+      },
+      "dst": "r"
+     },
+     {
+      "op": "await",
+      "effect": "mail",
+      "request": "r",
+      "bind": {
+       "valid": "ok",
+       "id": "mid",
+       "disposition": "d"
+      }
+     },
+     {
+      "op": "branch",
+      "a": {
+       "ref": "ok"
+      },
+      "b": {
+       "lit": {
+        "bool": true
+       }
+      },
+      "target": 4,
+      "otherwise": 6
+     },
+     {
+      "op": "set",
+      "dst": "id",
+      "a": {
+       "ref": "mid"
+      }
+     },
+     {
+      "op": "end",
+      "outcome": "succeeded"
+     },
+     {
+      "op": "end",
+      "outcome": "failed"
+     }
+    ]
+   }
+  },
+  "world": {
+   "answers": [
+    {
+     "call": {
+      "store": "A",
+      "subject": "alice",
+      "sequence": 2,
+      "ordinal": 0
+     },
+     "applied": true,
+     "answer": {
+      "output": {
+       "id": {
+        "str": "m-1"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "op": "create",
+    "store": "A",
+    "args": {
+     "profile": {
+      "version": "0.1",
+      "features": []
+     },
+     "runs": [
+      {
+       "subject": "alice",
+       "program": "echo",
+       "pc": 0,
+       "data": {}
+      }
+     ],
+     "grants": {
+      "alice": [
+       "mailer"
+      ]
+     }
+    }
+   },
+   {
+    "op": "admit",
+    "store": "A",
+    "args": {
+     "transport_id": "t-1",
+     "logical_id": "signup-ada",
+     "target": "alice",
+     "obligation": "signup",
+     "operation": "submit",
+     "payload": {
+      "email": {
+       "str": "ada@example.org"
+      }
+     }
+    }
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 20
+    }
+   },
+   {
+    "op": "close",
+    "store": "A"
+   },
+   {
+    "op": "corrupt",
+    "store": "A",
+    "args": {
+     "operation": "add_second_dispatch_record",
+     "intent": {
+      "store": "A",
+      "subject": "alice",
+      "sequence": 2,
+      "ordinal": 0
+     },
+     "epoch": 1
+    }
+   },
+   {
+    "op": "replay",
+    "store": "A"
+   },
+   {
+    "op": "open",
+    "store": "A"
+   }
+  ]
+ },
+ {
+  "vector": "v0.1/replay/corrupt-successor",
+  "summary": "The counter program runs to completion. The store is closed, and the recorded successor of alice's entry 2 is changed so that n is 5. Replay is called, then open.",
+  "level": "verifier",
+  "programs": {
+   "counter": {
+    "semantics": "alan-protocol/program/0.1",
+    "inputs": {},
+    "effects": {},
+    "output": {
+     "n": {
+      "kind": "int"
+     }
+    },
+    "code": [
+     {
+      "op": "set",
+      "dst": "n",
+      "a": {
+       "lit": {
+        "int": "0"
+       }
+      }
+     },
+     {
+      "op": "add",
+      "dst": "n",
+      "a": {
+       "ref": "n"
+      },
+      "b": {
+       "lit": {
+        "int": "1"
+       }
+      }
+     },
+     {
+      "op": "branch",
+      "a": {
+       "ref": "n"
+      },
+      "b": {
+       "lit": {
+        "int": "3"
+       }
+      },
+      "target": 3,
+      "otherwise": 1
+     },
+     {
+      "op": "end",
+      "outcome": "succeeded"
+     }
+    ]
+   }
+  },
+  "world": {
+   "answers": []
+  },
+  "steps": [
+   {
+    "op": "create",
+    "store": "A",
+    "args": {
+     "profile": {
+      "version": "0.1",
+      "features": []
+     },
+     "runs": [
+      {
+       "subject": "alice",
+       "program": "counter",
+       "pc": 0,
+       "data": {}
+      }
+     ],
+     "grants": {
+      "alice": []
+     }
+    }
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 100
+    }
+   },
+   {
+    "op": "close",
+    "store": "A"
+   },
+   {
+    "op": "corrupt",
+    "store": "A",
+    "args": {
+     "operation": "set_successor_field",
+     "run": "alice",
+     "entry": 2,
+     "variable": "n",
+     "value": {
+      "int": "5"
+     }
+    }
+   },
+   {
+    "op": "replay",
+    "store": "A"
+   },
+   {
+    "op": "open",
+    "store": "A"
+   }
+  ]
+ },
+ {
+  "vector": "v0.1/replay/report",
+  "summary": "The echo program runs to completion with the world answering output id m-1. Replay is called while the owner still holds the store, then inspect.",
+  "level": "verifier",
+  "programs": {
+   "echo": {
+    "semantics": "alan-protocol/program/0.1",
+    "inputs": {
+     "signup": {
+      "email": {
+       "kind": "str",
+       "max_bytes": 64
+      }
+     }
+    },
+    "effects": {
+     "mail": {
+      "capability": "mailer",
+      "input": {
+       "to": {
+        "kind": "str",
+        "max_bytes": 64
+       }
+      },
+      "output": {
+       "id": {
+        "kind": "str",
+        "max_bytes": 32
+       }
+      }
+     }
+    },
+    "output": {
+     "id": {
+      "kind": "str",
+      "max_bytes": 32
+     }
+    },
+    "code": [
+     {
+      "op": "receive",
+      "obligation": "signup",
+      "bind": {
+       "email": "e"
+      }
+     },
+     {
+      "op": "request",
+      "effect": "mail",
+      "payload": {
+       "to": {
+        "ref": "e"
+       }
+      },
+      "dst": "r"
+     },
+     {
+      "op": "await",
+      "effect": "mail",
+      "request": "r",
+      "bind": {
+       "valid": "ok",
+       "id": "mid",
+       "disposition": "d"
+      }
+     },
+     {
+      "op": "branch",
+      "a": {
+       "ref": "ok"
+      },
+      "b": {
+       "lit": {
+        "bool": true
+       }
+      },
+      "target": 4,
+      "otherwise": 6
+     },
+     {
+      "op": "set",
+      "dst": "id",
+      "a": {
+       "ref": "mid"
+      }
+     },
+     {
+      "op": "end",
+      "outcome": "succeeded"
+     },
+     {
+      "op": "end",
+      "outcome": "failed"
+     }
+    ]
+   }
+  },
+  "world": {
+   "answers": [
+    {
+     "call": {
+      "store": "A",
+      "subject": "alice",
+      "sequence": 2,
+      "ordinal": 0
+     },
+     "applied": true,
+     "answer": {
+      "output": {
+       "id": {
+        "str": "m-1"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "op": "create",
+    "store": "A",
+    "args": {
+     "profile": {
+      "version": "0.1",
+      "features": []
+     },
+     "runs": [
+      {
+       "subject": "alice",
+       "program": "echo",
+       "pc": 0,
+       "data": {}
+      }
+     ],
+     "grants": {
+      "alice": [
+       "mailer"
+      ]
+     }
+    }
+   },
+   {
+    "op": "admit",
+    "store": "A",
+    "args": {
+     "transport_id": "t-1",
+     "logical_id": "signup-ada",
+     "target": "alice",
+     "obligation": "signup",
+     "operation": "submit",
+     "payload": {
+      "email": {
+       "str": "ada@example.org"
+      }
+     }
+    }
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 20
+    }
+   },
+   {
+    "op": "replay",
+    "store": "A"
+   },
+   {
+    "op": "inspect",
+    "store": "A"
+   }
+  ]
+ }
+]

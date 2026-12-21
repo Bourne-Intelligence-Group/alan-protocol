@@ -1,0 +1,69 @@
+# Vector format
+
+A conformance vector is one JSON file under `vectors/`, valid against [vector.schema.json](vector.schema.json). Its programs are valid against [program.schema.json](program.schema.json). This page gives the meaning of each part. It is normative for vectors and harnesses.
+
+## Structure
+
+| Member | Meaning |
+| --- | --- |
+| `vector` | ID, equal to the path under `vectors/` without `.json` |
+| `title`, `summary` | What the vector tests. `summary` describes the scenario and never states an expected outcome, because it goes to blind reviewers |
+| `level` | `verifier` or `executor` ([spec README](../spec/README.md#conformance-levels)) |
+| `clauses` | The clauses the vector tests |
+| `depends_on` | Open normative decisions the vector depends on. Approved vectors have none |
+| `programs` | Program documents by local name. Stores refer to them by that name |
+| `world` | The scripted external world ([below](#the-external-world)) |
+| `steps` | Operations in order, each with its expectation |
+| `provenance` | Status, specification revision, author, reviews |
+
+## Stores
+
+A vector may use several stores, named `A`, `B` and so on. A store exists from its `create` step. The initial state of every store is built by operations; a vector never supplies stored state directly. After `create`, the creating process owns the store, as [OP-CREATE-1] says.
+
+## Values and identities
+
+Values use the typed form `{"int": "-5"}`, `{"str": "x"}`, `{"bool": true}`. This is the vector file format; it does not decide the protocol's encoding (ND-1).
+
+A vector never writes an identity string, an external key or a namespace. It names a call by `{"store", "subject", "sequence", "ordinal"}`, an input observation by its logical identity, and a result observation by `{"result_of": call}`. Where a run's data holds an intent identity (the `dst` of `request`), the expectation is `{"intent_identity_of": call}`, which the harness resolves with the implementation's own identity function. Where an operation needs a call's external key, the argument is `{"external_key_of": call}`.
+
+## Steps
+
+Each step names an operation (`op`), a store and its arguments (`args`), may place a crash (`crash`), and states what is expected (`expect`).
+
+| `op` | `args` | `expect.result` on success |
+| --- | --- | --- |
+| `create` | `profile` `{version, features}`, `runs` list of `{subject, program, pc, data}`, `grants` map from subject to capability list | `{}` |
+| `open` | none | `{"epoch": n}` |
+| `close` | none | `{}` |
+| `admit` | `transport_id` (a string or `{"external_key_of": call}`), `logical_id`, `target`, `obligation`, `operation`, `payload` | `{"result": "accepted"}` or `{"result": "refused", "reason": r}` |
+| `run` | `max_steps` | `{"steps": n, "quiescent": b}` |
+| `release` | `call`, `reason` | `{"record": result record}` |
+| `fence` | `key` (`{"external_key_of": call}` or a string) | `{"answer": "admitted", "payload": p}`, `{"answer": "refused"}` or `{"answer": "fenced"}` |
+| `adopt` | `call`, `answer` (as `fence` returns it) | `{"record": result record}` |
+| `replay` | none | `{"report": {...}}` ([REPLAY-8]): `runs` map from subject to `{status, sequence}`, `observations` `{consumed, pending}`, `calls` map from state to count; a state with count 0 may be omitted, and the harness treats an omitted state as 0 |
+| `inspect` | none | none; use `expect.state` |
+| `corrupt` | `operation` and its arguments ([CORRUPT-1]) | `{}` |
+
+`expect` holds at most one of `result`, `error` (an [error class](../spec/03-operations.md#error-classes)) and `crashed`. Its other members are checked after the step:
+
+- `dispatches`: exactly the dispatches the external world received during this step, compared as a set. An empty list asserts that nothing was sent. For a step that crashes, it lists what the world received before the crash.
+- Observation references: `{"input": logical_id}` for an input observation, `{"result_of": call}` for a result observation.
+- `new_observations`: the observations this step recorded (intermediate observations).
+- `state`: a partial observable state. Only the members given are compared. `calls_exactly` and `observations_exactly` make the lists exhaustive.
+- `invariants`: invariants of [chapter 07](../spec/07-invariants.md) to evaluate at this boundary. The harness evaluates them over the observable state and the trace of all dispatches so far.
+
+A result record (`record`, or `result` in a call's state) is a payload that includes `valid` and `disposition` ([VAL-6]).
+
+## Crashes
+
+A step with `crash` runs the operation and crashes the owner at the named point ([chapter 05](../spec/05-persistence.md#crash-points)), for the named call or entry. The step expects `{"crashed": true}`. The store then has no owner; the next step on it is usually `open`. If the operation finishes without reaching the point, the harness reports the vector as unusable on that implementation, not as a conformance failure.
+
+## The external world
+
+`world.answers` scripts each call the world may receive: whether the world applied it (`applied`, the external outcome) and what it tells the store (`answer`: `output`, `failure`, `cannot_tell`, or `none` when the answer never reaches the store because of a crash). The external outcome and the answer are independent: a world can apply a call and answer `cannot_tell`. Expectations about the store are about its knowledge; `applied` exists so that a reader can see what the store does not know, and so invariant checks can use it.
+
+A world never re-applies a call it has already received. A dispatch of a call with no scripted answer makes the vector unusable.
+
+## Corruption
+
+A `corrupt` step applies one logical corruption operation ([CORRUPT-1]) to a store that has no owner. The harness maps it onto the implementation's representation. If the representation cannot hold the corrupted state, the harness reports that ([CORRUPT-3]) and the vector is satisfied for that implementation.

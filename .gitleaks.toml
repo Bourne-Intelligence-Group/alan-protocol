@@ -1,0 +1,11 @@
+# gitleaks configuration. The default rules apply in full. The allowlist only
+# removes the SHA-256 specification revisions that every vector carries.
+title = "ALAN protocol secret scan"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "SHA-256 digests (specification revisions pinned in vectors)"
+regexTarget = "secret"
+regexes = ['''^[0-9a-f]{64}$''']
