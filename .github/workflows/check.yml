@@ -1,0 +1,66 @@
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    name: Specification and vectors
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Checker
+        run: python3 tools/check.py
+      - name: Tools use only the standard library
+        run: |
+          python3 - <<'PY'
+          import ast, pathlib, sys
+          bad = []
+          for p in pathlib.Path("tools").rglob("*.py"):
+              for node in ast.walk(ast.parse(p.read_text())):
+                  names = [a.name for a in node.names] if isinstance(node, ast.Import) else [node.module] if isinstance(node, ast.ImportFrom) and node.level == 0 else []
+                  for n in names:
+                      if n and n.split(".")[0] not in sys.stdlib_module_names:
+                          bad.append(f"{p}: {n}")
+          print("\n".join(bad)); sys.exit(1 if bad else 0)
+          PY
+      - name: License
+        run: grep -q "Apache License" LICENSE && grep -q "Version 2.0" LICENSE
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27.5"
+      - run: go install github.com/zricethezav/gitleaks/v8@v8.30.1
+      - name: Scanner catches a planted token
+        run: |
+          dir="$(mktemp -d)"
+          token="ghp_$(head -c 512 /dev/urandom | tr -dc 'A-Za-z0-9' | head -c 36)"
+          printf 'token = "%s"\n' "$token" > "$dir/planted.txt"
+          if "$(go env GOPATH)/bin/gitleaks" dir --no-banner --redact --config .gitleaks.toml "$dir"; then
+            echo "gitleaks missed a planted GitHub token"; exit 1
+          fi
+      - name: Scan new commits
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          range="$HEAD"
+          if [ -n "$BASE" ] && git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            range="$BASE..$HEAD"
+          fi
+          echo "Scanning $range"
+          "$(go env GOPATH)/bin/gitleaks" git --no-banner --redact --config .gitleaks.toml --log-opts="$range" .

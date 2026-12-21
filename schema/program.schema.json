@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Bourne-Intelligence-Group/alan-protocol/schema/program.schema.json",
+  "title": "ALAN protocol 0.1 program document (logical structure, spec 02 PROG-1 to PROG-4)",
+  "description": "The logical structure of a program document. Well-formedness rules that a schema cannot express (targets in range, declared names, bind fields) are in PROG-4. The canonical byte encoding is pending ND-1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["semantics", "inputs", "effects", "output", "code"],
+  "properties": {
+    "semantics": {"const": "alan-protocol/program/0.1"},
+    "inputs": {"type": "object", "additionalProperties": {"$ref": "#/$defs/record"}},
+    "effects": {"type": "object", "additionalProperties": {"$ref": "#/$defs/effect"}},
+    "output": {"$ref": "#/$defs/record"},
+    "code": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/instruction"}}
+  },
+  "$defs": {
+    "name": {"type": "string", "minLength": 1},
+    "index": {"type": "integer", "minimum": 0},
+    "value": {
+      "oneOf": [
+        {"type": "object", "additionalProperties": false, "required": ["int"], "properties": {"int": {"type": "string", "pattern": "^(0|-?[1-9][0-9]{0,18})$"}}},
+        {"type": "object", "additionalProperties": false, "required": ["str"], "properties": {"str": {"type": "string"}}},
+        {"type": "object", "additionalProperties": false, "required": ["bool"], "properties": {"bool": {"type": "boolean"}}}
+      ]
+    },
+    "fieldType": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": {"enum": ["int", "str", "bool"]},
+        "max_bytes": {"type": "integer", "minimum": 1},
+        "allowed": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}}
+      },
+      "if": {"properties": {"kind": {"const": "str"}}},
+      "then": {"required": ["max_bytes"]},
+      "else": {"not": {"anyOf": [{"required": ["max_bytes"]}, {"required": ["allowed"]}]}}
+    },
+    "record": {"type": "object", "additionalProperties": {"$ref": "#/$defs/fieldType"}},
+    "effect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capability", "input", "output"],
+      "properties": {
+        "capability": {"$ref": "#/$defs/name"},
+        "input": {"$ref": "#/$defs/record"},
+        "output": {"$ref": "#/$defs/record"}
+      }
+    },
+    "operand": {
+      "type": "object",
+      "additionalProperties": false,
+      "oneOf": [{"required": ["ref"]}, {"required": ["lit"]}],
+      "properties": {
+        "ref": {"$ref": "#/$defs/name"},
+        "lit": {"$ref": "#/$defs/value"},
+        "offset": {"type": "string", "pattern": "^-?[1-9][0-9]{0,18}$", "description": "Absent when zero (ENC-3)."}
+      }
+    },
+    "bind": {"type": "object", "additionalProperties": {"$ref": "#/$defs/name"}},
+    "instruction": {
+      "oneOf": [
+        {"type": "object", "additionalProperties": false, "required": ["op", "dst", "a"], "properties": {"op": {"const": "set"}, "dst": {"$ref": "#/$defs/name"}, "a": {"$ref": "#/$defs/operand"}}},
+        {"type": "object", "additionalProperties": false, "required": ["op", "dst", "a", "b"], "properties": {"op": {"const": "add"}, "dst": {"$ref": "#/$defs/name"}, "a": {"$ref": "#/$defs/operand"}, "b": {"$ref": "#/$defs/operand"}}},
+        {"type": "object", "additionalProperties": false, "required": ["op", "a", "b", "target", "otherwise"], "properties": {"op": {"const": "branch"}, "a": {"$ref": "#/$defs/operand"}, "b": {"$ref": "#/$defs/operand"}, "target": {"$ref": "#/$defs/index"}, "otherwise": {"$ref": "#/$defs/index"}}},
+        {"type": "object", "additionalProperties": false, "required": ["op", "target"], "properties": {"op": {"const": "jump"}, "target": {"$ref": "#/$defs/index"}}},
+        {"type": "object", "additionalProperties": false, "required": ["op", "effect", "payload", "dst"], "properties": {"op": {"const": "request"}, "effect": {"$ref": "#/$defs/name"}, "payload": {"type": "object", "additionalProperties": {"$ref": "#/$defs/operand"}}, "dst": {"$ref": "#/$defs/name"}}},
+        {"type": "object", "additionalProperties": false, "required": ["op", "obligation", "bind"], "properties": {"op": {"const": "receive"}, "obligation": {"$ref": "#/$defs/name"}, "bind": {"$ref": "#/$defs/bind"}}},
+        {"type": "object", "additionalProperties": false, "required": ["op", "effect", "request", "bind"], "properties": {"op": {"const": "await"}, "effect": {"$ref": "#/$defs/name"}, "request": {"$ref": "#/$defs/name"}, "bind": {"$ref": "#/$defs/bind"}}},
+        {"type": "object", "additionalProperties": false, "required": ["op", "outcome"], "properties": {"op": {"const": "end"}, "outcome": {"enum": ["succeeded", "failed"]}}}
+      ]
+    }
+  }
+}

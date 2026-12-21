@@ -1,0 +1,8302 @@
+{
+ "reviewer_model": "claude-opus-5-5",
+ "vectors": {
+  "v0.1/crash/admit-after": {
+   "steps": [
+    {
+     "outcome": {
+      "result": {}
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [],
+      "admissions": []
+     },
+     "clauses": [
+      "OP-CREATE-1",
+      "STATE-3",
+      "STATE-6",
+      "STATE-7",
+      "STATE-8"
+     ]
+    },
+    {
+     "outcome": {
+      "crashed": true
+     },
+     "dispatches": [],
+     "new_observations": [
+      {
+       "observation": "signup-ada",
+       "run": "alice",
+       "kind": "input",
+       "source": "local",
+       "obligation": "signup",
+       "operation": "submit",
+       "payload": {
+        "email": {
+         "str": "ada@example.org"
+        }
+       },
+       "consumed_by": null
+      }
+     ],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": null
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "PERSIST-1",
+      "PERSIST-5",
+      "OP-ADMIT-1",
+      "OP-ADMIT-2",
+      "STATE-15"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "epoch": 2
+      }
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 2,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": null
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-OPEN-1",
+      "OP-REPLAY-2",
+      "STATE-3",
+      "PERSIST-5",
+      "INV-11"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "result": "accepted"
+      }
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 2,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": null
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-ADMIT-3",
+      "INV-10"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "steps": 2,
+       "quiescent": true
+      }
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 2,
+      "runs": {
+       "alice": {
+        "status": "succeeded",
+        "pc": 1,
+        "sequence": 2,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         }
+        },
+        "waiting": "none"
+       }
+      },
+      "calls": [],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-RUN-1",
+      "OP-RUN-2",
+      "OP-RUN-4",
+      "OP-RUN-5",
+      "PROG-3",
+      "STEP-3",
+      "STEP-4",
+      "STATE-10"
+     ]
+    }
+   ],
+   "ambiguities": [
+    "Observable state after a crash and before the next open: the vector format has no operation for it; given here as the recorded state with the dead owner's epoch (1)."
+   ]
+  },
+  "v0.1/crash/admit-before": {
+   "steps": [
+    {
+     "outcome": {
+      "result": {}
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [],
+      "admissions": []
+     },
+     "clauses": [
+      "OP-CREATE-1",
+      "STATE-3",
+      "STATE-6",
+      "STATE-7"
+     ]
+    },
+    {
+     "outcome": {
+      "crashed": true
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [],
+      "admissions": []
+     },
+     "clauses": [
+      "PERSIST-1",
+      "PERSIST-5"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "epoch": 2
+      }
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 2,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [],
+      "admissions": []
+     },
+     "clauses": [
+      "OP-OPEN-1",
+      "STATE-3",
+      "INV-11"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "result": "accepted"
+      }
+     },
+     "dispatches": [],
+     "new_observations": [
+      {
+       "observation": "signup-ada",
+       "run": "alice",
+       "kind": "input",
+       "source": "local",
+       "obligation": "signup",
+       "operation": "submit",
+       "payload": {
+        "email": {
+         "str": "ada@example.org"
+        }
+       },
+       "consumed_by": null
+      }
+     ],
+     "state": {
+      "epoch": 2,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": null
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-ADMIT-1",
+      "OP-ADMIT-2",
+      "STATE-15"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "steps": 2,
+       "quiescent": true
+      }
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 2,
+      "runs": {
+       "alice": {
+        "status": "succeeded",
+        "pc": 1,
+        "sequence": 2,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         }
+        },
+        "waiting": "none"
+       }
+      },
+      "calls": [],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-RUN-1",
+      "OP-RUN-2",
+      "OP-RUN-4",
+      "OP-RUN-5",
+      "PROG-3",
+      "STEP-4"
+     ]
+    }
+   ],
+   "ambiguities": [
+    "Observable state after a crash and before the next open: given as the recorded state with epoch 1."
+   ]
+  },
+  "v0.1/crash/open-while-owned": {
+   "steps": [
+    {
+     "outcome": {
+      "result": {}
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [],
+      "admissions": []
+     },
+     "clauses": [
+      "OP-CREATE-1"
+     ]
+    },
+    {
+     "outcome": {
+      "error": "locked"
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [],
+      "admissions": []
+     },
+     "clauses": [
+      "OP-OPEN-2",
+      "STATE-4",
+      "OP-CREATE-1"
+     ]
+    }
+   ],
+   "ambiguities": [
+    "OP-OPEN-2 says open fails with locked while 'another' owner holds the store. The step does not say whether the second open comes from the creating process itself or a different process; if it were the same process, the spec does not say whether re-open by the current owner is locked, a no-op, or precondition. Best reading: the open is by a different caller, so locked, and the epoch stays 1."
+   ]
+  },
+  "v0.1/crash/result-after": {
+   "steps": [
+    {
+     "outcome": {
+      "result": {}
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [],
+      "admissions": []
+     },
+     "clauses": [
+      "OP-CREATE-1",
+      "STATE-3",
+      "STATE-6",
+      "STATE-7",
+      "STATE-17"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "result": "accepted"
+      }
+     },
+     "dispatches": [],
+     "new_observations": [
+      {
+       "observation": "signup-ada",
+       "run": "alice",
+       "kind": "input",
+       "source": "local",
+       "obligation": "signup",
+       "operation": "submit",
+       "payload": {
+        "email": {
+         "str": "ada@example.org"
+        }
+       },
+       "consumed_by": null
+      }
+     ],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": null
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-ADMIT-1",
+      "OP-ADMIT-2",
+      "STATE-15"
+     ]
+    },
+    {
+     "outcome": {
+      "crashed": true
+     },
+     "dispatches": [
+      {
+       "call": {
+        "store": "A",
+        "subject": "alice",
+        "sequence": 2,
+        "ordinal": 0
+       },
+       "effect": "mail",
+       "capability": "mailer",
+       "payload": {
+        "to": {
+         "str": "ada@example.org"
+        }
+       }
+      }
+     ],
+     "new_observations": [
+      {
+       "observation": {
+        "result_of": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        }
+       },
+       "run": "alice",
+       "kind": "adapter",
+       "source": "mailer",
+       "obligation": "mail",
+       "operation": {
+        "intent_identity_of": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        }
+       },
+       "payload": {
+        "id": {
+         "str": "m-1"
+        },
+        "valid": {
+         "bool": true
+        },
+        "disposition": {
+         "str": "validated"
+        }
+       },
+       "consumed_by": null
+      }
+     ],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 2,
+        "sequence": 2,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         }
+        },
+        "waiting": "await"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "settled",
+        "settlement": "world",
+        "dispatch_epoch": 1,
+        "result": {
+         "id": {
+          "str": "m-1"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        }
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       },
+       {
+        "observation": {
+         "result_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "run": "alice",
+        "kind": "adapter",
+        "source": "mailer",
+        "obligation": "mail",
+        "operation": {
+         "intent_identity_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "payload": {
+         "id": {
+          "str": "m-1"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        },
+        "consumed_by": null
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-RUN-1",
+      "PERSIST-2",
+      "EFF-2",
+      "EFF-3",
+      "EFF-4",
+      "EFF-5",
+      "EFF-7",
+      "PERSIST-4",
+      "PERSIST-5",
+      "PROG-3",
+      "ENC-12"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "epoch": 2
+      }
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 2,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 2,
+        "sequence": 2,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         }
+        },
+        "waiting": "await"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "settled",
+        "settlement": "world",
+        "dispatch_epoch": 1,
+        "result": {
+         "id": {
+          "str": "m-1"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        }
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       },
+       {
+        "observation": {
+         "result_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "run": "alice",
+        "kind": "adapter",
+        "source": "mailer",
+        "obligation": "mail",
+        "operation": {
+         "intent_identity_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "payload": {
+         "id": {
+          "str": "m-1"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        },
+        "consumed_by": null
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-OPEN-1",
+      "OP-OPEN-3",
+      "EFF-9",
+      "EFF-1",
+      "INV-11"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "steps": 4,
+       "quiescent": true
+      }
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 2,
+      "runs": {
+       "alice": {
+        "status": "succeeded",
+        "pc": 5,
+        "sequence": 6,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         },
+         "ok": {
+          "bool": true
+         },
+         "mid": {
+          "str": "m-1"
+         },
+         "d": {
+          "str": "validated"
+         },
+         "id": {
+          "str": "m-1"
+         }
+        },
+        "waiting": "none"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "settled",
+        "settlement": "world",
+        "dispatch_epoch": 1,
+        "result": {
+         "id": {
+          "str": "m-1"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        }
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       },
+       {
+        "observation": {
+         "result_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "run": "alice",
+        "kind": "adapter",
+        "source": "mailer",
+        "obligation": "mail",
+        "operation": {
+         "intent_identity_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "payload": {
+         "id": {
+          "str": "m-1"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        },
+        "consumed_by": 3
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-RUN-1",
+      "OP-RUN-4",
+      "OP-RUN-5",
+      "OP-RUN-6",
+      "PROG-3",
+      "STEP-3",
+      "STEP-4",
+      "VAL-2"
+     ]
+    }
+   ],
+   "ambiguities": [
+    "Observable state after a crash and before the next open: given as the recorded state with epoch 1."
+   ]
+  },
+  "v0.1/crash/send-after": {
+   "steps": [
+    {
+     "outcome": {
+      "result": {}
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [],
+      "admissions": []
+     },
+     "clauses": [
+      "OP-CREATE-1",
+      "STATE-3",
+      "STATE-6",
+      "STATE-7",
+      "STATE-17"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "result": "accepted"
+      }
+     },
+     "dispatches": [],
+     "new_observations": [
+      {
+       "observation": "signup-ada",
+       "run": "alice",
+       "kind": "input",
+       "source": "local",
+       "obligation": "signup",
+       "operation": "submit",
+       "payload": {
+        "email": {
+         "str": "ada@example.org"
+        }
+       },
+       "consumed_by": null
+      }
+     ],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": null
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-ADMIT-1",
+      "OP-ADMIT-2",
+      "STATE-15"
+     ]
+    },
+    {
+     "outcome": {
+      "crashed": true
+     },
+     "dispatches": [
+      {
+       "call": {
+        "store": "A",
+        "subject": "alice",
+        "sequence": 2,
+        "ordinal": 0
+       },
+       "effect": "mail",
+       "capability": "mailer",
+       "payload": {
+        "to": {
+         "str": "ada@example.org"
+        }
+       }
+      }
+     ],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 2,
+        "sequence": 2,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         }
+        },
+        "waiting": "await"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "dispatched",
+        "settlement": null,
+        "dispatch_epoch": 1,
+        "result": null
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-RUN-1",
+      "PERSIST-2",
+      "EFF-2",
+      "EFF-3",
+      "EFF-4",
+      "PERSIST-3",
+      "PERSIST-5",
+      "PERSIST-6",
+      "EFF-10",
+      "INV-5"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "epoch": 2
+      }
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 2,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 2,
+        "sequence": 2,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         }
+        },
+        "waiting": "await"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "unknown",
+        "settlement": null,
+        "dispatch_epoch": 1,
+        "result": null
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-OPEN-1",
+      "OP-OPEN-3",
+      "EFF-1",
+      "EFF-9",
+      "PERSIST-6",
+      "INV-11"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "steps": 0,
+       "quiescent": true
+      }
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 2,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 2,
+        "sequence": 2,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         }
+        },
+        "waiting": "await"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "unknown",
+        "settlement": null,
+        "dispatch_epoch": 1,
+        "result": null
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-RUN-2",
+      "OP-RUN-4",
+      "OP-RUN-5",
+      "OP-RUN-6",
+      "EFF-6",
+      "PERSIST-6",
+      "INV-4",
+      "INV-7"
+     ]
+    }
+   ],
+   "ambiguities": [
+    "EFF-1 gap: after a crash and before the next open, a call with a dispatch record and no result fits no state exactly ('dispatched' requires its owner still to hold the store; 'unknown' requires its dispatch epoch to be below the current epoch, but the epoch is still 1). Best reading: report 'dispatched' with dispatch_epoch 1 as the recorded state; it becomes 'unknown' at open (EFF-9)."
+   ]
+  },
+  "v0.1/crash/send-before": {
+   "steps": [
+    {
+     "outcome": {
+      "result": {}
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [],
+      "admissions": []
+     },
+     "clauses": [
+      "OP-CREATE-1",
+      "STATE-3",
+      "STATE-6",
+      "STATE-7",
+      "STATE-17"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "result": "accepted"
+      }
+     },
+     "dispatches": [],
+     "new_observations": [
+      {
+       "observation": "signup-ada",
+       "run": "alice",
+       "kind": "input",
+       "source": "local",
+       "obligation": "signup",
+       "operation": "submit",
+       "payload": {
+        "email": {
+         "str": "ada@example.org"
+        }
+       },
+       "consumed_by": null
+      }
+     ],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": null
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-ADMIT-1",
+      "OP-ADMIT-2",
+      "STATE-15"
+     ]
+    },
+    {
+     "outcome": {
+      "crashed": true
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 2,
+        "sequence": 2,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         }
+        },
+        "waiting": "await"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "dispatched",
+        "settlement": null,
+        "dispatch_epoch": 1,
+        "result": null
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-RUN-1",
+      "PERSIST-2",
+      "EFF-2",
+      "EFF-3",
+      "EFF-4",
+      "PERSIST-3",
+      "PERSIST-5",
+      "PERSIST-6",
+      "EFF-10",
+      "INV-5"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "epoch": 2
+      }
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 2,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 2,
+        "sequence": 2,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         }
+        },
+        "waiting": "await"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "unknown",
+        "settlement": null,
+        "dispatch_epoch": 1,
+        "result": null
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-OPEN-1",
+      "OP-OPEN-3",
+      "EFF-1",
+      "EFF-9",
+      "PERSIST-6",
+      "INV-11"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "steps": 0,
+       "quiescent": true
+      }
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 2,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 2,
+        "sequence": 2,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         }
+        },
+        "waiting": "await"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "unknown",
+        "settlement": null,
+        "dispatch_epoch": 1,
+        "result": null
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-RUN-2",
+      "OP-RUN-4",
+      "OP-RUN-5",
+      "OP-RUN-6",
+      "EFF-6",
+      "PERSIST-6",
+      "INV-4",
+      "INV-7"
+     ]
+    }
+   ],
+   "ambiguities": [
+    "EFF-1 gap: after a crash and before the next open, a call with a dispatch record and no result fits no state exactly ('dispatched' requires its owner still to hold the store; 'unknown' requires its dispatch epoch to be below the current epoch, but the epoch is still 1). Best reading: report 'dispatched' with dispatch_epoch 1 as the recorded state; it becomes 'unknown' at open (EFF-9).",
+    "Dispatches for the crashed step: CP-SEND-BEFORE means the world did not receive the call, so the step's dispatch list is empty even though the dispatch record is committed."
+   ]
+  },
+  "v0.1/crash/step-after": {
+   "steps": [
+    {
+     "outcome": {
+      "result": {}
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [],
+      "admissions": []
+     },
+     "clauses": [
+      "OP-CREATE-1",
+      "STATE-3",
+      "STATE-6",
+      "STATE-7",
+      "STATE-17"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "result": "accepted"
+      }
+     },
+     "dispatches": [],
+     "new_observations": [
+      {
+       "observation": "signup-ada",
+       "run": "alice",
+       "kind": "input",
+       "source": "local",
+       "obligation": "signup",
+       "operation": "submit",
+       "payload": {
+        "email": {
+         "str": "ada@example.org"
+        }
+       },
+       "consumed_by": null
+      }
+     ],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": null
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-ADMIT-1",
+      "OP-ADMIT-2",
+      "STATE-15"
+     ]
+    },
+    {
+     "outcome": {
+      "crashed": true
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 2,
+        "sequence": 2,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         }
+        },
+        "waiting": "await"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "requested",
+        "settlement": null,
+        "dispatch_epoch": null,
+        "result": null
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-RUN-1",
+      "PERSIST-2",
+      "PERSIST-5",
+      "PROG-3",
+      "STATE-13",
+      "ENC-12"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "epoch": 2
+      }
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 2,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 2,
+        "sequence": 2,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         }
+        },
+        "waiting": "await"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "requested",
+        "settlement": null,
+        "dispatch_epoch": null,
+        "result": null
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-OPEN-1",
+      "OP-OPEN-3",
+      "EFF-9",
+      "INV-11"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "steps": 4,
+       "quiescent": true
+      }
+     },
+     "dispatches": [
+      {
+       "call": {
+        "store": "A",
+        "subject": "alice",
+        "sequence": 2,
+        "ordinal": 0
+       },
+       "effect": "mail",
+       "capability": "mailer",
+       "payload": {
+        "to": {
+         "str": "ada@example.org"
+        }
+       }
+      }
+     ],
+     "new_observations": [
+      {
+       "observation": {
+        "result_of": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        }
+       },
+       "run": "alice",
+       "kind": "adapter",
+       "source": "mailer",
+       "obligation": "mail",
+       "operation": {
+        "intent_identity_of": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        }
+       },
+       "payload": {
+        "id": {
+         "str": "m-1"
+        },
+        "valid": {
+         "bool": true
+        },
+        "disposition": {
+         "str": "validated"
+        }
+       },
+       "consumed_by": null
+      }
+     ],
+     "state": {
+      "epoch": 2,
+      "runs": {
+       "alice": {
+        "status": "succeeded",
+        "pc": 5,
+        "sequence": 6,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         },
+         "ok": {
+          "bool": true
+         },
+         "mid": {
+          "str": "m-1"
+         },
+         "d": {
+          "str": "validated"
+         },
+         "id": {
+          "str": "m-1"
+         }
+        },
+        "waiting": "none"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "settled",
+        "settlement": "world",
+        "dispatch_epoch": 2,
+        "result": {
+         "id": {
+          "str": "m-1"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        }
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       },
+       {
+        "observation": {
+         "result_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "run": "alice",
+        "kind": "adapter",
+        "source": "mailer",
+        "obligation": "mail",
+        "operation": {
+         "intent_identity_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "payload": {
+         "id": {
+          "str": "m-1"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        },
+        "consumed_by": 3
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "PERSIST-7",
+      "EFF-2",
+      "EFF-3",
+      "EFF-4",
+      "EFF-5",
+      "EFF-7",
+      "OP-RUN-1",
+      "OP-RUN-4",
+      "OP-RUN-5",
+      "STEP-4"
+     ]
+    }
+   ],
+   "ambiguities": [
+    "PERSIST-7 says the next owner MAY decide and dispatch a requested call; read together with OP-RUN-1/OP-RUN-4 (a requested call can advance, so the store is not quiescent), run must dispatch it here. Best reading: one dispatch, dispatch record with epoch 2."
+   ]
+  },
+  "v0.1/peer/adopt-admitted": {
+   "steps": [
+    {
+     "outcome": {
+      "result": {}
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [],
+      "admissions": []
+     },
+     "clauses": [
+      "OP-CREATE-1",
+      "STATE-3",
+      "STATE-6",
+      "STATE-7",
+      "STATE-17",
+      "STATE-2"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {}
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "bob": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [],
+      "admissions": []
+     },
+     "clauses": [
+      "OP-CREATE-1",
+      "STATE-6",
+      "STATE-7"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "result": "accepted"
+      }
+     },
+     "dispatches": [],
+     "new_observations": [
+      {
+       "observation": "signup-ada",
+       "run": "alice",
+       "kind": "input",
+       "source": "local",
+       "obligation": "signup",
+       "operation": "submit",
+       "payload": {
+        "email": {
+         "str": "ada@example.org"
+        }
+       },
+       "consumed_by": null
+      }
+     ],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": null
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-ADMIT-1",
+      "OP-ADMIT-2",
+      "STATE-15"
+     ]
+    },
+    {
+     "outcome": {
+      "crashed": true
+     },
+     "dispatches": [
+      {
+       "call": {
+        "store": "A",
+        "subject": "alice",
+        "sequence": 2,
+        "ordinal": 0
+       },
+       "effect": "mail",
+       "capability": "mailer",
+       "payload": {
+        "to": {
+         "str": "ada@example.org"
+        }
+       }
+      }
+     ],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 2,
+        "sequence": 2,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         }
+        },
+        "waiting": "await"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "dispatched",
+        "settlement": null,
+        "dispatch_epoch": 1,
+        "result": null
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-RUN-1",
+      "EFF-2",
+      "EFF-3",
+      "EFF-4",
+      "PERSIST-5",
+      "PERSIST-6"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "result": "accepted"
+      }
+     },
+     "dispatches": [],
+     "new_observations": [
+      {
+       "observation": "mail-1",
+       "run": "bob",
+       "kind": "input",
+       "source": "local",
+       "obligation": "mail",
+       "operation": "deliver",
+       "payload": {
+        "id": {
+         "str": "m-7"
+        }
+       },
+       "consumed_by": null
+      }
+     ],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "bob": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [
+       {
+        "observation": "mail-1",
+        "run": "bob",
+        "kind": "input",
+        "source": "local",
+        "obligation": "mail",
+        "operation": "deliver",
+        "payload": {
+         "id": {
+          "str": "m-7"
+         }
+        },
+        "consumed_by": null
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": {
+         "external_key_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-ADMIT-1",
+      "OP-ADMIT-2",
+      "EFF-17",
+      "STATE-15"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "epoch": 2
+      }
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 2,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 2,
+        "sequence": 2,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         }
+        },
+        "waiting": "await"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "unknown",
+        "settlement": null,
+        "dispatch_epoch": 1,
+        "result": null
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-OPEN-1",
+      "EFF-1",
+      "EFF-9"
+     ]
+    },
+    {
+     "outcome": {
+      "error": "precondition"
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 2,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 2,
+        "sequence": 2,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         }
+        },
+        "waiting": "await"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "unknown",
+        "settlement": null,
+        "dispatch_epoch": 1,
+        "result": null
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-RELEASE-1",
+      "EFF-12"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "answer": "admitted",
+       "payload": {
+        "id": {
+         "str": "m-7"
+        }
+       }
+      }
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "bob": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [
+       {
+        "observation": "mail-1",
+        "run": "bob",
+        "kind": "input",
+        "source": "local",
+        "obligation": "mail",
+        "operation": "deliver",
+        "payload": {
+         "id": {
+          "str": "m-7"
+         }
+        },
+        "consumed_by": null
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": {
+         "external_key_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-FENCE-1",
+      "EFF-18"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "record": {
+        "id": {
+         "str": "m-7"
+        },
+        "valid": {
+         "bool": true
+        },
+        "disposition": {
+         "str": "validated"
+        }
+       }
+      }
+     },
+     "dispatches": [],
+     "new_observations": [
+      {
+       "observation": {
+        "result_of": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        }
+       },
+       "run": "alice",
+       "kind": "adapter",
+       "source": "mailer",
+       "obligation": "mail",
+       "operation": {
+        "intent_identity_of": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        }
+       },
+       "payload": {
+        "id": {
+         "str": "m-7"
+        },
+        "valid": {
+         "bool": true
+        },
+        "disposition": {
+         "str": "validated"
+        }
+       },
+       "consumed_by": null
+      }
+     ],
+     "state": {
+      "epoch": 2,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 2,
+        "sequence": 2,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         }
+        },
+        "waiting": "await"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "settled",
+        "settlement": "adopted",
+        "dispatch_epoch": 1,
+        "result": {
+         "id": {
+          "str": "m-7"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        }
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       },
+       {
+        "observation": {
+         "result_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "run": "alice",
+        "kind": "adapter",
+        "source": "mailer",
+        "obligation": "mail",
+        "operation": {
+         "intent_identity_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "payload": {
+         "id": {
+          "str": "m-7"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        },
+        "consumed_by": null
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-ADOPT-1",
+      "EFF-19",
+      "EFF-20",
+      "EFF-7",
+      "PERSIST-1"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "record": {
+        "id": {
+         "str": "m-7"
+        },
+        "valid": {
+         "bool": true
+        },
+        "disposition": {
+         "str": "validated"
+        }
+       }
+      }
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 2,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 2,
+        "sequence": 2,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         }
+        },
+        "waiting": "await"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "settled",
+        "settlement": "adopted",
+        "dispatch_epoch": 1,
+        "result": {
+         "id": {
+          "str": "m-7"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        }
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       },
+       {
+        "observation": {
+         "result_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "run": "alice",
+        "kind": "adapter",
+        "source": "mailer",
+        "obligation": "mail",
+        "operation": {
+         "intent_identity_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "payload": {
+         "id": {
+          "str": "m-7"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        },
+        "consumed_by": null
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-ADOPT-1",
+      "EFF-22"
+     ]
+    },
+    {
+     "outcome": {
+      "error": "conflict"
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 2,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 2,
+        "sequence": 2,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         }
+        },
+        "waiting": "await"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "settled",
+        "settlement": "adopted",
+        "dispatch_epoch": 1,
+        "result": {
+         "id": {
+          "str": "m-7"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        }
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       },
+       {
+        "observation": {
+         "result_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "run": "alice",
+        "kind": "adapter",
+        "source": "mailer",
+        "obligation": "mail",
+        "operation": {
+         "intent_identity_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "payload": {
+         "id": {
+          "str": "m-7"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        },
+        "consumed_by": null
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-ADOPT-1",
+      "EFF-22",
+      "INV-8"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "steps": 4,
+       "quiescent": true
+      }
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 2,
+      "runs": {
+       "alice": {
+        "status": "succeeded",
+        "pc": 5,
+        "sequence": 6,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         },
+         "ok": {
+          "bool": true
+         },
+         "mid": {
+          "str": "m-7"
+         },
+         "d": {
+          "str": "validated"
+         },
+         "id": {
+          "str": "m-7"
+         }
+        },
+        "waiting": "none"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "settled",
+        "settlement": "adopted",
+        "dispatch_epoch": 1,
+        "result": {
+         "id": {
+          "str": "m-7"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        }
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       },
+       {
+        "observation": {
+         "result_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "run": "alice",
+        "kind": "adapter",
+        "source": "mailer",
+        "obligation": "mail",
+        "operation": {
+         "intent_identity_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "payload": {
+         "id": {
+          "str": "m-7"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        },
+        "consumed_by": 3
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-RUN-1",
+      "OP-RUN-4",
+      "OP-RUN-5",
+      "STEP-3",
+      "STEP-4"
+     ]
+    }
+   ],
+   "ambiguities": [
+    "EFF-1 gap: after a crash and before the next open, a call with a dispatch record and no result fits no state exactly ('dispatched' requires its owner still to hold the store; 'unknown' requires its dispatch epoch to be below the current epoch, but the epoch is still 1). Best reading: report 'dispatched' with dispatch_epoch 1 as the recorded state; it becomes 'unknown' at open (EFF-9).",
+    "EFF-7 (result observation recorded atomically with every result record) versus PERSIST-1's Adoption row ('the settlement and the answer'), which does not list the result observation. Best reading: adoption also records the result observation, since EFF-7 applies to every result record; otherwise the awaiting run could never proceed.",
+    "Adopt with the answer 'fenced' after an 'admitted' adoption: EFF-22 gives conflict, but EFF-19's precondition 'the answer is for the call's own external key' is not checkable from the adopt arguments (the answer carries no key); the harness is assumed to bind it.",
+    "Release on a store without the release feature returns precondition (OP-RELEASE-1); spec does not say whether the feature check or the call check comes first, but both give precondition here."
+   ]
+  },
+  "v0.1/peer/adopt-fenced": {
+   "steps": [
+    {
+     "outcome": {
+      "result": {}
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [],
+      "admissions": []
+     },
+     "clauses": [
+      "OP-CREATE-1",
+      "STATE-3",
+      "STATE-6",
+      "STATE-7",
+      "STATE-17",
+      "STATE-2"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {}
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "bob": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [],
+      "admissions": []
+     },
+     "clauses": [
+      "OP-CREATE-1"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "result": "accepted"
+      }
+     },
+     "dispatches": [],
+     "new_observations": [
+      {
+       "observation": "signup-ada",
+       "run": "alice",
+       "kind": "input",
+       "source": "local",
+       "obligation": "signup",
+       "operation": "submit",
+       "payload": {
+        "email": {
+         "str": "ada@example.org"
+        }
+       },
+       "consumed_by": null
+      }
+     ],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": null
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-ADMIT-1",
+      "OP-ADMIT-2",
+      "STATE-15"
+     ]
+    },
+    {
+     "outcome": {
+      "crashed": true
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 2,
+        "sequence": 2,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         }
+        },
+        "waiting": "await"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "dispatched",
+        "settlement": null,
+        "dispatch_epoch": 1,
+        "result": null
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-RUN-1",
+      "EFF-3",
+      "PERSIST-3",
+      "PERSIST-5",
+      "PERSIST-6"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "epoch": 2
+      }
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 2,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 2,
+        "sequence": 2,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         }
+        },
+        "waiting": "await"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "unknown",
+        "settlement": null,
+        "dispatch_epoch": 1,
+        "result": null
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-OPEN-1",
+      "EFF-1",
+      "EFF-9"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "answer": "fenced"
+      }
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "bob": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [],
+      "admissions": [
+       {
+        "transport_id": {
+         "external_key_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "result": "refused",
+        "reason": "fenced"
+       }
+      ]
+     },
+     "clauses": [
+      "OP-FENCE-1",
+      "EFF-18",
+      "STATE-16",
+      "PERSIST-1"
+     ]
+    },
+    {
+     "outcome": {
+      "error": "fenced"
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "bob": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [],
+      "admissions": [
+       {
+        "transport_id": {
+         "external_key_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "result": "refused",
+        "reason": "fenced"
+       }
+      ]
+     },
+     "clauses": [
+      "OP-ADMIT-3",
+      "EFF-18",
+      "INV-13"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "record": {
+        "id": {
+         "str": ""
+        },
+        "valid": {
+         "bool": false
+        },
+        "disposition": {
+         "str": "peer_not_applied"
+        }
+       }
+      }
+     },
+     "dispatches": [],
+     "new_observations": [
+      {
+       "observation": {
+        "result_of": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        }
+       },
+       "run": "alice",
+       "kind": "adapter",
+       "source": "mailer",
+       "obligation": "mail",
+       "operation": {
+        "intent_identity_of": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        }
+       },
+       "payload": {
+        "id": {
+         "str": ""
+        },
+        "valid": {
+         "bool": false
+        },
+        "disposition": {
+         "str": "peer_not_applied"
+        }
+       },
+       "consumed_by": null
+      }
+     ],
+     "state": {
+      "epoch": 2,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 2,
+        "sequence": 2,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         }
+        },
+        "waiting": "await"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "settled",
+        "settlement": "adopted",
+        "dispatch_epoch": 1,
+        "result": {
+         "id": {
+          "str": ""
+         },
+         "valid": {
+          "bool": false
+         },
+         "disposition": {
+          "str": "peer_not_applied"
+         }
+        }
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       },
+       {
+        "observation": {
+         "result_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "run": "alice",
+        "kind": "adapter",
+        "source": "mailer",
+        "obligation": "mail",
+        "operation": {
+         "intent_identity_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "payload": {
+         "id": {
+          "str": ""
+         },
+         "valid": {
+          "bool": false
+         },
+         "disposition": {
+          "str": "peer_not_applied"
+         }
+        },
+        "consumed_by": null
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-ADOPT-1",
+      "EFF-19",
+      "EFF-21",
+      "EFF-7",
+      "VAL-6"
+     ]
+    },
+    {
+     "outcome": {
+      "error": "precondition"
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 2,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 2,
+        "sequence": 2,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         }
+        },
+        "waiting": "await"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "settled",
+        "settlement": "adopted",
+        "dispatch_epoch": 1,
+        "result": {
+         "id": {
+          "str": ""
+         },
+         "valid": {
+          "bool": false
+         },
+         "disposition": {
+          "str": "peer_not_applied"
+         }
+        }
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       },
+       {
+        "observation": {
+         "result_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "run": "alice",
+        "kind": "adapter",
+        "source": "mailer",
+        "obligation": "mail",
+        "operation": {
+         "intent_identity_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "payload": {
+         "id": {
+          "str": ""
+         },
+         "valid": {
+          "bool": false
+         },
+         "disposition": {
+          "str": "peer_not_applied"
+         }
+        },
+        "consumed_by": null
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-RELEASE-1",
+      "EFF-16",
+      "EFF-23"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "steps": 3,
+       "quiescent": true
+      }
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 2,
+      "runs": {
+       "alice": {
+        "status": "failed",
+        "pc": 6,
+        "sequence": 5,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         },
+         "ok": {
+          "bool": false
+         },
+         "mid": {
+          "str": ""
+         },
+         "d": {
+          "str": "peer_not_applied"
+         }
+        },
+        "waiting": "none"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "settled",
+        "settlement": "adopted",
+        "dispatch_epoch": 1,
+        "result": {
+         "id": {
+          "str": ""
+         },
+         "valid": {
+          "bool": false
+         },
+         "disposition": {
+          "str": "peer_not_applied"
+         }
+        }
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       },
+       {
+        "observation": {
+         "result_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "run": "alice",
+        "kind": "adapter",
+        "source": "mailer",
+        "obligation": "mail",
+        "operation": {
+         "intent_identity_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "payload": {
+         "id": {
+          "str": ""
+         },
+         "valid": {
+          "bool": false
+         },
+         "disposition": {
+          "str": "peer_not_applied"
+         }
+        },
+        "consumed_by": 3
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-RUN-1",
+      "OP-RUN-5",
+      "PROG-3",
+      "STEP-3"
+     ]
+    }
+   ],
+   "ambiguities": [
+    "EFF-1 gap: after a crash and before the next open, a call with a dispatch record and no result fits no state exactly ('dispatched' requires its owner still to hold the store; 'unknown' requires its dispatch epoch to be below the current epoch, but the epoch is still 1). Best reading: report 'dispatched' with dispatch_epoch 1 as the recorded state; it becomes 'unknown' at open (EFF-9).",
+    "How a fence appears in the admissions list (transport_id, result, reason): STATE-16 calls a fence an admission that records the key was 'refused without delivering anything', yet EFF-18 distinguishes a fence from a refused admission and OP-ADMIT-1 has no 'fenced' reason. Best reading: result refused, reason fenced, distinguishable as a fence.",
+    "OP-ADMIT-3 orders three checks (equal arguments -> recorded result; differing arguments -> conflict; fence -> fenced) without saying which takes precedence when the recorded admission is a fence and the arguments necessarily differ. Best reading: the fence check wins, so fenced.",
+    "Adoption records a result observation per EFF-7 although PERSIST-1's Adoption row lists only 'the settlement and the answer'."
+   ]
+  },
+  "v0.1/peer/fence-unseen-key": {
+   "steps": [
+    {
+     "outcome": {
+      "result": {}
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "bob": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [],
+      "admissions": []
+     },
+     "clauses": [
+      "OP-CREATE-1"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "answer": "fenced"
+      }
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "bob": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [],
+      "admissions": [
+       {
+        "transport_id": "k-1",
+        "result": "refused",
+        "reason": "fenced"
+       }
+      ]
+     },
+     "clauses": [
+      "OP-FENCE-1",
+      "EFF-18",
+      "STATE-16"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "answer": "fenced"
+      }
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "bob": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [],
+      "admissions": [
+       {
+        "transport_id": "k-1",
+        "result": "refused",
+        "reason": "fenced"
+       }
+      ]
+     },
+     "clauses": [
+      "OP-FENCE-1",
+      "EFF-18"
+     ]
+    },
+    {
+     "outcome": {
+      "error": "fenced"
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "bob": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [],
+      "admissions": [
+       {
+        "transport_id": "k-1",
+        "result": "refused",
+        "reason": "fenced"
+       }
+      ]
+     },
+     "clauses": [
+      "OP-ADMIT-3",
+      "EFF-18",
+      "INV-13"
+     ]
+    }
+   ],
+   "ambiguities": [
+    "Representation of a fence in the admissions list: given as result refused, reason fenced (STATE-16); the spec defines no reason string for a fence.",
+    "OP-FENCE-1/EFF-18 define fence for an external key used as a transport identity; this vector fences the plain string k-1, which is not an external key. The spec does not say whether fence must reject a key that is not an external key (invalid). Best reading: any transport identity is accepted."
+   ]
+  },
+  "v0.1/release/duplicate-not-sent": {
+   "steps": [
+    {
+     "outcome": {
+      "result": {}
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [],
+      "admissions": []
+     },
+     "clauses": [
+      "OP-CREATE-1",
+      "STATE-3",
+      "STATE-6",
+      "STATE-7",
+      "STATE-17",
+      "STATE-2"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "result": "accepted"
+      }
+     },
+     "dispatches": [],
+     "new_observations": [
+      {
+       "observation": "signup-ada",
+       "run": "alice",
+       "kind": "input",
+       "source": "local",
+       "obligation": "signup",
+       "operation": "submit",
+       "payload": {
+        "email": {
+         "str": "ada@example.org"
+        }
+       },
+       "consumed_by": null
+      }
+     ],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": null
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-ADMIT-1",
+      "OP-ADMIT-2",
+      "STATE-15"
+     ]
+    },
+    {
+     "outcome": {
+      "crashed": true
+     },
+     "dispatches": [
+      {
+       "call": {
+        "store": "A",
+        "subject": "alice",
+        "sequence": 2,
+        "ordinal": 0
+       },
+       "effect": "mail",
+       "capability": "mailer",
+       "payload": {
+        "to": {
+         "str": "ada@example.org"
+        }
+       }
+      }
+     ],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 2,
+        "sequence": 2,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         }
+        },
+        "waiting": "await"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "dispatched",
+        "settlement": null,
+        "dispatch_epoch": 1,
+        "result": null
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-RUN-1",
+      "EFF-3",
+      "EFF-4",
+      "PERSIST-5",
+      "PERSIST-6"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "epoch": 2
+      }
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 2,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 2,
+        "sequence": 2,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         }
+        },
+        "waiting": "await"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "unknown",
+        "settlement": null,
+        "dispatch_epoch": 1,
+        "result": null
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-OPEN-1",
+      "EFF-1",
+      "EFF-9"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "record": {
+        "id": {
+         "str": ""
+        },
+        "valid": {
+         "bool": false
+        },
+        "disposition": {
+         "str": "released_unknown"
+        }
+       }
+      }
+     },
+     "dispatches": [],
+     "new_observations": [
+      {
+       "observation": {
+        "result_of": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        }
+       },
+       "run": "alice",
+       "kind": "adapter",
+       "source": "mailer",
+       "obligation": "mail",
+       "operation": {
+        "intent_identity_of": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        }
+       },
+       "payload": {
+        "id": {
+         "str": ""
+        },
+        "valid": {
+         "bool": false
+        },
+        "disposition": {
+         "str": "released_unknown"
+        }
+       },
+       "consumed_by": null
+      }
+     ],
+     "state": {
+      "epoch": 2,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 2,
+        "sequence": 2,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         }
+        },
+        "waiting": "await"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "settled",
+        "settlement": "released",
+        "dispatch_epoch": 1,
+        "result": {
+         "id": {
+          "str": ""
+         },
+         "valid": {
+          "bool": false
+         },
+         "disposition": {
+          "str": "released_unknown"
+         }
+        }
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       },
+       {
+        "observation": {
+         "result_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "run": "alice",
+        "kind": "adapter",
+        "source": "mailer",
+        "obligation": "mail",
+        "operation": {
+         "intent_identity_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "payload": {
+         "id": {
+          "str": ""
+         },
+         "valid": {
+          "bool": false
+         },
+         "disposition": {
+          "str": "released_unknown"
+         }
+        },
+        "consumed_by": null
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-RELEASE-1",
+      "EFF-12",
+      "EFF-13",
+      "EFF-7",
+      "VAL-6"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "steps": 5,
+       "quiescent": true
+      }
+     },
+     "dispatches": [],
+     "new_observations": [
+      {
+       "observation": {
+        "result_of": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 5,
+         "ordinal": 0
+        }
+       },
+       "run": "alice",
+       "kind": "adapter",
+       "source": "mailer",
+       "obligation": "mail",
+       "operation": {
+        "intent_identity_of": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 5,
+         "ordinal": 0
+        }
+       },
+       "payload": {
+        "id": {
+         "str": ""
+        },
+        "valid": {
+         "bool": false
+        },
+        "disposition": {
+         "str": "unresolved_duplicate"
+        }
+       },
+       "consumed_by": null
+      }
+     ],
+     "state": {
+      "epoch": 2,
+      "runs": {
+       "alice": {
+        "status": "failed",
+        "pc": 6,
+        "sequence": 7,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         },
+         "ok": {
+          "bool": false
+         },
+         "r2": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 5,
+           "ordinal": 0
+          }
+         },
+         "ok2": {
+          "bool": false
+         },
+         "d2": {
+          "str": "unresolved_duplicate"
+         }
+        },
+        "waiting": "none"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "settled",
+        "settlement": "released",
+        "dispatch_epoch": 1,
+        "result": {
+         "id": {
+          "str": ""
+         },
+         "valid": {
+          "bool": false
+         },
+         "disposition": {
+          "str": "released_unknown"
+         }
+        }
+       },
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 5,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "settled",
+        "settlement": "duplicate",
+        "dispatch_epoch": null,
+        "result": {
+         "id": {
+          "str": ""
+         },
+         "valid": {
+          "bool": false
+         },
+         "disposition": {
+          "str": "unresolved_duplicate"
+         }
+        }
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       },
+       {
+        "observation": {
+         "result_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "run": "alice",
+        "kind": "adapter",
+        "source": "mailer",
+        "obligation": "mail",
+        "operation": {
+         "intent_identity_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "payload": {
+         "id": {
+          "str": ""
+         },
+         "valid": {
+          "bool": false
+         },
+         "disposition": {
+          "str": "released_unknown"
+         }
+        },
+        "consumed_by": 3
+       },
+       {
+        "observation": {
+         "result_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 5,
+          "ordinal": 0
+         }
+        },
+        "run": "alice",
+        "kind": "adapter",
+        "source": "mailer",
+        "obligation": "mail",
+        "operation": {
+         "intent_identity_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 5,
+          "ordinal": 0
+         }
+        },
+        "payload": {
+         "id": {
+          "str": ""
+         },
+         "valid": {
+          "bool": false
+         },
+         "disposition": {
+          "str": "unresolved_duplicate"
+         }
+        },
+        "consumed_by": 6
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-RUN-1",
+      "EFF-2",
+      "EFF-15",
+      "EFF-7",
+      "OP-RUN-6",
+      "INV-4",
+      "PROG-3",
+      "STEP-3"
+     ]
+    }
+   ],
+   "ambiguities": [
+    "EFF-1 gap: after a crash and before the next open, a call with a dispatch record and no result fits no state exactly ('dispatched' requires its owner still to hold the store; 'unknown' requires its dispatch epoch to be below the current epoch, but the epoch is still 1). Best reading: report 'dispatched' with dispatch_epoch 1 as the recorded state; it becomes 'unknown' at open (EFF-9).",
+    "EFF-15 'a history entry later than the one current when the release was recorded': read as the run's sequence at release time (2); entry 5 is later.",
+    "The release reason is recorded with the settlement (EFF-13) but the vector state shape has no field for it; omitted here.",
+    "Release records a result observation per EFF-7 although PERSIST-1's Release row lists only the settlement and reason."
+   ]
+  },
+  "v0.1/release/release-after-reopen": {
+   "steps": [
+    {
+     "outcome": {
+      "result": {}
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [],
+      "admissions": []
+     },
+     "clauses": [
+      "OP-CREATE-1",
+      "STATE-3",
+      "STATE-6",
+      "STATE-7",
+      "STATE-17",
+      "STATE-2"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "result": "accepted"
+      }
+     },
+     "dispatches": [],
+     "new_observations": [
+      {
+       "observation": "signup-ada",
+       "run": "alice",
+       "kind": "input",
+       "source": "local",
+       "obligation": "signup",
+       "operation": "submit",
+       "payload": {
+        "email": {
+         "str": "ada@example.org"
+        }
+       },
+       "consumed_by": null
+      }
+     ],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": null
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-ADMIT-1",
+      "OP-ADMIT-2",
+      "STATE-15"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "steps": 2,
+       "quiescent": true
+      }
+     },
+     "dispatches": [
+      {
+       "call": {
+        "store": "A",
+        "subject": "alice",
+        "sequence": 2,
+        "ordinal": 0
+       },
+       "effect": "mail",
+       "capability": "mailer",
+       "payload": {
+        "to": {
+         "str": "ada@example.org"
+        }
+       }
+      }
+     ],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 2,
+        "sequence": 2,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         }
+        },
+        "waiting": "await"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "unknown",
+        "settlement": null,
+        "dispatch_epoch": 1,
+        "result": null
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-RUN-1",
+      "OP-RUN-4",
+      "OP-RUN-5",
+      "EFF-2",
+      "EFF-3",
+      "EFF-4",
+      "EFF-5",
+      "EFF-1",
+      "EFF-6"
+     ]
+    },
+    {
+     "outcome": {
+      "error": "precondition"
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 2,
+        "sequence": 2,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         }
+        },
+        "waiting": "await"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "unknown",
+        "settlement": null,
+        "dispatch_epoch": 1,
+        "result": null
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-RELEASE-1",
+      "EFF-12"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {}
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 2,
+        "sequence": 2,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         }
+        },
+        "waiting": "await"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "unknown",
+        "settlement": null,
+        "dispatch_epoch": 1,
+        "result": null
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-CLOSE-1"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "epoch": 2
+      }
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 2,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 2,
+        "sequence": 2,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         }
+        },
+        "waiting": "await"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "unknown",
+        "settlement": null,
+        "dispatch_epoch": 1,
+        "result": null
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-OPEN-1",
+      "EFF-9",
+      "STATE-3"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "record": {
+        "id": {
+         "str": ""
+        },
+        "valid": {
+         "bool": false
+        },
+        "disposition": {
+         "str": "released_unknown"
+        }
+       }
+      }
+     },
+     "dispatches": [],
+     "new_observations": [
+      {
+       "observation": {
+        "result_of": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        }
+       },
+       "run": "alice",
+       "kind": "adapter",
+       "source": "mailer",
+       "obligation": "mail",
+       "operation": {
+        "intent_identity_of": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        }
+       },
+       "payload": {
+        "id": {
+         "str": ""
+        },
+        "valid": {
+         "bool": false
+        },
+        "disposition": {
+         "str": "released_unknown"
+        }
+       },
+       "consumed_by": null
+      }
+     ],
+     "state": {
+      "epoch": 2,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 2,
+        "sequence": 2,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         }
+        },
+        "waiting": "await"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "settled",
+        "settlement": "released",
+        "dispatch_epoch": 1,
+        "result": {
+         "id": {
+          "str": ""
+         },
+         "valid": {
+          "bool": false
+         },
+         "disposition": {
+          "str": "released_unknown"
+         }
+        }
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       },
+       {
+        "observation": {
+         "result_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "run": "alice",
+        "kind": "adapter",
+        "source": "mailer",
+        "obligation": "mail",
+        "operation": {
+         "intent_identity_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "payload": {
+         "id": {
+          "str": ""
+         },
+         "valid": {
+          "bool": false
+         },
+         "disposition": {
+          "str": "released_unknown"
+         }
+        },
+        "consumed_by": null
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-RELEASE-1",
+      "EFF-12",
+      "EFF-13",
+      "EFF-7"
+     ]
+    },
+    {
+     "outcome": {
+      "error": "precondition"
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 2,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 2,
+        "sequence": 2,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         }
+        },
+        "waiting": "await"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "settled",
+        "settlement": "released",
+        "dispatch_epoch": 1,
+        "result": {
+         "id": {
+          "str": ""
+         },
+         "valid": {
+          "bool": false
+         },
+         "disposition": {
+          "str": "released_unknown"
+         }
+        }
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       },
+       {
+        "observation": {
+         "result_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "run": "alice",
+        "kind": "adapter",
+        "source": "mailer",
+        "obligation": "mail",
+        "operation": {
+         "intent_identity_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "payload": {
+         "id": {
+          "str": ""
+         },
+         "valid": {
+          "bool": false
+         },
+         "disposition": {
+          "str": "released_unknown"
+         }
+        },
+        "consumed_by": null
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-RELEASE-1",
+      "EFF-16",
+      "INV-8"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "steps": 3,
+       "quiescent": true
+      }
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 2,
+      "runs": {
+       "alice": {
+        "status": "failed",
+        "pc": 6,
+        "sequence": 5,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         },
+         "ok": {
+          "bool": false
+         },
+         "mid": {
+          "str": ""
+         },
+         "d": {
+          "str": "released_unknown"
+         }
+        },
+        "waiting": "none"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "settled",
+        "settlement": "released",
+        "dispatch_epoch": 1,
+        "result": {
+         "id": {
+          "str": ""
+         },
+         "valid": {
+          "bool": false
+         },
+         "disposition": {
+          "str": "released_unknown"
+         }
+        }
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       },
+       {
+        "observation": {
+         "result_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "run": "alice",
+        "kind": "adapter",
+        "source": "mailer",
+        "obligation": "mail",
+        "operation": {
+         "intent_identity_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "payload": {
+         "id": {
+          "str": ""
+         },
+         "valid": {
+          "bool": false
+         },
+         "disposition": {
+          "str": "released_unknown"
+         }
+        },
+        "consumed_by": 3
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-RUN-1",
+      "OP-RUN-5",
+      "PROG-3",
+      "STEP-3"
+     ]
+    }
+   ],
+   "ambiguities": [
+    "The release reason is recorded with the settlement (EFF-13) but the vector state shape has no field for it; omitted here.",
+    "Inspect after close: the vector gives state for the closed store as recorded (epoch 1, call unknown since the world answered cannot_tell)."
+   ]
+  },
+  "v0.1/replay/corrupt-deleted-intent": {
+   "steps": [
+    {
+     "outcome": {
+      "result": {}
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [],
+      "admissions": []
+     },
+     "clauses": [
+      "OP-CREATE-1",
+      "STATE-3",
+      "STATE-6",
+      "STATE-7",
+      "STATE-17"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "result": "accepted"
+      }
+     },
+     "dispatches": [],
+     "new_observations": [
+      {
+       "observation": "signup-ada",
+       "run": "alice",
+       "kind": "input",
+       "source": "local",
+       "obligation": "signup",
+       "operation": "submit",
+       "payload": {
+        "email": {
+         "str": "ada@example.org"
+        }
+       },
+       "consumed_by": null
+      }
+     ],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": null
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-ADMIT-1",
+      "OP-ADMIT-2",
+      "STATE-15"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "steps": 6,
+       "quiescent": true
+      }
+     },
+     "dispatches": [
+      {
+       "call": {
+        "store": "A",
+        "subject": "alice",
+        "sequence": 2,
+        "ordinal": 0
+       },
+       "effect": "mail",
+       "capability": "mailer",
+       "payload": {
+        "to": {
+         "str": "ada@example.org"
+        }
+       }
+      }
+     ],
+     "new_observations": [
+      {
+       "observation": {
+        "result_of": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        }
+       },
+       "run": "alice",
+       "kind": "adapter",
+       "source": "mailer",
+       "obligation": "mail",
+       "operation": {
+        "intent_identity_of": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        }
+       },
+       "payload": {
+        "id": {
+         "str": "m-1"
+        },
+        "valid": {
+         "bool": true
+        },
+        "disposition": {
+         "str": "validated"
+        }
+       },
+       "consumed_by": null
+      }
+     ],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "succeeded",
+        "pc": 5,
+        "sequence": 6,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         },
+         "ok": {
+          "bool": true
+         },
+         "mid": {
+          "str": "m-1"
+         },
+         "d": {
+          "str": "validated"
+         },
+         "id": {
+          "str": "m-1"
+         }
+        },
+        "waiting": "none"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "settled",
+        "settlement": "world",
+        "dispatch_epoch": 1,
+        "result": {
+         "id": {
+          "str": "m-1"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        }
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       },
+       {
+        "observation": {
+         "result_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "run": "alice",
+        "kind": "adapter",
+        "source": "mailer",
+        "obligation": "mail",
+        "operation": {
+         "intent_identity_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "payload": {
+         "id": {
+          "str": "m-1"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        },
+        "consumed_by": 3
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-RUN-1",
+      "OP-RUN-4",
+      "OP-RUN-5",
+      "EFF-2",
+      "EFF-3",
+      "EFF-4",
+      "EFF-5",
+      "EFF-7",
+      "PROG-3",
+      "STEP-4"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {}
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "succeeded",
+        "pc": 5,
+        "sequence": 6,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         },
+         "ok": {
+          "bool": true
+         },
+         "mid": {
+          "str": "m-1"
+         },
+         "d": {
+          "str": "validated"
+         },
+         "id": {
+          "str": "m-1"
+         }
+        },
+        "waiting": "none"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "settled",
+        "settlement": "world",
+        "dispatch_epoch": 1,
+        "result": {
+         "id": {
+          "str": "m-1"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        }
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       },
+       {
+        "observation": {
+         "result_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "run": "alice",
+        "kind": "adapter",
+        "source": "mailer",
+        "obligation": "mail",
+        "operation": {
+         "intent_identity_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "payload": {
+         "id": {
+          "str": "m-1"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        },
+        "consumed_by": 3
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-CLOSE-1"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {}
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "succeeded",
+        "pc": 5,
+        "sequence": 6,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         },
+         "ok": {
+          "bool": true
+         },
+         "mid": {
+          "str": "m-1"
+         },
+         "d": {
+          "str": "validated"
+         },
+         "id": {
+          "str": "m-1"
+         }
+        },
+        "waiting": "none"
+       }
+      },
+      "calls": [],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       },
+       {
+        "observation": {
+         "result_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "run": "alice",
+        "kind": "adapter",
+        "source": "mailer",
+        "obligation": "mail",
+        "operation": {
+         "intent_identity_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "payload": {
+         "id": {
+          "str": "m-1"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        },
+        "consumed_by": 3
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "CORRUPT-1"
+     ]
+    },
+    {
+     "outcome": {
+      "error": "corrupt"
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "succeeded",
+        "pc": 5,
+        "sequence": 6,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         },
+         "ok": {
+          "bool": true
+         },
+         "mid": {
+          "str": "m-1"
+         },
+         "d": {
+          "str": "validated"
+         },
+         "id": {
+          "str": "m-1"
+         }
+        },
+        "waiting": "none"
+       }
+      },
+      "calls": [],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       },
+       {
+        "observation": {
+         "result_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "run": "alice",
+        "kind": "adapter",
+        "source": "mailer",
+        "obligation": "mail",
+        "operation": {
+         "intent_identity_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "payload": {
+         "id": {
+          "str": "m-1"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        },
+        "consumed_by": 3
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-REPLAY-1",
+      "REPLAY-4",
+      "CORRUPT-2",
+      "INV-9"
+     ]
+    },
+    {
+     "outcome": {
+      "error": "corrupt"
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "succeeded",
+        "pc": 5,
+        "sequence": 6,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         },
+         "ok": {
+          "bool": true
+         },
+         "mid": {
+          "str": "m-1"
+         },
+         "d": {
+          "str": "validated"
+         },
+         "id": {
+          "str": "m-1"
+         }
+        },
+        "waiting": "none"
+       }
+      },
+      "calls": [],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       },
+       {
+        "observation": {
+         "result_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "run": "alice",
+        "kind": "adapter",
+        "source": "mailer",
+        "obligation": "mail",
+        "operation": {
+         "intent_identity_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "payload": {
+         "id": {
+          "str": "m-1"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        },
+        "consumed_by": 3
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-OPEN-1",
+      "OP-REPLAY-2",
+      "REPLAY-4",
+      "CORRUPT-2"
+     ]
+    }
+   ],
+   "ambiguities": [
+    "delete_intent removes 'a recorded intent and its call'; CORRUPT-1 does not say whether the call's result observation (already consumed by entry 3) is removed too. Best reading: it remains, so the state after corruption keeps the result observation and has no call.",
+    "State after a failed open: OP-OPEN-1 verifies before increasing the epoch, so the epoch stays 1 and nothing changes."
+   ]
+  },
+  "v0.1/replay/corrupt-second-dispatch": {
+   "steps": [
+    {
+     "outcome": {
+      "result": {}
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [],
+      "admissions": []
+     },
+     "clauses": [
+      "OP-CREATE-1",
+      "STATE-3",
+      "STATE-6",
+      "STATE-7",
+      "STATE-17"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "result": "accepted"
+      }
+     },
+     "dispatches": [],
+     "new_observations": [
+      {
+       "observation": "signup-ada",
+       "run": "alice",
+       "kind": "input",
+       "source": "local",
+       "obligation": "signup",
+       "operation": "submit",
+       "payload": {
+        "email": {
+         "str": "ada@example.org"
+        }
+       },
+       "consumed_by": null
+      }
+     ],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": null
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-ADMIT-1",
+      "OP-ADMIT-2",
+      "STATE-15"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "steps": 6,
+       "quiescent": true
+      }
+     },
+     "dispatches": [
+      {
+       "call": {
+        "store": "A",
+        "subject": "alice",
+        "sequence": 2,
+        "ordinal": 0
+       },
+       "effect": "mail",
+       "capability": "mailer",
+       "payload": {
+        "to": {
+         "str": "ada@example.org"
+        }
+       }
+      }
+     ],
+     "new_observations": [
+      {
+       "observation": {
+        "result_of": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        }
+       },
+       "run": "alice",
+       "kind": "adapter",
+       "source": "mailer",
+       "obligation": "mail",
+       "operation": {
+        "intent_identity_of": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        }
+       },
+       "payload": {
+        "id": {
+         "str": "m-1"
+        },
+        "valid": {
+         "bool": true
+        },
+        "disposition": {
+         "str": "validated"
+        }
+       },
+       "consumed_by": null
+      }
+     ],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "succeeded",
+        "pc": 5,
+        "sequence": 6,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         },
+         "ok": {
+          "bool": true
+         },
+         "mid": {
+          "str": "m-1"
+         },
+         "d": {
+          "str": "validated"
+         },
+         "id": {
+          "str": "m-1"
+         }
+        },
+        "waiting": "none"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "settled",
+        "settlement": "world",
+        "dispatch_epoch": 1,
+        "result": {
+         "id": {
+          "str": "m-1"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        }
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       },
+       {
+        "observation": {
+         "result_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "run": "alice",
+        "kind": "adapter",
+        "source": "mailer",
+        "obligation": "mail",
+        "operation": {
+         "intent_identity_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "payload": {
+         "id": {
+          "str": "m-1"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        },
+        "consumed_by": 3
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-RUN-1",
+      "OP-RUN-4",
+      "OP-RUN-5",
+      "EFF-2",
+      "EFF-3",
+      "EFF-4",
+      "EFF-5",
+      "EFF-7",
+      "PROG-3",
+      "STEP-4"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {}
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "succeeded",
+        "pc": 5,
+        "sequence": 6,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         },
+         "ok": {
+          "bool": true
+         },
+         "mid": {
+          "str": "m-1"
+         },
+         "d": {
+          "str": "validated"
+         },
+         "id": {
+          "str": "m-1"
+         }
+        },
+        "waiting": "none"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "settled",
+        "settlement": "world",
+        "dispatch_epoch": 1,
+        "result": {
+         "id": {
+          "str": "m-1"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        }
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       },
+       {
+        "observation": {
+         "result_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "run": "alice",
+        "kind": "adapter",
+        "source": "mailer",
+        "obligation": "mail",
+        "operation": {
+         "intent_identity_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "payload": {
+         "id": {
+          "str": "m-1"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        },
+        "consumed_by": 3
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-CLOSE-1"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {}
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "succeeded",
+        "pc": 5,
+        "sequence": 6,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         },
+         "ok": {
+          "bool": true
+         },
+         "mid": {
+          "str": "m-1"
+         },
+         "d": {
+          "str": "validated"
+         },
+         "id": {
+          "str": "m-1"
+         }
+        },
+        "waiting": "none"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "settled",
+        "settlement": "world",
+        "dispatch_epoch": 1,
+        "result": {
+         "id": {
+          "str": "m-1"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        }
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       },
+       {
+        "observation": {
+         "result_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "run": "alice",
+        "kind": "adapter",
+        "source": "mailer",
+        "obligation": "mail",
+        "operation": {
+         "intent_identity_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "payload": {
+         "id": {
+          "str": "m-1"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        },
+        "consumed_by": 3
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "CORRUPT-1",
+      "CORRUPT-3"
+     ]
+    },
+    {
+     "outcome": {
+      "error": "corrupt"
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "succeeded",
+        "pc": 5,
+        "sequence": 6,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         },
+         "ok": {
+          "bool": true
+         },
+         "mid": {
+          "str": "m-1"
+         },
+         "d": {
+          "str": "validated"
+         },
+         "id": {
+          "str": "m-1"
+         }
+        },
+        "waiting": "none"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "settled",
+        "settlement": "world",
+        "dispatch_epoch": 1,
+        "result": {
+         "id": {
+          "str": "m-1"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        }
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       },
+       {
+        "observation": {
+         "result_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "run": "alice",
+        "kind": "adapter",
+        "source": "mailer",
+        "obligation": "mail",
+        "operation": {
+         "intent_identity_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "payload": {
+         "id": {
+          "str": "m-1"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        },
+        "consumed_by": 3
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-REPLAY-1",
+      "REPLAY-5",
+      "CORRUPT-2",
+      "INV-9"
+     ]
+    },
+    {
+     "outcome": {
+      "error": "corrupt"
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "succeeded",
+        "pc": 5,
+        "sequence": 6,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         },
+         "ok": {
+          "bool": true
+         },
+         "mid": {
+          "str": "m-1"
+         },
+         "d": {
+          "str": "validated"
+         },
+         "id": {
+          "str": "m-1"
+         }
+        },
+        "waiting": "none"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "settled",
+        "settlement": "world",
+        "dispatch_epoch": 1,
+        "result": {
+         "id": {
+          "str": "m-1"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        }
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       },
+       {
+        "observation": {
+         "result_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "run": "alice",
+        "kind": "adapter",
+        "source": "mailer",
+        "obligation": "mail",
+        "operation": {
+         "intent_identity_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "payload": {
+         "id": {
+          "str": "m-1"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        },
+        "consumed_by": 3
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-OPEN-1",
+      "OP-REPLAY-2",
+      "REPLAY-5",
+      "CORRUPT-2"
+     ]
+    }
+   ],
+   "ambiguities": [
+    "The observable state of a call with two dispatch records is not defined (OP-INSPECT-1 has one 'owner epoch of its dispatch record'); both records carry epoch 1 here, so dispatch_epoch is given as 1. An implementation whose representation cannot hold a second dispatch record satisfies the corrupt step by reporting that under CORRUPT-3, instead of {}.",
+    "State after a failed open: epoch stays 1 (verification precedes the epoch increase, OP-OPEN-1)."
+   ]
+  },
+  "v0.1/replay/corrupt-successor": {
+   "steps": [
+    {
+     "outcome": {
+      "result": {}
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "none"
+       }
+      },
+      "calls": [],
+      "observations": [],
+      "admissions": []
+     },
+     "clauses": [
+      "OP-CREATE-1",
+      "STATE-7"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "steps": 8,
+       "quiescent": true
+      }
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "succeeded",
+        "pc": 3,
+        "sequence": 8,
+        "data": {
+         "n": {
+          "int": "3"
+         }
+        },
+        "waiting": "none"
+       }
+      },
+      "calls": [],
+      "observations": [],
+      "admissions": []
+     },
+     "clauses": [
+      "OP-RUN-1",
+      "OP-RUN-4",
+      "OP-RUN-5",
+      "PROG-3",
+      "STEP-1",
+      "STEP-4",
+      "STEP-6",
+      "VAL-2"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {}
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "succeeded",
+        "pc": 3,
+        "sequence": 8,
+        "data": {
+         "n": {
+          "int": "3"
+         }
+        },
+        "waiting": "none"
+       }
+      },
+      "calls": [],
+      "observations": [],
+      "admissions": []
+     },
+     "clauses": [
+      "OP-CLOSE-1"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {}
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "succeeded",
+        "pc": 3,
+        "sequence": 8,
+        "data": {
+         "n": {
+          "int": "3"
+         }
+        },
+        "waiting": "none"
+       }
+      },
+      "calls": [],
+      "observations": [],
+      "admissions": []
+     },
+     "clauses": [
+      "CORRUPT-1"
+     ]
+    },
+    {
+     "outcome": {
+      "error": "corrupt"
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "succeeded",
+        "pc": 3,
+        "sequence": 8,
+        "data": {
+         "n": {
+          "int": "3"
+         }
+        },
+        "waiting": "none"
+       }
+      },
+      "calls": [],
+      "observations": [],
+      "admissions": []
+     },
+     "clauses": [
+      "OP-REPLAY-1",
+      "REPLAY-2",
+      "CORRUPT-2",
+      "INV-9"
+     ]
+    },
+    {
+     "outcome": {
+      "error": "corrupt"
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "succeeded",
+        "pc": 3,
+        "sequence": 8,
+        "data": {
+         "n": {
+          "int": "3"
+         }
+        },
+        "waiting": "none"
+       }
+      },
+      "calls": [],
+      "observations": [],
+      "admissions": []
+     },
+     "clauses": [
+      "OP-OPEN-1",
+      "OP-REPLAY-2",
+      "REPLAY-2",
+      "CORRUPT-2"
+     ]
+    }
+   ],
+   "ambiguities": [
+    "The corruption changes only entry 2's recorded successor; the current projection is entry 8's successor (STATE-12), so observable run data stays n=3 after the corruption.",
+    "Epoch after the failed open stays 1."
+   ]
+  },
+  "v0.1/replay/report": {
+   "steps": [
+    {
+     "outcome": {
+      "result": {}
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [],
+      "admissions": []
+     },
+     "clauses": [
+      "OP-CREATE-1",
+      "STATE-3",
+      "STATE-6",
+      "STATE-7",
+      "STATE-17"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "result": "accepted"
+      }
+     },
+     "dispatches": [],
+     "new_observations": [
+      {
+       "observation": "signup-ada",
+       "run": "alice",
+       "kind": "input",
+       "source": "local",
+       "obligation": "signup",
+       "operation": "submit",
+       "payload": {
+        "email": {
+         "str": "ada@example.org"
+        }
+       },
+       "consumed_by": null
+      }
+     ],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "open",
+        "pc": 0,
+        "sequence": 0,
+        "data": {},
+        "waiting": "receive"
+       }
+      },
+      "calls": [],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": null
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-ADMIT-1",
+      "OP-ADMIT-2",
+      "STATE-15"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "steps": 6,
+       "quiescent": true
+      }
+     },
+     "dispatches": [
+      {
+       "call": {
+        "store": "A",
+        "subject": "alice",
+        "sequence": 2,
+        "ordinal": 0
+       },
+       "effect": "mail",
+       "capability": "mailer",
+       "payload": {
+        "to": {
+         "str": "ada@example.org"
+        }
+       }
+      }
+     ],
+     "new_observations": [
+      {
+       "observation": {
+        "result_of": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        }
+       },
+       "run": "alice",
+       "kind": "adapter",
+       "source": "mailer",
+       "obligation": "mail",
+       "operation": {
+        "intent_identity_of": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        }
+       },
+       "payload": {
+        "id": {
+         "str": "m-1"
+        },
+        "valid": {
+         "bool": true
+        },
+        "disposition": {
+         "str": "validated"
+        }
+       },
+       "consumed_by": null
+      }
+     ],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "succeeded",
+        "pc": 5,
+        "sequence": 6,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         },
+         "ok": {
+          "bool": true
+         },
+         "mid": {
+          "str": "m-1"
+         },
+         "d": {
+          "str": "validated"
+         },
+         "id": {
+          "str": "m-1"
+         }
+        },
+        "waiting": "none"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "settled",
+        "settlement": "world",
+        "dispatch_epoch": 1,
+        "result": {
+         "id": {
+          "str": "m-1"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        }
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       },
+       {
+        "observation": {
+         "result_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "run": "alice",
+        "kind": "adapter",
+        "source": "mailer",
+        "obligation": "mail",
+        "operation": {
+         "intent_identity_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "payload": {
+         "id": {
+          "str": "m-1"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        },
+        "consumed_by": 3
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-RUN-1",
+      "OP-RUN-4",
+      "OP-RUN-5",
+      "EFF-2",
+      "EFF-3",
+      "EFF-4",
+      "EFF-5",
+      "EFF-7",
+      "PROG-3",
+      "STEP-4"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {
+       "report": {
+        "runs": {
+         "alice": {
+          "status": "succeeded",
+          "sequence": 6
+         }
+        },
+        "observations": {
+         "consumed": 2,
+         "pending": 0
+        },
+        "calls": {
+         "settled": 1
+        }
+       }
+      }
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "succeeded",
+        "pc": 5,
+        "sequence": 6,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         },
+         "ok": {
+          "bool": true
+         },
+         "mid": {
+          "str": "m-1"
+         },
+         "d": {
+          "str": "validated"
+         },
+         "id": {
+          "str": "m-1"
+         }
+        },
+        "waiting": "none"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "settled",
+        "settlement": "world",
+        "dispatch_epoch": 1,
+        "result": {
+         "id": {
+          "str": "m-1"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        }
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       },
+       {
+        "observation": {
+         "result_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "run": "alice",
+        "kind": "adapter",
+        "source": "mailer",
+        "obligation": "mail",
+        "operation": {
+         "intent_identity_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "payload": {
+         "id": {
+          "str": "m-1"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        },
+        "consumed_by": 3
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-REPLAY-1",
+      "REPLAY-1",
+      "REPLAY-8",
+      "INV-9"
+     ]
+    },
+    {
+     "outcome": {
+      "result": {}
+     },
+     "dispatches": [],
+     "new_observations": [],
+     "state": {
+      "epoch": 1,
+      "runs": {
+       "alice": {
+        "status": "succeeded",
+        "pc": 5,
+        "sequence": 6,
+        "data": {
+         "e": {
+          "str": "ada@example.org"
+         },
+         "r": {
+          "intent_identity_of": {
+           "store": "A",
+           "subject": "alice",
+           "sequence": 2,
+           "ordinal": 0
+          }
+         },
+         "ok": {
+          "bool": true
+         },
+         "mid": {
+          "str": "m-1"
+         },
+         "d": {
+          "str": "validated"
+         },
+         "id": {
+          "str": "m-1"
+         }
+        },
+        "waiting": "none"
+       }
+      },
+      "calls": [
+       {
+        "call": {
+         "store": "A",
+         "subject": "alice",
+         "sequence": 2,
+         "ordinal": 0
+        },
+        "effect": "mail",
+        "capability": "mailer",
+        "payload": {
+         "to": {
+          "str": "ada@example.org"
+         }
+        },
+        "state": "settled",
+        "settlement": "world",
+        "dispatch_epoch": 1,
+        "result": {
+         "id": {
+          "str": "m-1"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        }
+       }
+      ],
+      "observations": [
+       {
+        "observation": "signup-ada",
+        "run": "alice",
+        "kind": "input",
+        "source": "local",
+        "obligation": "signup",
+        "operation": "submit",
+        "payload": {
+         "email": {
+          "str": "ada@example.org"
+         }
+        },
+        "consumed_by": 1
+       },
+       {
+        "observation": {
+         "result_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "run": "alice",
+        "kind": "adapter",
+        "source": "mailer",
+        "obligation": "mail",
+        "operation": {
+         "intent_identity_of": {
+          "store": "A",
+          "subject": "alice",
+          "sequence": 2,
+          "ordinal": 0
+         }
+        },
+        "payload": {
+         "id": {
+          "str": "m-1"
+         },
+         "valid": {
+          "bool": true
+         },
+         "disposition": {
+          "str": "validated"
+         }
+        },
+        "consumed_by": 3
+       }
+      ],
+      "admissions": [
+       {
+        "transport_id": "t-1",
+        "result": "accepted",
+        "reason": null
+       }
+      ]
+     },
+     "clauses": [
+      "OP-INSPECT-1"
+     ]
+    }
+   ],
+   "ambiguities": [
+    "REPLAY-8 also lists the program identity per run, but the vector format's report shape has only status and sequence; given per the vector format.",
+    "Inspect has no result shape ('none; use expect.state'); outcome given as an empty result."
+   ]
+  }
+ }
+}

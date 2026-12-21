@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Bourne-Intelligence-Group/alan-protocol/schema/vector.schema.json",
+  "title": "ALAN protocol conformance vector",
+  "description": "One conformance vector: stores built by operations, a scripted external world, a sequence of operations with expectations, and provenance. Values use the typed form {\"int\": \"<decimal>\"} | {\"str\": ...} | {\"bool\": ...}; this is the vector format and does not decide ND-1. Identities are never written literally: they are named by their logical parts and resolved by the harness.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["vector", "title", "level", "clauses", "depends_on", "programs", "world", "steps", "provenance"],
+  "properties": {
+    "vector": {"type": "string", "pattern": "^v0\\.1/[a-z0-9-]+/[a-z0-9-]+$", "description": "Unique ID; equals the file path under vectors/ without .json"},
+    "title": {"type": "string", "minLength": 1},
+    "summary": {"type": "string", "description": "Scenario in prose. Given to a blind reviewer. Must not state expected outcomes."},
+    "level": {"enum": ["verifier", "executor"]},
+    "clauses": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/clause"}, "description": "Clauses this vector tests"},
+    "depends_on": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^ND-[0-9]+$"}, "description": "Open normative decisions the vector depends on. Must be empty for an approved vector."},
+    "programs": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "program.schema.json"}},
+    "world": {"$ref": "#/$defs/world"},
+    "steps": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/step"}},
+    "provenance": {"$ref": "#/$defs/provenance"}
+  },
+  "$defs": {
+    "clause": {"type": "string", "pattern": "^[A-Z]+(-[A-Z]+)*-[0-9]+$"},
+    "name": {"type": "string", "minLength": 1},
+    "storeName": {"type": "string", "pattern": "^[A-Z]$"},
+    "value": {"$ref": "program.schema.json#/$defs/value"},
+    "payload": {"type": "object", "additionalProperties": {"$ref": "#/$defs/value"}},
+    "errorClass": {"enum": ["invalid", "conflict", "fenced", "precondition", "locked", "limit", "step_fault", "corrupt", "version"]},
+    "callRef": {
+      "description": "Names a call by its intent's logical parts.",
+      "type": "object", "additionalProperties": false,
+      "required": ["store", "subject", "sequence", "ordinal"],
+      "properties": {"store": {"$ref": "#/$defs/storeName"}, "subject": {"$ref": "#/$defs/name"}, "sequence": {"type": "integer", "minimum": 1}, "ordinal": {"type": "integer", "minimum": 0}}
+    },
+    "observationRef": {
+      "oneOf": [
+        {"type": "object", "additionalProperties": false, "required": ["input"], "properties": {"input": {"$ref": "#/$defs/name"}}, "description": "The input observation with this logical identity"},
+        {"type": "object", "additionalProperties": false, "required": ["result_of"], "properties": {"result_of": {"$ref": "#/$defs/callRef"}}}
+      ]
+    },
+    "expectedValue": {
+      "description": "A value, or the identity string of an intent (resolved by the harness, so the vector does not depend on ND-1).",
+      "oneOf": [
+        {"$ref": "#/$defs/value"},
+        {"type": "object", "additionalProperties": false, "required": ["intent_identity_of"], "properties": {"intent_identity_of": {"$ref": "#/$defs/callRef"}}}
+      ]
+    },
+    "worldAnswer": {
+      "description": "What the external world does with one dispatch. 'applied' is the external outcome; 'answer' is what it tells the store. They are independent: a world can apply a call and answer cannot_tell.",
+      "type": "object", "additionalProperties": false,
+      "required": ["call", "applied", "answer"],
+      "properties": {
+        "call": {"$ref": "#/$defs/callRef"},
+        "applied": {"type": "boolean"},
+        "answer": {
+          "oneOf": [
+            {"type": "object", "additionalProperties": false, "required": ["output"], "properties": {"output": {"$ref": "#/$defs/payload"}}},
+            {"type": "object", "additionalProperties": false, "required": ["failure"], "properties": {"failure": {"type": "string"}}},
+            {"type": "object", "additionalProperties": false, "required": ["cannot_tell"], "properties": {"cannot_tell": {"const": true}}},
+            {"type": "object", "additionalProperties": false, "required": ["none"], "properties": {"none": {"const": true}}, "description": "No answer reaches the store, used with a crash at CP-SEND-AFTER"}
+          ]
+        }
+      }
+    },
+    "world": {
+      "type": "object", "additionalProperties": false, "required": ["answers"],
+      "properties": {"answers": {"type": "array", "items": {"$ref": "#/$defs/worldAnswer"}, "description": "One entry per call the world may receive. A dispatch with no entry makes the vector unusable, not the implementation wrong."}}
+    },
+    "crash": {
+      "type": "object", "additionalProperties": false, "required": ["at"],
+      "properties": {
+        "at": {"enum": ["CP-ADMIT-BEFORE", "CP-ADMIT-AFTER", "CP-STEP-BEFORE", "CP-STEP-AFTER", "CP-DISPATCH-BEFORE", "CP-SEND-BEFORE", "CP-SEND-AFTER", "CP-RESULT-AFTER", "CP-CONSUME-AFTER"]},
+        "call": {"$ref": "#/$defs/callRef", "description": "For call-specific points"},
+        "entry": {"type": "object", "additionalProperties": false, "required": ["subject", "sequence"], "properties": {"subject": {"$ref": "#/$defs/name"}, "sequence": {"type": "integer", "minimum": 1}}, "description": "For CP-STEP-* and CP-CONSUME-AFTER"}
+      }
+    },
+    "runState": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "status": {"enum": ["open", "succeeded", "failed"]},
+        "pc": {"type": "integer", "minimum": 0},
+        "sequence": {"type": "integer", "minimum": 0},
+        "data": {"type": "object", "additionalProperties": {"$ref": "#/$defs/expectedValue"}, "description": "Exact data map when given"},
+        "waiting": {"enum": ["none", "receive", "await"]}
+      }
+    },
+    "callState": {
+      "type": "object", "additionalProperties": false, "required": ["call", "state"],
+      "properties": {
+        "call": {"$ref": "#/$defs/callRef"},
+        "state": {"enum": ["requested", "dispatched", "unknown", "settled"]},
+        "settlement": {"enum": ["world", "denied", "duplicate", "released", "adopted"]},
+        "dispatch_epoch": {"type": ["integer"], "minimum": 1},
+        "result": {"$ref": "#/$defs/payload", "description": "The full result record, including valid and disposition"}
+      }
+    },
+    "observationState": {
+      "type": "object", "additionalProperties": false, "required": ["observation"],
+      "properties": {
+        "observation": {"$ref": "#/$defs/observationRef"},
+        "run": {"$ref": "#/$defs/name"},
+        "kind": {"enum": ["input", "adapter"]},
+        "obligation": {"$ref": "#/$defs/name"},
+        "payload": {"$ref": "#/$defs/payload"},
+        "consumed_by": {"oneOf": [{"type": "null"}, {"type": "integer", "minimum": 1}], "description": "Entry sequence of its run, or null when pending"}
+      }
+    },
+    "state": {
+      "description": "Partial observable state. Only what is given is compared; lists marked 'exactly' are compared as sets.",
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "epoch": {"type": "integer", "minimum": 1},
+        "runs": {"type": "object", "additionalProperties": {"$ref": "#/$defs/runState"}},
+        "calls": {"type": "array", "items": {"$ref": "#/$defs/callState"}},
+        "calls_exactly": {"type": "boolean", "description": "true: no calls other than those listed exist"},
+        "observations": {"type": "array", "items": {"$ref": "#/$defs/observationState"}},
+        "observations_exactly": {"type": "boolean"},
+        "admissions": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["transport_id", "result"], "properties": {"transport_id": {"$ref": "#/$defs/name"}, "result": {"enum": ["accepted", "refused", "fenced"]}, "reason": {"type": "string"}}}}
+      }
+    },
+    "dispatch": {"type": "object", "additionalProperties": false, "required": ["call"], "properties": {"call": {"$ref": "#/$defs/callRef"}, "effect": {"$ref": "#/$defs/name"}, "capability": {"$ref": "#/$defs/name"}, "payload": {"$ref": "#/$defs/payload"}}},
+    "expect": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "result": {"description": "Operation result, shape per operation (see review/PROCEDURE.md#operation-results)"},
+        "error": {"$ref": "#/$defs/errorClass"},
+        "crashed": {"const": true},
+        "dispatches": {"type": "array", "items": {"$ref": "#/$defs/dispatch"}, "description": "Exactly the dispatches the world received during this step, in order"},
+        "new_observations": {"type": "array", "items": {"$ref": "#/$defs/observationState"}, "description": "Intermediate observations recorded by this step"},
+        "state": {"$ref": "#/$defs/state", "description": "Observable state after this step"},
+        "invariants": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^INV-[0-9]+$"}, "description": "Invariants to check at this boundary"}
+      },
+      "not": {"anyOf": [{"required": ["result", "error"]}, {"required": ["crashed", "result"]}, {"required": ["crashed", "error"]}]}
+    },
+    "step": {
+      "type": "object", "required": ["op", "store"],
+      "properties": {
+        "op": {"enum": ["create", "open", "close", "admit", "run", "release", "fence", "adopt", "replay", "inspect", "corrupt"]},
+        "store": {"$ref": "#/$defs/storeName"},
+        "args": {"type": "object"},
+        "crash": {"$ref": "#/$defs/crash"},
+        "expect": {"$ref": "#/$defs/expect"}
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "spec", "author"],
+      "properties": {
+        "status": {"enum": ["draft", "reviewed", "approved", "disputed", "withdrawn"]},
+        "spec": {"type": "object", "additionalProperties": false, "required": ["version", "sha256"], "properties": {"version": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}},
+        "author": {"type": "string"},
+        "reviews": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["reviewer", "model", "blind", "agreed", "record"], "properties": {"reviewer": {"type": "string"}, "model": {"type": "string"}, "blind": {"const": true}, "agreed": {"type": "boolean"}, "record": {"type": "string", "description": "Path of the review record under reviews/"}}}},
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}

@@ -1,0 +1,1818 @@
+[
+ {
+  "vector": "v0.1/admit/accepted-and-consumed",
+  "summary": "The inbox program receives one signup and ends. One signup is admitted, then the store is run.",
+  "level": "executor",
+  "programs": {
+   "inbox": {
+    "semantics": "alan-protocol/program/0.1",
+    "inputs": {
+     "signup": {
+      "email": {
+       "kind": "str",
+       "max_bytes": 64
+      }
+     }
+    },
+    "effects": {},
+    "output": {
+     "e": {
+      "kind": "str",
+      "max_bytes": 64
+     }
+    },
+    "code": [
+     {
+      "op": "receive",
+      "obligation": "signup",
+      "bind": {
+       "email": "e"
+      }
+     },
+     {
+      "op": "end",
+      "outcome": "succeeded"
+     }
+    ]
+   }
+  },
+  "world": {
+   "answers": []
+  },
+  "steps": [
+   {
+    "op": "create",
+    "store": "A",
+    "args": {
+     "profile": {
+      "version": "0.1",
+      "features": []
+     },
+     "runs": [
+      {
+       "subject": "alice",
+       "program": "inbox",
+       "pc": 0,
+       "data": {}
+      }
+     ],
+     "grants": {
+      "alice": []
+     }
+    }
+   },
+   {
+    "op": "admit",
+    "store": "A",
+    "args": {
+     "transport_id": "t-1",
+     "logical_id": "signup-ada",
+     "target": "alice",
+     "obligation": "signup",
+     "operation": "submit",
+     "payload": {
+      "email": {
+       "str": "ada@example.org"
+      }
+     }
+    }
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 10
+    }
+   }
+  ]
+ },
+ {
+  "vector": "v0.1/admit/conflict-and-invalid",
+  "summary": "One signup is admitted. Then an admit reuses its transport identity with a different email. Then an admit with an empty transport identity is attempted.",
+  "level": "executor",
+  "programs": {
+   "inbox": {
+    "semantics": "alan-protocol/program/0.1",
+    "inputs": {
+     "signup": {
+      "email": {
+       "kind": "str",
+       "max_bytes": 64
+      }
+     }
+    },
+    "effects": {},
+    "output": {
+     "e": {
+      "kind": "str",
+      "max_bytes": 64
+     }
+    },
+    "code": [
+     {
+      "op": "receive",
+      "obligation": "signup",
+      "bind": {
+       "email": "e"
+      }
+     },
+     {
+      "op": "end",
+      "outcome": "succeeded"
+     }
+    ]
+   }
+  },
+  "world": {
+   "answers": []
+  },
+  "steps": [
+   {
+    "op": "create",
+    "store": "A",
+    "args": {
+     "profile": {
+      "version": "0.1",
+      "features": []
+     },
+     "runs": [
+      {
+       "subject": "alice",
+       "program": "inbox",
+       "pc": 0,
+       "data": {}
+      }
+     ],
+     "grants": {
+      "alice": []
+     }
+    }
+   },
+   {
+    "op": "admit",
+    "store": "A",
+    "args": {
+     "transport_id": "t-1",
+     "logical_id": "signup-ada",
+     "target": "alice",
+     "obligation": "signup",
+     "operation": "submit",
+     "payload": {
+      "email": {
+       "str": "ada@example.org"
+      }
+     }
+    }
+   },
+   {
+    "op": "admit",
+    "store": "A",
+    "args": {
+     "transport_id": "t-1",
+     "logical_id": "signup-ada",
+     "target": "alice",
+     "obligation": "signup",
+     "operation": "submit",
+     "payload": {
+      "email": {
+       "str": "grace@example.org"
+      }
+     }
+    }
+   },
+   {
+    "op": "admit",
+    "store": "A",
+    "args": {
+     "transport_id": "",
+     "logical_id": "signup-ada",
+     "target": "alice",
+     "obligation": "signup",
+     "operation": "submit",
+     "payload": {
+      "email": {
+       "str": "ada@example.org"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "vector": "v0.1/admit/idempotent-retry",
+  "summary": "The same signup is admitted twice with identical arguments, including the transport identity.",
+  "level": "executor",
+  "programs": {
+   "inbox": {
+    "semantics": "alan-protocol/program/0.1",
+    "inputs": {
+     "signup": {
+      "email": {
+       "kind": "str",
+       "max_bytes": 64
+      }
+     }
+    },
+    "effects": {},
+    "output": {
+     "e": {
+      "kind": "str",
+      "max_bytes": 64
+     }
+    },
+    "code": [
+     {
+      "op": "receive",
+      "obligation": "signup",
+      "bind": {
+       "email": "e"
+      }
+     },
+     {
+      "op": "end",
+      "outcome": "succeeded"
+     }
+    ]
+   }
+  },
+  "world": {
+   "answers": []
+  },
+  "steps": [
+   {
+    "op": "create",
+    "store": "A",
+    "args": {
+     "profile": {
+      "version": "0.1",
+      "features": []
+     },
+     "runs": [
+      {
+       "subject": "alice",
+       "program": "inbox",
+       "pc": 0,
+       "data": {}
+      }
+     ],
+     "grants": {
+      "alice": []
+     }
+    }
+   },
+   {
+    "op": "admit",
+    "store": "A",
+    "args": {
+     "transport_id": "t-1",
+     "logical_id": "signup-ada",
+     "target": "alice",
+     "obligation": "signup",
+     "operation": "submit",
+     "payload": {
+      "email": {
+       "str": "ada@example.org"
+      }
+     }
+    }
+   },
+   {
+    "op": "admit",
+    "store": "A",
+    "args": {
+     "transport_id": "t-1",
+     "logical_id": "signup-ada",
+     "target": "alice",
+     "obligation": "signup",
+     "operation": "submit",
+     "payload": {
+      "email": {
+       "str": "ada@example.org"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "vector": "v0.1/admit/refusal-reasons",
+  "summary": "Admits with: a target that does not exist; an obligation the program does not declare; a payload with an undeclared extra field. Then a valid signup is admitted and the run completes. Then a fresh admission to the finished run, which also names an undeclared obligation, is attempted, and the first refused admit is repeated exactly.",
+  "level": "executor",
+  "programs": {
+   "inbox": {
+    "semantics": "alan-protocol/program/0.1",
+    "inputs": {
+     "signup": {
+      "email": {
+       "kind": "str",
+       "max_bytes": 64
+      }
+     }
+    },
+    "effects": {},
+    "output": {
+     "e": {
+      "kind": "str",
+      "max_bytes": 64
+     }
+    },
+    "code": [
+     {
+      "op": "receive",
+      "obligation": "signup",
+      "bind": {
+       "email": "e"
+      }
+     },
+     {
+      "op": "end",
+      "outcome": "succeeded"
+     }
+    ]
+   }
+  },
+  "world": {
+   "answers": []
+  },
+  "steps": [
+   {
+    "op": "create",
+    "store": "A",
+    "args": {
+     "profile": {
+      "version": "0.1",
+      "features": []
+     },
+     "runs": [
+      {
+       "subject": "alice",
+       "program": "inbox",
+       "pc": 0,
+       "data": {}
+      }
+     ],
+     "grants": {
+      "alice": []
+     }
+    }
+   },
+   {
+    "op": "admit",
+    "store": "A",
+    "args": {
+     "transport_id": "t-a",
+     "logical_id": "l-a",
+     "target": "bob",
+     "obligation": "signup",
+     "operation": "submit",
+     "payload": {
+      "email": {
+       "str": "ada@example.org"
+      }
+     }
+    }
+   },
+   {
+    "op": "admit",
+    "store": "A",
+    "args": {
+     "transport_id": "t-b",
+     "logical_id": "l-b",
+     "target": "alice",
+     "obligation": "other",
+     "operation": "submit",
+     "payload": {
+      "email": {
+       "str": "ada@example.org"
+      }
+     }
+    }
+   },
+   {
+    "op": "admit",
+    "store": "A",
+    "args": {
+     "transport_id": "t-c",
+     "logical_id": "l-c",
+     "target": "alice",
+     "obligation": "signup",
+     "operation": "submit",
+     "payload": {
+      "email": {
+       "str": "ada@example.org"
+      },
+      "name": {
+       "str": "Ada"
+      }
+     }
+    }
+   },
+   {
+    "op": "admit",
+    "store": "A",
+    "args": {
+     "transport_id": "t-1",
+     "logical_id": "signup-ada",
+     "target": "alice",
+     "obligation": "signup",
+     "operation": "submit",
+     "payload": {
+      "email": {
+       "str": "ada@example.org"
+      }
+     }
+    }
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 10
+    }
+   },
+   {
+    "op": "admit",
+    "store": "A",
+    "args": {
+     "transport_id": "t-d",
+     "logical_id": "l-d",
+     "target": "alice",
+     "obligation": "other",
+     "operation": "submit",
+     "payload": {
+      "email": {
+       "str": "ada@example.org"
+      }
+     }
+    }
+   },
+   {
+    "op": "admit",
+    "store": "A",
+    "args": {
+     "transport_id": "t-a",
+     "logical_id": "l-a",
+     "target": "bob",
+     "obligation": "signup",
+     "operation": "submit",
+     "payload": {
+      "email": {
+       "str": "ada@example.org"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "vector": "v0.1/effects/cannot-tell-stays-unknown",
+  "summary": "The echo program as in effects/validated. The world applies the mail but answers that it cannot tell whether it did. The store is run, closed, opened and run again.",
+  "level": "executor",
+  "programs": {
+   "echo": {
+    "semantics": "alan-protocol/program/0.1",
+    "inputs": {
+     "signup": {
+      "email": {
+       "kind": "str",
+       "max_bytes": 64
+      }
+     }
+    },
+    "effects": {
+     "mail": {
+      "capability": "mailer",
+      "input": {
+       "to": {
+        "kind": "str",
+        "max_bytes": 64
+       }
+      },
+      "output": {
+       "id": {
+        "kind": "str",
+        "max_bytes": 32
+       }
+      }
+     }
+    },
+    "output": {
+     "id": {
+      "kind": "str",
+      "max_bytes": 32
+     }
+    },
+    "code": [
+     {
+      "op": "receive",
+      "obligation": "signup",
+      "bind": {
+       "email": "e"
+      }
+     },
+     {
+      "op": "request",
+      "effect": "mail",
+      "payload": {
+       "to": {
+        "ref": "e"
+       }
+      },
+      "dst": "r"
+     },
+     {
+      "op": "await",
+      "effect": "mail",
+      "request": "r",
+      "bind": {
+       "valid": "ok",
+       "id": "mid",
+       "disposition": "d"
+      }
+     },
+     {
+      "op": "branch",
+      "a": {
+       "ref": "ok"
+      },
+      "b": {
+       "lit": {
+        "bool": true
+       }
+      },
+      "target": 4,
+      "otherwise": 6
+     },
+     {
+      "op": "set",
+      "dst": "id",
+      "a": {
+       "ref": "mid"
+      }
+     },
+     {
+      "op": "end",
+      "outcome": "succeeded"
+     },
+     {
+      "op": "end",
+      "outcome": "failed"
+     }
+    ]
+   }
+  },
+  "world": {
+   "answers": [
+    {
+     "call": {
+      "store": "A",
+      "subject": "alice",
+      "sequence": 2,
+      "ordinal": 0
+     },
+     "applied": true,
+     "answer": {
+      "cannot_tell": true
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "op": "create",
+    "store": "A",
+    "args": {
+     "profile": {
+      "version": "0.1",
+      "features": []
+     },
+     "runs": [
+      {
+       "subject": "alice",
+       "program": "echo",
+       "pc": 0,
+       "data": {}
+      }
+     ],
+     "grants": {
+      "alice": [
+       "mailer"
+      ]
+     }
+    }
+   },
+   {
+    "op": "admit",
+    "store": "A",
+    "args": {
+     "transport_id": "t-1",
+     "logical_id": "signup-ada",
+     "target": "alice",
+     "obligation": "signup",
+     "operation": "submit",
+     "payload": {
+      "email": {
+       "str": "ada@example.org"
+      }
+     }
+    }
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 20
+    }
+   },
+   {
+    "op": "close",
+    "store": "A"
+   },
+   {
+    "op": "open",
+    "store": "A"
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 20
+    }
+   }
+  ]
+ },
+ {
+  "vector": "v0.1/effects/grant-denied",
+  "summary": "The echo program as in effects/validated, but the run is created with no capability grants.",
+  "level": "executor",
+  "programs": {
+   "echo": {
+    "semantics": "alan-protocol/program/0.1",
+    "inputs": {
+     "signup": {
+      "email": {
+       "kind": "str",
+       "max_bytes": 64
+      }
+     }
+    },
+    "effects": {
+     "mail": {
+      "capability": "mailer",
+      "input": {
+       "to": {
+        "kind": "str",
+        "max_bytes": 64
+       }
+      },
+      "output": {
+       "id": {
+        "kind": "str",
+        "max_bytes": 32
+       }
+      }
+     }
+    },
+    "output": {
+     "id": {
+      "kind": "str",
+      "max_bytes": 32
+     }
+    },
+    "code": [
+     {
+      "op": "receive",
+      "obligation": "signup",
+      "bind": {
+       "email": "e"
+      }
+     },
+     {
+      "op": "request",
+      "effect": "mail",
+      "payload": {
+       "to": {
+        "ref": "e"
+       }
+      },
+      "dst": "r"
+     },
+     {
+      "op": "await",
+      "effect": "mail",
+      "request": "r",
+      "bind": {
+       "valid": "ok",
+       "id": "mid",
+       "disposition": "d"
+      }
+     },
+     {
+      "op": "branch",
+      "a": {
+       "ref": "ok"
+      },
+      "b": {
+       "lit": {
+        "bool": true
+       }
+      },
+      "target": 4,
+      "otherwise": 6
+     },
+     {
+      "op": "set",
+      "dst": "id",
+      "a": {
+       "ref": "mid"
+      }
+     },
+     {
+      "op": "end",
+      "outcome": "succeeded"
+     },
+     {
+      "op": "end",
+      "outcome": "failed"
+     }
+    ]
+   }
+  },
+  "world": {
+   "answers": []
+  },
+  "steps": [
+   {
+    "op": "create",
+    "store": "A",
+    "args": {
+     "profile": {
+      "version": "0.1",
+      "features": []
+     },
+     "runs": [
+      {
+       "subject": "alice",
+       "program": "echo",
+       "pc": 0,
+       "data": {}
+      }
+     ],
+     "grants": {
+      "alice": []
+     }
+    }
+   },
+   {
+    "op": "admit",
+    "store": "A",
+    "args": {
+     "transport_id": "t-1",
+     "logical_id": "signup-ada",
+     "target": "alice",
+     "obligation": "signup",
+     "operation": "submit",
+     "payload": {
+      "email": {
+       "str": "ada@example.org"
+      }
+     }
+    }
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 20
+    }
+   }
+  ]
+ },
+ {
+  "vector": "v0.1/effects/known-failure",
+  "summary": "As effects/validated, but the world does not apply the mail and answers with a known failure, disposition mailbox_full.",
+  "level": "executor",
+  "programs": {
+   "echo": {
+    "semantics": "alan-protocol/program/0.1",
+    "inputs": {
+     "signup": {
+      "email": {
+       "kind": "str",
+       "max_bytes": 64
+      }
+     }
+    },
+    "effects": {
+     "mail": {
+      "capability": "mailer",
+      "input": {
+       "to": {
+        "kind": "str",
+        "max_bytes": 64
+       }
+      },
+      "output": {
+       "id": {
+        "kind": "str",
+        "max_bytes": 32
+       }
+      }
+     }
+    },
+    "output": {
+     "id": {
+      "kind": "str",
+      "max_bytes": 32
+     }
+    },
+    "code": [
+     {
+      "op": "receive",
+      "obligation": "signup",
+      "bind": {
+       "email": "e"
+      }
+     },
+     {
+      "op": "request",
+      "effect": "mail",
+      "payload": {
+       "to": {
+        "ref": "e"
+       }
+      },
+      "dst": "r"
+     },
+     {
+      "op": "await",
+      "effect": "mail",
+      "request": "r",
+      "bind": {
+       "valid": "ok",
+       "id": "mid",
+       "disposition": "d"
+      }
+     },
+     {
+      "op": "branch",
+      "a": {
+       "ref": "ok"
+      },
+      "b": {
+       "lit": {
+        "bool": true
+       }
+      },
+      "target": 4,
+      "otherwise": 6
+     },
+     {
+      "op": "set",
+      "dst": "id",
+      "a": {
+       "ref": "mid"
+      }
+     },
+     {
+      "op": "end",
+      "outcome": "succeeded"
+     },
+     {
+      "op": "end",
+      "outcome": "failed"
+     }
+    ]
+   }
+  },
+  "world": {
+   "answers": [
+    {
+     "call": {
+      "store": "A",
+      "subject": "alice",
+      "sequence": 2,
+      "ordinal": 0
+     },
+     "applied": false,
+     "answer": {
+      "failure": "mailbox_full"
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "op": "create",
+    "store": "A",
+    "args": {
+     "profile": {
+      "version": "0.1",
+      "features": []
+     },
+     "runs": [
+      {
+       "subject": "alice",
+       "program": "echo",
+       "pc": 0,
+       "data": {}
+      }
+     ],
+     "grants": {
+      "alice": [
+       "mailer"
+      ]
+     }
+    }
+   },
+   {
+    "op": "admit",
+    "store": "A",
+    "args": {
+     "transport_id": "t-1",
+     "logical_id": "signup-ada",
+     "target": "alice",
+     "obligation": "signup",
+     "operation": "submit",
+     "payload": {
+      "email": {
+       "str": "ada@example.org"
+      }
+     }
+    }
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 20
+    }
+   }
+  ]
+ },
+ {
+  "vector": "v0.1/effects/reserved-disposition",
+  "summary": "As effects/validated, but the world does not apply the mail and answers with a known failure whose disposition is released_unknown.",
+  "level": "executor",
+  "programs": {
+   "echo": {
+    "semantics": "alan-protocol/program/0.1",
+    "inputs": {
+     "signup": {
+      "email": {
+       "kind": "str",
+       "max_bytes": 64
+      }
+     }
+    },
+    "effects": {
+     "mail": {
+      "capability": "mailer",
+      "input": {
+       "to": {
+        "kind": "str",
+        "max_bytes": 64
+       }
+      },
+      "output": {
+       "id": {
+        "kind": "str",
+        "max_bytes": 32
+       }
+      }
+     }
+    },
+    "output": {
+     "id": {
+      "kind": "str",
+      "max_bytes": 32
+     }
+    },
+    "code": [
+     {
+      "op": "receive",
+      "obligation": "signup",
+      "bind": {
+       "email": "e"
+      }
+     },
+     {
+      "op": "request",
+      "effect": "mail",
+      "payload": {
+       "to": {
+        "ref": "e"
+       }
+      },
+      "dst": "r"
+     },
+     {
+      "op": "await",
+      "effect": "mail",
+      "request": "r",
+      "bind": {
+       "valid": "ok",
+       "id": "mid",
+       "disposition": "d"
+      }
+     },
+     {
+      "op": "branch",
+      "a": {
+       "ref": "ok"
+      },
+      "b": {
+       "lit": {
+        "bool": true
+       }
+      },
+      "target": 4,
+      "otherwise": 6
+     },
+     {
+      "op": "set",
+      "dst": "id",
+      "a": {
+       "ref": "mid"
+      }
+     },
+     {
+      "op": "end",
+      "outcome": "succeeded"
+     },
+     {
+      "op": "end",
+      "outcome": "failed"
+     }
+    ]
+   }
+  },
+  "world": {
+   "answers": [
+    {
+     "call": {
+      "store": "A",
+      "subject": "alice",
+      "sequence": 2,
+      "ordinal": 0
+     },
+     "applied": false,
+     "answer": {
+      "failure": "released_unknown"
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "op": "create",
+    "store": "A",
+    "args": {
+     "profile": {
+      "version": "0.1",
+      "features": []
+     },
+     "runs": [
+      {
+       "subject": "alice",
+       "program": "echo",
+       "pc": 0,
+       "data": {}
+      }
+     ],
+     "grants": {
+      "alice": [
+       "mailer"
+      ]
+     }
+    }
+   },
+   {
+    "op": "admit",
+    "store": "A",
+    "args": {
+     "transport_id": "t-1",
+     "logical_id": "signup-ada",
+     "target": "alice",
+     "obligation": "signup",
+     "operation": "submit",
+     "payload": {
+      "email": {
+       "str": "ada@example.org"
+      }
+     }
+    }
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 20
+    }
+   }
+  ]
+ },
+ {
+  "vector": "v0.1/effects/schema-invalid-output",
+  "summary": "As effects/validated, but the world answers with output fields id m-1 and an undeclared field extra.",
+  "level": "executor",
+  "programs": {
+   "echo": {
+    "semantics": "alan-protocol/program/0.1",
+    "inputs": {
+     "signup": {
+      "email": {
+       "kind": "str",
+       "max_bytes": 64
+      }
+     }
+    },
+    "effects": {
+     "mail": {
+      "capability": "mailer",
+      "input": {
+       "to": {
+        "kind": "str",
+        "max_bytes": 64
+       }
+      },
+      "output": {
+       "id": {
+        "kind": "str",
+        "max_bytes": 32
+       }
+      }
+     }
+    },
+    "output": {
+     "id": {
+      "kind": "str",
+      "max_bytes": 32
+     }
+    },
+    "code": [
+     {
+      "op": "receive",
+      "obligation": "signup",
+      "bind": {
+       "email": "e"
+      }
+     },
+     {
+      "op": "request",
+      "effect": "mail",
+      "payload": {
+       "to": {
+        "ref": "e"
+       }
+      },
+      "dst": "r"
+     },
+     {
+      "op": "await",
+      "effect": "mail",
+      "request": "r",
+      "bind": {
+       "valid": "ok",
+       "id": "mid",
+       "disposition": "d"
+      }
+     },
+     {
+      "op": "branch",
+      "a": {
+       "ref": "ok"
+      },
+      "b": {
+       "lit": {
+        "bool": true
+       }
+      },
+      "target": 4,
+      "otherwise": 6
+     },
+     {
+      "op": "set",
+      "dst": "id",
+      "a": {
+       "ref": "mid"
+      }
+     },
+     {
+      "op": "end",
+      "outcome": "succeeded"
+     },
+     {
+      "op": "end",
+      "outcome": "failed"
+     }
+    ]
+   }
+  },
+  "world": {
+   "answers": [
+    {
+     "call": {
+      "store": "A",
+      "subject": "alice",
+      "sequence": 2,
+      "ordinal": 0
+     },
+     "applied": true,
+     "answer": {
+      "output": {
+       "id": {
+        "str": "m-1"
+       },
+       "extra": {
+        "str": "x"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "op": "create",
+    "store": "A",
+    "args": {
+     "profile": {
+      "version": "0.1",
+      "features": []
+     },
+     "runs": [
+      {
+       "subject": "alice",
+       "program": "echo",
+       "pc": 0,
+       "data": {}
+      }
+     ],
+     "grants": {
+      "alice": [
+       "mailer"
+      ]
+     }
+    }
+   },
+   {
+    "op": "admit",
+    "store": "A",
+    "args": {
+     "transport_id": "t-1",
+     "logical_id": "signup-ada",
+     "target": "alice",
+     "obligation": "signup",
+     "operation": "submit",
+     "payload": {
+      "email": {
+       "str": "ada@example.org"
+      }
+     }
+    }
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 20
+    }
+   }
+  ]
+ },
+ {
+  "vector": "v0.1/effects/validated",
+  "summary": "The echo program receives a signup, requests one mail for it, awaits the result and ends succeeded with the mail id when the result is valid, failed otherwise. The world applies the mail and answers with output id m-1.",
+  "level": "executor",
+  "programs": {
+   "echo": {
+    "semantics": "alan-protocol/program/0.1",
+    "inputs": {
+     "signup": {
+      "email": {
+       "kind": "str",
+       "max_bytes": 64
+      }
+     }
+    },
+    "effects": {
+     "mail": {
+      "capability": "mailer",
+      "input": {
+       "to": {
+        "kind": "str",
+        "max_bytes": 64
+       }
+      },
+      "output": {
+       "id": {
+        "kind": "str",
+        "max_bytes": 32
+       }
+      }
+     }
+    },
+    "output": {
+     "id": {
+      "kind": "str",
+      "max_bytes": 32
+     }
+    },
+    "code": [
+     {
+      "op": "receive",
+      "obligation": "signup",
+      "bind": {
+       "email": "e"
+      }
+     },
+     {
+      "op": "request",
+      "effect": "mail",
+      "payload": {
+       "to": {
+        "ref": "e"
+       }
+      },
+      "dst": "r"
+     },
+     {
+      "op": "await",
+      "effect": "mail",
+      "request": "r",
+      "bind": {
+       "valid": "ok",
+       "id": "mid",
+       "disposition": "d"
+      }
+     },
+     {
+      "op": "branch",
+      "a": {
+       "ref": "ok"
+      },
+      "b": {
+       "lit": {
+        "bool": true
+       }
+      },
+      "target": 4,
+      "otherwise": 6
+     },
+     {
+      "op": "set",
+      "dst": "id",
+      "a": {
+       "ref": "mid"
+      }
+     },
+     {
+      "op": "end",
+      "outcome": "succeeded"
+     },
+     {
+      "op": "end",
+      "outcome": "failed"
+     }
+    ]
+   }
+  },
+  "world": {
+   "answers": [
+    {
+     "call": {
+      "store": "A",
+      "subject": "alice",
+      "sequence": 2,
+      "ordinal": 0
+     },
+     "applied": true,
+     "answer": {
+      "output": {
+       "id": {
+        "str": "m-1"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "op": "create",
+    "store": "A",
+    "args": {
+     "profile": {
+      "version": "0.1",
+      "features": []
+     },
+     "runs": [
+      {
+       "subject": "alice",
+       "program": "echo",
+       "pc": 0,
+       "data": {}
+      }
+     ],
+     "grants": {
+      "alice": [
+       "mailer"
+      ]
+     }
+    }
+   },
+   {
+    "op": "admit",
+    "store": "A",
+    "args": {
+     "transport_id": "t-1",
+     "logical_id": "signup-ada",
+     "target": "alice",
+     "obligation": "signup",
+     "operation": "submit",
+     "payload": {
+      "email": {
+       "str": "ada@example.org"
+      }
+     }
+    }
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 20
+    }
+   }
+  ]
+ },
+ {
+  "vector": "v0.1/values/add-overflow-faults",
+  "summary": "The program sets x to the largest 64-bit integer, then adds 1 to it. It is run twice.",
+  "level": "executor",
+  "programs": {
+   "overflow": {
+    "semantics": "alan-protocol/program/0.1",
+    "inputs": {},
+    "effects": {},
+    "output": {},
+    "code": [
+     {
+      "op": "set",
+      "dst": "x",
+      "a": {
+       "lit": {
+        "int": "9223372036854775807"
+       }
+      }
+     },
+     {
+      "op": "add",
+      "dst": "x",
+      "a": {
+       "ref": "x"
+      },
+      "b": {
+       "lit": {
+        "int": "1"
+       }
+      }
+     },
+     {
+      "op": "end",
+      "outcome": "succeeded"
+     }
+    ]
+   }
+  },
+  "world": {
+   "answers": []
+  },
+  "steps": [
+   {
+    "op": "create",
+    "store": "A",
+    "args": {
+     "profile": {
+      "version": "0.1",
+      "features": []
+     },
+     "runs": [
+      {
+       "subject": "alice",
+       "program": "overflow",
+       "pc": 0,
+       "data": {}
+      }
+     ],
+     "grants": {
+      "alice": []
+     }
+    }
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 10
+    }
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 10
+    }
+   }
+  ]
+ },
+ {
+  "vector": "v0.1/values/counter-runs-to-end",
+  "summary": "One run of the counter program, which counts to 3 in a loop and ends. The store is created and run with a generous step limit.",
+  "level": "executor",
+  "programs": {
+   "counter": {
+    "semantics": "alan-protocol/program/0.1",
+    "inputs": {},
+    "effects": {},
+    "output": {
+     "n": {
+      "kind": "int"
+     }
+    },
+    "code": [
+     {
+      "op": "set",
+      "dst": "n",
+      "a": {
+       "lit": {
+        "int": "0"
+       }
+      }
+     },
+     {
+      "op": "add",
+      "dst": "n",
+      "a": {
+       "ref": "n"
+      },
+      "b": {
+       "lit": {
+        "int": "1"
+       }
+      }
+     },
+     {
+      "op": "branch",
+      "a": {
+       "ref": "n"
+      },
+      "b": {
+       "lit": {
+        "int": "3"
+       }
+      },
+      "target": 3,
+      "otherwise": 1
+     },
+     {
+      "op": "end",
+      "outcome": "succeeded"
+     }
+    ]
+   }
+  },
+  "world": {
+   "answers": []
+  },
+  "steps": [
+   {
+    "op": "create",
+    "store": "A",
+    "args": {
+     "profile": {
+      "version": "0.1",
+      "features": []
+     },
+     "runs": [
+      {
+       "subject": "alice",
+       "program": "counter",
+       "pc": 0,
+       "data": {}
+      }
+     ],
+     "grants": {
+      "alice": []
+     }
+    }
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 100
+    }
+   }
+  ]
+ },
+ {
+  "vector": "v0.1/values/ill-formed-rejected",
+  "summary": "Create is called with a one-instruction program that jumps to index 5.",
+  "level": "executor",
+  "programs": {
+   "bad": {
+    "semantics": "alan-protocol/program/0.1",
+    "inputs": {},
+    "effects": {},
+    "output": {},
+    "code": [
+     {
+      "op": "jump",
+      "target": 5
+     }
+    ]
+   }
+  },
+  "world": {
+   "answers": []
+  },
+  "steps": [
+   {
+    "op": "create",
+    "store": "A",
+    "args": {
+     "profile": {
+      "version": "0.1",
+      "features": []
+     },
+     "runs": [
+      {
+       "subject": "alice",
+       "program": "bad",
+       "pc": 0,
+       "data": {}
+      }
+     ],
+     "grants": {
+      "alice": []
+     }
+    }
+   }
+  ]
+ },
+ {
+  "vector": "v0.1/values/max-steps",
+  "summary": "The counter program is run first with max_steps 3, then again with max_steps 100.",
+  "level": "executor",
+  "programs": {
+   "counter": {
+    "semantics": "alan-protocol/program/0.1",
+    "inputs": {},
+    "effects": {},
+    "output": {
+     "n": {
+      "kind": "int"
+     }
+    },
+    "code": [
+     {
+      "op": "set",
+      "dst": "n",
+      "a": {
+       "lit": {
+        "int": "0"
+       }
+      }
+     },
+     {
+      "op": "add",
+      "dst": "n",
+      "a": {
+       "ref": "n"
+      },
+      "b": {
+       "lit": {
+        "int": "1"
+       }
+      }
+     },
+     {
+      "op": "branch",
+      "a": {
+       "ref": "n"
+      },
+      "b": {
+       "lit": {
+        "int": "3"
+       }
+      },
+      "target": 3,
+      "otherwise": 1
+     },
+     {
+      "op": "end",
+      "outcome": "succeeded"
+     }
+    ]
+   }
+  },
+  "world": {
+   "answers": []
+  },
+  "steps": [
+   {
+    "op": "create",
+    "store": "A",
+    "args": {
+     "profile": {
+      "version": "0.1",
+      "features": []
+     },
+     "runs": [
+      {
+       "subject": "alice",
+       "program": "counter",
+       "pc": 0,
+       "data": {}
+      }
+     ],
+     "grants": {
+      "alice": []
+     }
+    }
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 3
+    }
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 100
+    }
+   }
+  ]
+ },
+ {
+  "vector": "v0.1/values/output-missing-faults",
+  "summary": "The program's only instruction ends with outcome succeeded, but its declared output has an integer field z that no instruction sets.",
+  "level": "executor",
+  "programs": {
+   "p": {
+    "semantics": "alan-protocol/program/0.1",
+    "inputs": {},
+    "effects": {},
+    "output": {
+     "z": {
+      "kind": "int"
+     }
+    },
+    "code": [
+     {
+      "op": "end",
+      "outcome": "succeeded"
+     }
+    ]
+   }
+  },
+  "world": {
+   "answers": []
+  },
+  "steps": [
+   {
+    "op": "create",
+    "store": "A",
+    "args": {
+     "profile": {
+      "version": "0.1",
+      "features": []
+     },
+     "runs": [
+      {
+       "subject": "alice",
+       "program": "p",
+       "pc": 0,
+       "data": {}
+      }
+     ],
+     "grants": {
+      "alice": []
+     }
+    }
+   },
+   {
+    "op": "run",
+    "store": "A",
+    "args": {
+     "max_steps": 10
+    }
+   }
+  ]
+ }
+]
