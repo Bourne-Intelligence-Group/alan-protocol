@@ -6,7 +6,7 @@
 
 Checks:
   * every clause the specification cites (e.g. [EFF-4]) is defined exactly once;
-  * every vector satisfies schema/vector.schema.json (a JSON Schema subset is
+  * every vector, with its generators expanded, satisfies schema/vector.schema.json (a JSON Schema subset is
     implemented below: enough for the schemas in this repository);
   * a vector's ID matches its path, and every clause it lists exists;
   * an approved vector depends on no open decision, has at least one blind
@@ -151,6 +151,20 @@ def validate(schemas, s, v, base, path):
     return errs
 
 
+def expand(x):
+    """Expand the vector-file generators {"$text": [[s, n], ...]} and
+    {"$list": [[item, n], ...]} (schema/README.md#generated-text-and-lists)."""
+    if isinstance(x, dict):
+        if set(x) == {"$text"}:
+            return "".join(s * n for s, n in x["$text"])
+        if set(x) == {"$list"}:
+            return [expand(item) for item, n in x["$list"] for _ in range(n)]
+        return {k: expand(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [expand(v) for v in x]
+    return x
+
+
 def check_vectors(defined, errors):
     schemas = Schemas()
     current = spec_hash()
@@ -159,7 +173,7 @@ def check_vectors(defined, errors):
     for p in sorted(VECTORS.rglob("*.json")):
         rel = p.relative_to(VECTORS).with_suffix("").as_posix()
         try:
-            v = json.loads(p.read_text("utf-8"))
+            v = expand(json.loads(p.read_text("utf-8")))
         except ValueError as e:
             errors.append(f"{rel}: not JSON: {e}")
             continue

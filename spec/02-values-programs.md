@@ -53,4 +53,6 @@ A program is a *program document*: a list of declarations and a list of instruct
 
 **[STEP-6]** The data of a successor projection is the predecessor's data with the instruction's assignments applied. Variables are never removed in version 0.1.
 
-**[STEP-7]** A step whose successor data would exceed the run data limit ([ENC-15]) is a step fault. The limit is a protocol object limit, so every implementation faults at the same step.
+**[STEP-7]** A step whose successor data would exceed the run data limit ([ENC-22]) is a step fault. The limit is a protocol object limit, measured in canonical bytes of the successor's data ([ENC-23]), so every implementation faults at the same step. It bounds the data of one projection, not the run's history ([ENC-26]).
+
+**[STEP-8]** A step whose `request` would make a payload over the payload limit ([ENC-22]) is a step fault, and no intent is recorded.

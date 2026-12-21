@@ -22,9 +22,15 @@ A vector may use several stores, named `A`, `B` and so on. A store exists from i
 
 ## Values and identities
 
-Values use the typed form `{"int": "-5"}`, `{"str": "x"}`, `{"bool": true}`. This is the vector file format; it does not decide the protocol's encoding (ND-1).
+Values use the typed form `{"int": "-5"}`, `{"str": "x"}`, `{"bool": true}`, which is also the protocol's encoding ([ENC-16]). A harness gives every protocol object to the implementation in canonical `enc-1` form; sizes in a vector's summary are canonical bytes unless it says otherwise.
 
 A vector never writes an identity string, an external key or a namespace. It names a call by `{"store", "subject", "sequence", "ordinal"}`, an input observation by its logical identity, and a result observation by `{"result_of": call}`. Where a run's data holds an intent identity (the `dst` of `request`), the expectation is `{"intent_identity_of": call}`, which the harness resolves with the implementation's own identity function. Where an operation needs a call's external key, the argument is `{"external_key_of": call}`.
+
+## Generated text and lists
+
+Boundary vectors need strings and lists far larger than a reader can check by eye. Anywhere a vector holds a JSON string, it may instead hold `{"$text": [[s1, n1], [s2, n2], ...]}`, which stands for s1 repeated n1 times, followed by s2 repeated n2 times, and so on. Anywhere it holds a JSON array, it may instead hold `{"$list": [[x1, n1], ...]}`, which stands for n1 copies of x1 followed by the rest likewise. A harness expands both before it does anything else, and a vector's meaning is that of its expanded form. They are a convenience of the vector file and never appear in a protocol document: the implementation under test only ever sees the expanded, canonical bytes. `tools/check.py` validates vectors after expansion.
+
+For example, `{"str": {"$text": [["é", 32768], ["a", 1]]}}` is a string value of 32,769 characters and 65,537 UTF-8 bytes.
 
 ## Steps
 
@@ -40,9 +46,11 @@ Each step names an operation (`op`), a store and its arguments (`args`), may pla
 | `release` | `call`, `reason` | `{"record": result record}` |
 | `fence` | `key` (`{"external_key_of": call}` or a string) | `{"statement": s}`, a settlement statement ([EFF-24]) in the form of `$defs/statement`, compared member by member |
 | `adopt` | `call`, `statement`: `{"from_step": n}` for the statement an earlier fence step returned, or a statement written out | `{"record": result record}` |
-| `replay` | optional `anchor` (not used by the initial vectors) | `{"report": {...}}` ([REPLAY-8]): `runs` map from subject to `{status, sequence}`, `observations` `{consumed, pending}`, `calls` map from state to count; a state with count 0 may be omitted, and the harness treats an omitted state as 0 |
+| `replay` | optional `anchor` (not used by the initial vectors) | `{"report": {...}}` ([REPLAY-8]): `runs` map from subject to `{status, sequence}`, `observations` `{consumed, pending}`, `calls` map from state to count; a state with count 0 may be omitted, and the harness treats an omitted state as 0; `contested`, the number of contested calls ([EFF-30]), omitted when 0 |
 | `inspect` | none | none; use `expect.state` |
 | `corrupt` | `operation` and its arguments ([CORRUPT-1]) | `{}` |
+
+A failed `create` leaves no store; its step states no `state`. A step's `state` and its `new_observations` are as they are when the step has finished (for example, `consumed_by` as of the end of the step). In a call's state, `contested` ([EFF-30]) is compared when given.
 
 `expect` holds at most one of `result`, `error` (an [error class](../spec/03-operations.md#error-classes)) and `crashed`. Its other members are checked after the step:
 

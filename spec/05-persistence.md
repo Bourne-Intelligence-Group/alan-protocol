@@ -18,6 +18,7 @@ A *crash* ends the owner at an arbitrary point: nothing in memory survives, and 
 | Result | [PERSIST-4] |
 | Release | The result record, the result observation and the release reason ([EFF-7], [EFF-13]) |
 | Adoption | The result record, the result observation and the adopted statement ([EFF-7], [EFF-20], [EFF-21], [EFF-27]) |
+| Contest | The mark that a call is contested and the retained conflicting statement ([EFF-30]); made by an adopt that fails with `conflict`, or when a contradicting late result is retained |
 
 **[PERSIST-2]** A step commit records, together: the history entry; the run's new projection; the consumption of the observation, if the step consumed one; and every intent the step produced, each with its call in state `requested`.
 

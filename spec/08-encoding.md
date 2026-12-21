@@ -2,7 +2,7 @@
 
 **Governing invariant.** One program identity MUST never admit two different interpretations across conforming implementations. Every rule in this chapter serves that invariant or the equivalent one for intents, observations and external keys.
 
-The requirements ENC-1 to ENC-9 come from decision [0001](../decisions/0001-protocol-foundations.md); the encoding itself (ENC-10 onwards) from decision [0002](../decisions/0002-encoding-integrity-order-adoption.md). The numerical size limits are still pending (ND-5).
+The requirements ENC-1 to ENC-9 come from decision [0001](../decisions/0001-protocol-foundations.md); the encoding itself (ENC-10 onwards) from decision [0002](../decisions/0002-encoding-integrity-order-adoption.md). The size limits (ENC-15, ENC-22 onwards) come from decision [0003](../decisions/0003-limits-peer-truthfulness-security.md).
 
 ## Requirements every candidate encoding must meet
 
@@ -79,7 +79,53 @@ The schema of the program document is [schema/program.schema.json](../schema/pro
 | Kind | What it bounds | Who sets it | When exceeded |
 | --- | --- | --- | --- |
 | *Representation limits* | What a value or field can be at all: the integer range ([ENC-17]), structural integers ([ENC-18]), the disposition (128 bytes, [VAL-6]), the release reason (512 bytes, [EFF-13]) | This specification, for every version | `invalid` |
-| *Protocol object limits* | How large a protocol object may be: program, payload, run data, identifiers, schema sizes | This specification, per protocol version **[pending ND-5]** | `invalid` |
-| *Deployment quotas* | Resources a deployment grants: steps per run operation, number of runs or stores, store size, memory | The deployment | `resource_exhausted` |
+| *Protocol object limits* | How large or complex one protocol object may be ([ENC-22]) | This specification, per protocol version | `invalid`, or the outcome [ENC-25] gives for objects a step or the world produces |
+| *Deployment quotas* | Resources a deployment grants: steps per run operation, number of runs or stores, store size, history length, memory, request rates | The deployment | `resource_exhausted` ([ENC-28]) |
 
-Every conforming implementation MUST accept every object within the protocol object limits, so that an object one implementation accepts is not refused as invalid by another. A deployment quota MUST NOT be lower than a protocol object limit for a single object; it limits totals and rates. A quota never makes a committed object unreadable: a verifier that cannot verify a store within its quotas fails with `resource_exhausted`, never `corrupt`. The proposed numbers are in [docs/size-limits-proposal.md](../docs/size-limits-proposal.md) and await approval.
+Every conforming implementation MUST accept every object within the protocol object limits, so that an object one implementation accepts is not refused as invalid by another, and MUST reject every object over them, so that an object one implementation rejects is not accepted by another. A deployment quota MUST NOT be lower than a protocol object limit for a single object; it limits totals and rates. A quota never makes a committed object unreadable: a verifier that cannot verify a store within its quotas fails with `resource_exhausted`, never `corrupt`.
+
+**Note (informative).** The values in [ENC-22] are initial engineering choices for protocol version 0.1, approved in decision [0003](../decisions/0003-limits-peer-truthfulness-security.md). They are not empirically established optimal limits. The rationale and the inventory of the Go runtime's limits are in [docs/size-limits-proposal.md](../docs/size-limits-proposal.md). A later protocol version may change them under [ENC-27].
+
+**[ENC-22]** *Protocol object limits, version 0.1.* Every limit is inclusive: an object whose measure equals the limit is within it, and one whose measure is one more is over it. 1 KiB is 1,024 bytes and 1 MiB is 1,048,576 bytes. Each limit applies to each object separately; none is a total over several objects ([ENC-28]).
+
+| Limit | Value | Object | Measure ([ENC-23]) |
+| --- | --- | --- | --- |
+| Program | 1,048,576 bytes | A program document | Canonical bytes of the whole document |
+| Instructions | 65,536 | A program document | Number of elements of `code` |
+| Fields per record schema | 128 | Each record schema a program declares (each input obligation's schema, each effect's input and output schema, the output schema) | Number of members of the schema |
+| Allowed strings per field | 256 | Each string field type that has `allowed` | Number of elements of `allowed` |
+| String field | 65,536 bytes | Each string field type | Its declared `max_bytes`, which MUST be at most 65,536. A string value is checked against `max_bytes` in decoded UTF-8 bytes ([VAL-5]) |
+| Payload | 262,144 bytes | Each payload: of an admission, of a request a step makes, of a world's output answer, of a settlement statement | Canonical bytes of the payload object |
+| Run data | 1,048,576 bytes | The data of one projection of one run: the initial data given to `create`, and the data of every successor | Canonical bytes of the data object |
+| Identifier | 256 bytes | Each identifier ([ENC-24]) | Decoded UTF-8 bytes; at least 1 |
+| Nesting depth | 16 | Every protocol document and argument that is a JSON object or array: a program, a payload, run data, a settlement statement | Depth ([ENC-23]) |
+
+**[ENC-23]** *Measures.*
+
+1. *Canonical bytes* are the bytes of the object's canonical `enc-1` encoding ([ENC-10]), including member names, quotation marks, punctuation and escape sequences. A payload is the object from field names to typed values ([ENC-16]), for example `{"email":{"str":"a@b.c"}}`, which is 25 bytes. Run data is the object from variable names to typed values; empty data, `{}`, is 2 bytes. Because canonical bytes include escapes, a string with control characters measures more in canonical bytes than in decoded bytes: one U+0001 is 1 decoded byte and 6 canonical bytes (`\u0001`).
+2. *Decoded UTF-8 bytes* are the length of the string's UTF-8 encoding after JSON escapes are decoded, with no escaping and no normalization. `é` (U+00E9) is 2 bytes and `€` (U+20AC) is 3. Code points, UTF-16 code units and grapheme clusters are never the measure.
+3. *Depth* is the largest number of containers (JSON objects and arrays) on any path from the document's root to a value, counting the root. A scalar adds nothing. `{}` and `[]` have depth 1; `{"x":{"int":"1"}}` has depth 2.
+4. *Counts* (instructions, fields, allowed strings) count elements or members of the decoded document.
+
+**[ENC-24]** *Identifiers.* The identifier limit applies to each of these names, wherever it appears in a program, an argument or a statement: a subject; a store namespace ([STATE-1]); a transport identity and a logical identity given to `admit` or `fence`; an obligation name; the operation given to `admit`; an effect name; a capability name; a variable name; a field name. Each MUST be nonempty and at most 256 bytes. Three things are *derived* identities, computed by the protocol from identifiers that are within the limit, and are exempt from it: an intent identity ([ENC-12]), an observation identity ([ENC-13]) and an external key ([ENC-14]). A transport identity is therefore within the limit when it is at most 256 bytes or when it is an external key, that is, the canonical bytes of an array of three members whose first is the string `alan-protocol:external-key:enc-1`, whose second is an identifier within the limit and whose third is an intent identity whose subject is within the limit; this lets a peer store admit a call under its external key ([EFF-17]). The operation of a result observation is an intent identity and is likewise exempt.
+
+**[ENC-25]** *Where limits are checked, and the outcome.* A protocol object limit is checked when the object enters the protocol, and the result is fixed by where that happens:
+
+| Object enters | Over a limit gives | Recorded |
+| --- | --- | --- |
+| A program given to `create` ([OP-CREATE-2]); initial run data given to `create`; an identifier in the arguments | `invalid` | Nothing |
+| An argument to `admit` (identifiers, payload, depth) | `invalid` ([OP-ADMIT-6]) | Nothing |
+| A successor's run data, computed by a step ([STEP-7]) | `step_fault` | Nothing |
+| A request payload, computed by a step ([STEP-8]) | `step_fault` | Nothing |
+| A world's output answer ([EFF-5]) | Result record with valid false, disposition `schema_invalid` | The result record |
+| A settlement statement given to `adopt`, or its payload ([EFF-29]) | `invalid` | Nothing |
+
+A string value longer than its field's `max_bytes` is not a limit violation but a payload that does not satisfy its schema ([VAL-5]); it gives what an unsatisfied schema gives at that point (an admission refused with `schema_invalid`, an ineligible observation, a result record with `schema_invalid`). A result record ([VAL-6]) is derived from a payload within the limit and two runtime fields, and is not itself checked against the payload limit or the field limit.
+
+**[ENC-26]** *Run data is not history.* The run data limit bounds the data of each projection, one at a time. It does not bound the length of a run's history, the number of its observations, calls or entries, the sum of the data of all its projections, or the size of a store. None of these has a protocol limit in version 0.1, and a run may accumulate history for as long as a deployment's quotas allow.
+
+**[ENC-27]** *No retroactive invalidation.* Limits apply when an object enters the protocol. An object committed within the limits of the protocol version of the store's profile stays valid for the life of the store: a later protocol version with lower limits, and a later deployment with lower quotas, never make it invalid, unreadable or `corrupt`. A store is verified against the limits of its own profile's version ([REPLAY-13]). Objects retained in a historical format before this specification are outside these limits altogether ([ENC-8]).
+
+**[ENC-28]** *Exhaustion is not invalidity.* A deployment quota covers totals and rates: the steps of one run operation, the number of runs, stores, observations, calls, history entries or retained statements, the size of a store, memory and request rates. When an operation would exceed one, it fails with `resource_exhausted` and records nothing; the same request may succeed on a deployment with larger quotas or after resources are freed. `resource_exhausted` never states that an object is invalid, never faults a step, and never changes a run's status. A step that a quota prevents from being committed is not a step fault: the run keeps its projection and remains `open`, as it would if the operation had not been called.
+
+**[ENC-29]** <a id="unreachable-limits"></a>*Limits a valid version 0.1 object cannot reach (informative).* A program of 65,536 instructions cannot fit in 1,048,576 canonical bytes: the smallest instruction is 24 bytes, and at most 41,939 instructions fit. A schema-valid version 0.1 document nests at most 6 deep. The instruction and depth limits therefore decide nothing that the program limit and the schemas have not decided already, and a vector cannot test them at the limit. Both are open as [ND-7](../decisions/README.md#nd-7-reachable-instruction-and-depth-limits).
