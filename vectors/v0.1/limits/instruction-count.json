@@ -100,12 +100,21 @@
     }
   ],
   "provenance": {
-    "status": "draft",
+    "status": "approved",
     "spec": {
       "version": "0.1.0",
       "sha256": "873936e13ea11f8546f3b99ce99ae1c249aece883425745939f6359f3fb4674c"
     },
     "author": "Claude (claude-opus-5-5), author session",
-    "notes": "Expected outcomes derived by the author from the specification alone. Not blind-reviewed: this task's three review rounds were used before decision 0004 created the vector, so it stays draft until the maintainer authorizes a review or accepts it."
+    "notes": "Expected outcomes derived by the author from the specification alone, then derived blind in round 4, authorized by the maintainer after the task's three rounds were used. Approved against 0.1.0.",
+    "reviews": [
+      {
+        "reviewer": "blind agent session r4",
+        "model": "claude-sonnet-5-5",
+        "blind": true,
+        "agreed": true,
+        "record": "reviews/2026-12-21-round4.md"
+      }
+    ]
   }
 }

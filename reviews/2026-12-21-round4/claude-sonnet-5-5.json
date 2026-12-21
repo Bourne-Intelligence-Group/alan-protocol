@@ -1,0 +1,13 @@
+{"reviewer_model":"claude-sonnet-5-5","vectors":{"v0.1/limits/instruction-count":{"steps":[
+{"outcome":{"result":{}},"dispatches":[],"new_observations":[],
+ "state":{"store":"A","epoch":1,"runs":{"alice":{"status":"open","pc":0,"sequence":0,"data":{},"waiting":"none"}},"calls":[],"observations":[],"admissions":[]},
+ "clauses":["OP-CREATE-1","OP-CREATE-2","ENC-22","ENC-23","ENC-25","PROG-1","PROG-4","STATE-3","STATE-7","STATE-8"]},
+{"outcome":{"error":"invalid"},"dispatches":[],"new_observations":[],
+ "state":null,
+ "clauses":["OP-CREATE-2","ENC-22","ENC-23","ENC-25","ENC-9","ENC-15","OP-ERR-1"]}
+],
+"ambiguities":[
+"Step 2 has no state: a failed create leaves no store (OP-CREATE-2, vector-format), so I give state null. Store B does not exist afterwards.",
+"Both programs are under the 1,048,576-byte program limit (I checked: 819,287 and 819,312 canonical bytes), so only the instruction-count limit (32,768 inclusive, ENC-22) separates them. A: 32,768 = limit, within. B: 32,769 = over, invalid.",
+"Neither program is stepped (no run step), so a program that loops forever on jump is not exercised; the expected result of A does not depend on run termination.",
+"The create step in A omits routes; I read that as no routes, fine since the profile lacks peer_settlement. No other ambiguity found."]}}}

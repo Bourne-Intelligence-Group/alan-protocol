@@ -16,7 +16,7 @@ This repository is the protocol's only normative source. It holds the specificat
 
 ## Status
 
-**Specification 0.1.0, approved** 2026-12-21 ([decision 0005](decisions/0005-approve-0.1.0.md)). 51 vectors are approved and one is a draft awaiting blind review. The vector batch is a milestone toward conformance, not evidence of complete conformance: it covers each area of version 0.1 with selected cases, not every clause and combination.
+**Specification 0.1.0, approved** 2026-12-21 ([decision 0005](decisions/0005-approve-0.1.0.md)). All 52 vectors are approved. The vector batch is a milestone toward conformance, not evidence of complete conformance: it covers each area of version 0.1 with selected cases, not every clause and combination.
 
 ## Implementations
 
