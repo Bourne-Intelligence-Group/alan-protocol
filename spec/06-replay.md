@@ -18,9 +18,26 @@ Replay verifies that a store's recorded state is one the protocol could have pro
 
 **[REPLAY-7]** Every retained program MUST be well formed ([PROG-4]) and its identity MUST equal the identity computed from its encoding ([08](08-encoding.md#program-identity)). A store whose profile or program semantics names a version the implementation does not support fails with `version`, not `corrupt`.
 
-**[REPLAY-8]** A replay that finds nothing wrong returns `accepted` and a *report*: for each run, its identity, status, sequence and the program identity (**[pending ND-1]** for its form; vectors omit it until then); the number of observations, consumed and pending; and the number of calls in each state. A vector compares the report field by field.
+**[REPLAY-8]** A replay that finds nothing wrong returns `accepted` and a *report*: for each run, its identity, status, sequence and the program identity ([ENC-11]); the number of observations, consumed and pending; and the number of calls in each state. A vector compares the report field by field.
 
-**[REPLAY-9]** Edits to observations no entry has consumed. **[pending ND-3]** A conforming verifier MUST detect a change to a recorded pending observation's payload. The mechanism is not yet decided.
+**[REPLAY-9]** *Integrity of committed state.* Replay MUST detect a modification of any committed observation, whether or not an entry has consumed it, and of any other committed record, whether or not re-execution reads it. Detection must not depend on whether the record lies on an execution path. To make this possible, every store keeps an *integrity record*: for each commit in commit-position order, a digest of exactly what the commit recorded, chained to the digest before it. Its *head* is the digest of the last commit. The form of the digests and chain is implementation-defined in version 0.1 (a future store profile fixes it); its coverage is not: it covers every record of [PERSIST-1].
+
+**[REPLAY-10]** *Order.* Replay checks that commit positions run without gaps, that each history entry at `receive` consumed, among the input observations eligible for that `receive` and pending when the entry was committed (admitted at a lower commit position and not yet consumed), the one with the lowest commit position ([OP-RUN-3]). A violation is `corrupt`.
+
+**[REPLAY-11]** *Trust anchors.* `replay(store, anchor)` MAY be given an *anchor*: a commit position and an integrity head that the caller obtained earlier from this implementation and kept outside the store. With an anchor, replay additionally fails with `corrupt` unless the store's integrity record at that position has that head.
+
+## Threat model
+
+**[REPLAY-12]** What replay detects depends on what is trusted. Implementations and their documentation MUST NOT claim more than this table.
+
+| Change to the store | Without an anchor | With an anchor at position *n* |
+| --- | --- | --- |
+| Accidental corruption, or an edit of records that does not also rewrite the integrity record consistently | Detected (`corrupt`) | Detected |
+| A coordinated rewrite of records and integrity record together, by a writer with full access to the store | **Not detected.** Without a trust anchor the store is only self-consistent | Detected if it changes any commit at or before *n* |
+| Rollback of the whole store to an earlier consistent state | Not detected | Detected if the rollback goes before *n* |
+| Changes after position *n* that are consistent | Not detected | Not detected |
+
+Replay is *corruption detection*. It is *tamper resistance* only with respect to an anchor, and only for what the anchor covers. An anchor is only as trustworthy as the place it was kept.
 
 ## Logical corruption operations
 
@@ -41,6 +58,9 @@ A negative vector corrupts a store with one of the operations below and expects 
 | `add_second_dispatch_record` | intent, epoch | Record a second dispatch record for a call | REPLAY-5 |
 | `delete_input_observation` | observation | Remove an accepted admission's input observation | REPLAY-6 |
 | `set_program_instruction` | program, index, instruction | Change one instruction of a retained program, keeping its recorded identity | REPLAY-7 |
+| `set_pending_payload_field` | observation, field, value | Change one payload field of an observation no entry has consumed | REPLAY-9 |
+| `set_admission_payload_field` | transport identity, field, value | Change one payload field of a recorded admission (and of its observation, consistently) | REPLAY-9 |
+| `swap_admission_order` | two transport identities | Exchange the commit positions of two admissions | REPLAY-9, REPLAY-10 |
 
 **[CORRUPT-2]** A vector using a corruption operation names the clause it expects to detect it, and expects error class `corrupt` from both replay and open. It does not expect a particular message or a particular first failing check.
 

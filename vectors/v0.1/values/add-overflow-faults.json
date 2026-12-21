@@ -120,8 +120,8 @@
   "provenance": {
     "status": "reviewed",
     "spec": {
-      "version": "0.1.0-draft.2",
-      "sha256": "c9253a272cc44a048756c388756eec1e6362ae5ab6db56f00b6527cb00d8ede7"
+      "version": "0.1.0-draft.3",
+      "sha256": "07555eba3c88c69b678e74cbd76d804d96e68d29a2894d0798ee156105d9d076"
     },
     "author": "Claude (claude-opus-5-5), author session",
     "reviews": [
@@ -133,6 +133,6 @@
         "record": "reviews/2026-12-21-initial.md"
       }
     ],
-    "notes": "Derived blind against 0.1.0-draft.1; re-pinned to draft.2, whose changes clarify points the reviewers raised without changing any expectation in this vector (see the review record). Not approved: the specification is still a draft."
+    "notes": "Derived blind against 0.1.0-draft.1; re-pinned to draft.3 by reviews/2026-12-21-round2.md: the draft.2 and draft.3 changes alter no expectation in this vector."
   }
 }

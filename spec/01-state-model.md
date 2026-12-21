@@ -44,10 +44,16 @@ The state below is logical. An implementation may represent it in any way, provi
 
 ## Admissions
 
-**[STATE-15]** An *admission* records one attempt to deliver an input to a run: its transport identity, its logical identity, target subject, obligation, operation, payload, and the result (accepted, or refused with a reason). Admissions are keyed by transport identity. An admission never changes.
+**[STATE-15]** An *admission* records one attempt to deliver an input to a run: its transport identity, its logical identity, target subject, obligation, operation, payload, its *attempt epoch* if the delivery carried one ([EFF-4]), and the result (accepted, or refused with a reason). Admissions are keyed by transport identity. An admission never changes.
 
 **[STATE-16]** A *fence* is an admission under a transport identity whose result is `fenced`: it records that nothing was or will be delivered under that key ([04](04-effects.md#fencing)). It has no reason.
 
 ## Capability grants
 
 **[STATE-17]** The store records, for each run, the set of capabilities its effect requests may use. It is fixed at creation in version 0.1.
+
+**[STATE-18]** In a store whose profile has `peer_settlement`, the store records a *route* for each capability that reaches a peer store: the peer's namespace, the target subject there and the input obligation it delivers to. A route is the call's *authority scope*: the only peer answer that can settle the call is one from that peer, about that subject and obligation. Routes are fixed at creation in version 0.1.
+
+## Commit positions
+
+**[STATE-19]** Every commit of [PERSIST-1] after create, and only a commit that records something (an idempotent repeat or a failed operation records nothing), receives the next *commit position*: 1, 2, 3 and so on across the whole store, without gaps, in the order the commits complete. A commit position is recorded with what the commit records and never changes. *Admission order* is the order of the commit positions of admissions. Timestamps, scheduling, network arrival and physical storage order play no part in it.

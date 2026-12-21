@@ -4,7 +4,7 @@ These are the externally visible operations of version 0.1. An operation either 
 
 ## Create
 
-**[OP-CREATE-1]** `create(profile, programs, runs, grants)` makes a new store with a fresh namespace ([STATE-1]), the given profile, owner epoch 1, the given programs, one run per subject with its program and initial projection, and the capability grants. The creating process is its owner.
+**[OP-CREATE-1]** `create(profile, programs, runs, grants, routes)` makes a new store with a fresh namespace ([STATE-1]), the given profile, owner epoch 1, the given programs, one run per subject with its program and initial projection, the capability grants, and, if the profile has `peer_settlement`, the routes ([STATE-18]). The creating process is its owner.
 
 **[OP-CREATE-2]** Create fails with `invalid` if any program is not well formed ([PROG-4]), if an initial projection's status is not `open`, its program counter is not an index into the program, or a run names a program that is not provided. It fails with `version` if the profile names a protocol version or feature the implementation does not support. A failed create leaves no store.
 
@@ -22,7 +22,7 @@ These are the externally visible operations of version 0.1. An operation either 
 
 ## Admit
 
-**[OP-ADMIT-1]** `admit(transport_id, logical_id, target, obligation, operation, payload)` records an admission ([STATE-15]) and returns its result: `accepted`, or `refused` with one reason from the table below. Reasons are checked in the order listed, and the first that applies is the result.
+**[OP-ADMIT-1]** `admit(transport_id, logical_id, target, obligation, operation, payload, attempt)`, where `attempt` is optional and is the dispatch epoch a delivered call carried ([EFF-4]), records an admission ([STATE-15]) and returns its result: `accepted`, or `refused` with one reason from the table below. Reasons are checked in the order listed, and the first that applies is the result.
 
 | Order | Reason | When |
 | --- | --- | --- |
@@ -51,7 +51,9 @@ These are the externally visible operations of version 0.1. An operation either 
 
 **[OP-RUN-2]** A run is *ready* when its status is `open` and either its instruction is not `receive` or `await`, or a pending observation eligible for that instruction exists ([STEP-3]).
 
-**[OP-RUN-3]** When more than one pending observation is eligible for a `receive`, the step consumes the one admitted first. **[pending ND-4]**
+**[OP-RUN-3]** When more than one pending input observation is eligible for a `receive`, the step consumes the one whose admission comes first in admission order ([STATE-19]). A selective `receive` (one naming an obligation) considers only the eligible observations, so it takes the earliest eligible one even if an earlier, ineligible one is pending.
+
+**[OP-RUN-7]** *Concurrent admission.* Admissions are commits of the single owner, so concurrent admit calls are linearized: each completes at one commit position. Which of two concurrent admit calls is ordered first is not specified, and either order conforms. Once committed, the order is fixed, and every later step, recovery and replay uses the recorded order ([REPLAY-10]).
 
 **[OP-RUN-4]** The store is *quiescent* when no run is ready and no call can advance without the external world or an operator: every call is settled, or is waiting on a result from the world, or is unknown ([EFF-6]).
 
@@ -65,15 +67,15 @@ These are the externally visible operations of version 0.1. An operation either 
 
 ## Fence
 
-**[OP-FENCE-1]** `fence(key)` answers, for an external key ([EFF-17]) used as a transport identity, as described in [EFF-18]. It is idempotent: repeated calls with the same key give the same answer.
+**[OP-FENCE-1]** `fence(key)` answers, for an external key ([EFF-17]) used as a transport identity, as described in [EFF-18], and returns the answer as a settlement statement ([EFF-24]). It is idempotent: repeated calls with the same key give the same answer.
 
 ## Adopt
 
-**[OP-ADOPT-1]** `adopt(call, answer)` resolves one unknown call from a peer's answer, as described in [EFF-19] to [EFF-23]. It fails with `precondition` when the store's profile lacks `peer_settlement` or the call does not meet [EFF-19], and with `conflict` as described in [EFF-22].
+**[OP-ADOPT-1]** `adopt(call, statement)` resolves one unknown call from a peer's settlement statement ([EFF-24]), as described in [EFF-19] to [EFF-27]. It fails with `precondition` when the store's profile lacks `peer_settlement` or the call is not in a state [EFF-19] allows, with `invalid` when the statement is not applicable to the call ([EFF-25]), and with `conflict` as described in [EFF-22].
 
 ## Replay
 
-**[OP-REPLAY-1]** `replay(store)` verifies a store without owning it and without changing it ([chapter 06](06-replay.md)). It returns `accepted` with a report ([REPLAY-8]), or fails with `corrupt` or `version`.
+**[OP-REPLAY-1]** `replay(store, anchor)`, with `anchor` optional ([REPLAY-11]), verifies a store without owning it and without changing it ([chapter 06](06-replay.md)). It returns `accepted` with a report ([REPLAY-8]), or fails with `corrupt` or `version`.
 
 **[OP-REPLAY-2]** Open verifies the store by the same rules as replay.
 
@@ -85,7 +87,8 @@ These are the externally visible operations of version 0.1. An operation either 
 - each observation: identity, run, kind, obligation, operation, payload, and whether it is pending or consumed and by which entry;
 - each call: intent identity, effect, capability, payload, state ([EFF-1]), the owner epoch of its dispatch record if any, its settlement and result record if any, and a release's reason;
 - each admission: transport identity, result (`accepted`, `refused` or `fenced`) and, for a refusal, the reason;
-- the owner epoch and the profile.
+- each admission's and settlement's commit position ([STATE-19]);
+- the owner epoch, the profile and the routes.
 
 ## Error classes
 
@@ -93,12 +96,12 @@ These are the externally visible operations of version 0.1. An operation either 
 
 | Class | Meaning |
 | --- | --- |
-| `invalid` | An argument is malformed or not allowed |
+| `invalid` | An argument or protocol object is malformed, not allowed, over a representation or protocol object limit, or not applicable ([ENC-15], [EFF-25]) |
 | `conflict` | The arguments contradict something already recorded under the same identity |
 | `fenced` | An admission under a fenced key |
 | `precondition` | The operation is not allowed in the current state |
 | `locked` | Another owner holds the store |
-| `limit` | A size or count limit is exceeded ([08](08-encoding.md#size-limits)) |
+| `resource_exhausted` | A deployment quota is exhausted; the request may be valid ([ENC-15]) |
 | `step_fault` | A step could not be computed ([STEP-5]) |
 | `corrupt` | Recorded state is inconsistent ([chapter 06](06-replay.md)) |
 | `version` | An unsupported protocol version, program semantics or feature |
