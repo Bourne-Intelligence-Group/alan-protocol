@@ -35,7 +35,7 @@ A program is a *program document*: a list of declarations and a list of instruct
 | `request` | `effect`, `payload`, `dst` | Make one effect request for the declared `effect`, with payload fields evaluated from the operands in `payload`. `dst` := the intent's identity, as a string ([08](08-encoding.md#intent-identity)). Next instruction. |
 | `receive` | `obligation`, `bind` | Consume one input observation with this obligation. For each (field, variable) in `bind`, variable := the payload's field. Next instruction. |
 | `await` | `effect`, `request`, `bind` | Consume the result observation of the call whose intent identity is the value of variable `request` and whose effect is `effect`. Bind as for `receive`; the fields `valid` and `disposition` may be bound. Next instruction. |
-| `end` | `outcome` | Status := `outcome` (`succeeded` or `failed`). The program counter stays. |
+| `end` | `outcome` | Status := `outcome` (`succeeded` or `failed`). The program counter stays. Like every instruction, it is one step and one history entry. |
 
 **[PROG-4]** A program is *well formed* when every `target` and `otherwise` is an index into `code`; every `request` and `await` names a declared effect; every `receive` names a declared input obligation; every `bind` maps distinct fields to distinct, nonempty variable names, and every field it binds exists in the declared schema (for `await`, the result record of [VAL-6]); every `request` payload has exactly the fields of the effect's input schema; and every `end` outcome is `succeeded` or `failed`. A program that is not well formed MUST be rejected when it is provided, and no run is created from it.
 
@@ -52,3 +52,5 @@ A program is a *program document*: a list of declarations and a list of instruct
 **[STEP-5]** A step that faults commits nothing. The run keeps its projection and remains `open`. An implementation reports the fault as error class `step_fault` ([03](03-operations.md#error-classes)) and MUST NOT retry the same step automatically within the same operation.
 
 **[STEP-6]** The data of a successor projection is the predecessor's data with the instruction's assignments applied. Variables are never removed in version 0.1.
+
+**[STEP-7]** A step whose successor data would exceed the run data limit ([ENC-15]) is a step fault. The limit is a protocol object limit, so every implementation faults at the same step.

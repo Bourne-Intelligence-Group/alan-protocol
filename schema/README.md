@@ -32,15 +32,15 @@ Each step names an operation (`op`), a store and its arguments (`args`), may pla
 
 | `op` | `args` | `expect.result` on success |
 | --- | --- | --- |
-| `create` | `profile` `{version, features}`, `runs` list of `{subject, program, pc, data}`, `grants` map from subject to capability list | `{}` |
+| `create` | `profile` `{version, features}`, `runs` list of `{subject, program, pc, data}`, `grants` map from subject to capability list, `routes` (with `peer_settlement`) map from capability to `{peer, subject, obligation}`, `peer` a store name | `{}` |
 | `open` | none | `{"epoch": n}` |
 | `close` | none | `{}` |
-| `admit` | `transport_id` (a string or `{"external_key_of": call}`), `logical_id`, `target`, `obligation`, `operation`, `payload` | `{"result": "accepted"}` or `{"result": "refused", "reason": r}` |
+| `admit` | `transport_id` (a string or `{"external_key_of": call}`), `logical_id`, `target`, `obligation`, `operation`, `payload`, optional `attempt` (an epoch) | `{"result": "accepted"}` or `{"result": "refused", "reason": r}` |
 | `run` | `max_steps` | `{"steps": n, "quiescent": b}` |
 | `release` | `call`, `reason` | `{"record": result record}` |
-| `fence` | `key` (`{"external_key_of": call}` or a string) | `{"answer": "admitted", "payload": p}`, `{"answer": "refused"}` or `{"answer": "fenced"}` |
-| `adopt` | `call`, `answer` (as `fence` returns it) | `{"record": result record}` |
-| `replay` | none | `{"report": {...}}` ([REPLAY-8]): `runs` map from subject to `{status, sequence}`, `observations` `{consumed, pending}`, `calls` map from state to count; a state with count 0 may be omitted, and the harness treats an omitted state as 0 |
+| `fence` | `key` (`{"external_key_of": call}` or a string) | `{"statement": s}`, a settlement statement ([EFF-24]) in the form of `$defs/statement`, compared member by member |
+| `adopt` | `call`, `statement`: `{"from_step": n}` for the statement an earlier fence step returned, or a statement written out | `{"record": result record}` |
+| `replay` | optional `anchor` (not used by the initial vectors) | `{"report": {...}}` ([REPLAY-8]): `runs` map from subject to `{status, sequence}`, `observations` `{consumed, pending}`, `calls` map from state to count; a state with count 0 may be omitted, and the harness treats an omitted state as 0 |
 | `inspect` | none | none; use `expect.state` |
 | `corrupt` | `operation` and its arguments ([CORRUPT-1]) | `{}` |
 

@@ -28,4 +28,8 @@ Each invariant must hold over the observable state at every *check boundary*: af
 
 **[INV-13]** *A fence is permanent.* A transport identity under which a fence is recorded never gains an accepted admission.
 
+**[INV-14]** *Admission order.* Every `receive` entry consumed the earliest eligible input pending when it was committed, by commit position ([REPLAY-10]).
+
+**[INV-15]** *Only applicable statements settle.* Every adoption's recorded statement is applicable to its call ([EFF-25]).
+
 **Note (informative).** INV-4 and INV-5 together are the protocol's form of "never re-send an effect whose outcome is unknown". INV-6 and INV-7 are "never invent a result". The protocol guarantees nothing about the external world's own deduplication; the external key ([EFF-17]) lets a world that cooperates detect a duplicate, but the protocol does not depend on it.

@@ -30,7 +30,7 @@ A call settled by decision is never dispatched, and the external world sees noth
 
 **[EFF-3]** *Dispatch record.* Before the external world is asked to perform a call, the owner records a *dispatch record* for it, carrying the current owner epoch. The call is `dispatched` from that commit. A call has at most one dispatch record, ever. Asking the world to perform a call without its dispatch record committed first is forbidden ([INV-5]).
 
-**[EFF-4]** *Dispatch.* With the dispatch record committed, the owner asks the external world to perform the call, once, passing the effect, the capability, the payload and the call's [external key](#external-keys). The world's answer, if it gives one, is received by the same run operation before that operation returns; a conformance harness's scripted world answers at once. This is the only point at which the protocol sends anything to the world.
+**[EFF-4]** *Dispatch.* With the dispatch record committed, the owner asks the external world to perform the call, once, passing the effect, the capability, the payload, the call's [external key](#external-keys) and its *attempt epoch*, the owner epoch of its dispatch record. The world's answer, if it gives one, is received by the same run operation before that operation returns; a conformance harness's scripted world answers at once. This is the only point at which the protocol sends anything to the world.
 
 **[EFF-5]** *The world's answer.* The world answers a dispatch with one of the following. The store classifies it as shown; this classification is the result record's `valid` and `disposition` ([VAL-6]).
 
@@ -58,16 +58,18 @@ A result record from a world answer has settlement `world`. Every result record 
 
 ## External keys
 
-**[EFF-17]** A call's *external key* is the array `[2, namespace, intent identity]` in the canonical encoding ([08](08-encoding.md#external-keys)). It identifies the call across stores. A peer store that receives the call as an admission uses the external key as the admission's transport identity, and nothing else is required to connect the two.
+**[EFF-17]** A call's *external key* is defined in [ENC-14](08-encoding.md#external-keys): it combines this store's namespace and the call's intent identity. It identifies the call across stores. A peer store that receives the call as an admission uses the external key as the admission's transport identity, and nothing else is required to connect the two.
 
 ## Fencing
 
 **[EFF-18]** `fence(key)` on a store, where `key` is any valid transport identity (in practice a call's external key), answers whether the store will ever accept an admission under transport identity `key`, and makes the answer permanent:
 
-- If an accepted admission is recorded under `key`, the answer is `admitted`, with that admission's payload.
+- If an accepted admission is recorded under `key`, the answer is `admitted`, with that admission's payload and attempt epoch.
 - If a refused admission is recorded under `key`, the answer is `refused`.
 - If a fence is recorded under `key`, the answer is `fenced`.
 - Otherwise the store records a fence under `key` ([STATE-16]) and answers `fenced`.
+
+The answer is returned as a settlement statement ([EFF-24]) about the admission or fence under `key`.
 
 There is no answer meaning "absent". After a fence, every admit under `key` fails with `fenced` ([OP-ADMIT-3]).
 
@@ -87,16 +89,39 @@ Release is an operator's statement that the store will stop waiting for an unkno
 
 ## Peer settlement
 
-Peer settlement resolves an unknown call from the answer of the peer store that would have received it, obtained by `fence` on the peer with the call's external key.
+Peer settlement resolves an unknown call from a statement by the peer store that would have received it, obtained by `fence` on that peer with the call's external key. A statement can be authentic and still not apply to the call: it may concern another call, another peer, another subject, or another attempt. This section makes applicability a checked requirement, separately from authenticity.
 
-**[EFF-19]** A call may be adopted only when the store's profile has `peer_settlement`, the call is `unknown` or is already settled by adoption ([EFF-22]), its dispatch record's owner epoch is less than the current owner epoch, and the answer is for the call's own external key.
+**[EFF-24]** *Settlement statement.* A settlement statement has these fields:
 
-**[EFF-20]** Adopting the answer `admitted` with payload *p* settles the call with settlement `adopted`: valid true, disposition `validated`, the fields of *p*. If *p* does not satisfy the effect's output schema, adopt fails with `invalid` and changes nothing.
+| Field | Meaning |
+| --- | --- |
+| `issuer` | The namespace of the peer store that made the statement |
+| `key` | The transport identity the statement is about |
+| `subject`, `obligation` | The target subject and obligation of the admission under `key`; absent for `fenced` |
+| `answer` | `admitted`, `refused` or `fenced` |
+| `payload` | For `admitted`, the admission's payload |
+| `attempt` | For `admitted`, the attempt epoch the admission recorded; absent if it recorded none, in which case [EFF-25] rejects the statement |
 
-**[EFF-21]** Adopting the answer `refused` or `fenced` settles the call with settlement `adopted`: valid false, disposition `peer_not_applied`, every output field at its typed default.
+**[EFF-25]** *Applicability.* A statement applies to a call only when all of these hold. A statement that fails any of them is rejected with `invalid`, and adopt records nothing.
 
-**[EFF-22]** The first adoption wins. Adopting an equal answer again returns the recorded result and records nothing. Adopting a different answer for a call settled by adoption fails with `conflict`; the implementation MAY retain the conflicting answer, and it never replaces the settlement.
+1. *Key.* `key` equals the call's external key ([EFF-17]). This binds the statement to this store's namespace and to the call's intent identity.
+2. *Issuer.* `issuer` equals the peer namespace of the route of the call's capability ([STATE-18]). A call whose capability has no route cannot be adopted (`precondition`).
+3. *Scope.* For `admitted` and `refused`, `subject` and `obligation` equal the route's target subject and obligation.
+4. *Attempt.* For `admitted`, `attempt` is present and equals the call's dispatch-record owner epoch. A statement about an admission that carries another attempt epoch, or none, is *stale* or unrelated and is rejected.
+5. *Payload.* For `admitted`, `payload` satisfies the effect's output schema.
+
+**[EFF-26]** *Authenticity.* The store MUST have evidence that the statement was made by the store named in `issuer`. How it obtains that evidence (a call made in the same trusted process, an authenticated channel, a signature) is outside version 0.1 and is not part of conformance. Authenticity is necessary but not sufficient: an authentic statement that fails [EFF-25] is rejected.
+
+**[EFF-19]** A call may be adopted only when the store's profile has `peer_settlement`, the call is `unknown` or is already settled by adoption ([EFF-22]), and its dispatch record's owner epoch is less than the current owner epoch. Otherwise adopt fails with `precondition`. Applicability ([EFF-25]) is checked after these conditions.
+
+**[EFF-20]** Adopting an applicable `admitted` statement with payload *p* settles the call with settlement `adopted`: valid true, disposition `validated`, the fields of *p*.
+
+**[EFF-21]** Adopting an applicable `refused` or `fenced` statement settles the call with settlement `adopted`: valid false, disposition `peer_not_applied`, every output field at its typed default.
+
+**[EFF-22]** The first adoption wins. Adopting an equal statement again returns the recorded result and records nothing. Adopting a different applicable statement for a call settled by adoption fails with `conflict`; the implementation MAY retain it, and it never replaces the settlement. A statement that is not applicable fails with `invalid`, also for a call already settled by adoption.
 
 **[EFF-23]** Release and adoption are exclusive. Adopting a released call fails with `precondition`, and releasing an adopted call fails with `precondition` ([EFF-16]).
 
-**Note (informative).** The protocol checks that an answer is bound to the call's key, not that the peer told the truth. A truthful peer that never rolls back is an assumption, as in alan-research Phase 4I.
+**[EFF-27]** The adoption commit records the statement it adopted ([PERSIST-1]), and inspection shows it with the call.
+
+**Note (informative).** The protocol checks that a statement applies to the call, and requires evidence that it is authentic. It cannot check that the peer told the truth or never rolled back; a truthful peer is an assumption, as in alan-research Phase 4I.
