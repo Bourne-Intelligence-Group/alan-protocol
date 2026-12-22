@@ -75,3 +75,17 @@ A world never re-applies a call it has already received. A dispatch of a call wi
 ## Corruption
 
 A `corrupt` step applies one logical corruption operation ([CORRUPT-1]) to a store that has no owner. The harness maps it onto the implementation's representation. If the representation cannot hold the corrupted state, the harness reports that ([CORRUPT-3]) and the vector is satisfied for that implementation.
+
+## Encoding vectors
+
+Vectors under `vectors/v0.1/encoding/` test the encoding alone ([chapter 08](../spec/08-encoding.md)), without a store. They are valid against [encoding-vector.schema.json](encoding-vector.schema.json) and have `cases` instead of `programs`, `world` and `steps`. Their level is `encoding`: both conformance levels need them. Unlike other vectors, they write bytes and identity strings literally. They use no generators.
+
+Cases are independent of each other. Each has a `name`, an `op`, `args` and one expectation:
+
+| `op` | `args` | `expect` |
+| --- | --- | --- |
+| `write` | `document` (`program` or `payload`) and `value`, its logical document. The order of members in the vector file means nothing | `result` with the canonical bytes as text (`utf8`), their number (`length`) and, for a program, its `identity` ([ENC-11]) |
+| `read` | `document` and `bytes`, exactly as submitted: `{"utf8": text}` for the UTF-8 bytes of a string, or `{"hex": digits}` for bytes that are not UTF-8 | `result` with `accepted` true and, for a program, its `identity`; or `error` `invalid` |
+| `identity` | `type` and its logical parts: `intent` (`subject`, `generation`, `sequence`, `ordinal`), `observation` (`kind`, `logical_id`) or `external_key` (`namespace`, `intent_identity`) | `result` with the identity string (`utf8`) |
+
+A `payload` is an object from field names to typed values ([ENC-23]). It is read without a record schema, so only the encoding decides. The vector file is itself JSON: a `utf8` string is decoded from the file first, and the result is the text whose UTF-8 bytes are meant.

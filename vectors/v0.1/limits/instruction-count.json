@@ -102,11 +102,11 @@
   "provenance": {
     "status": "approved",
     "spec": {
-      "version": "0.1.0",
-      "sha256": "873936e13ea11f8546f3b99ce99ae1c249aece883425745939f6359f3fb4674c"
+      "version": "0.1.1",
+      "sha256": "b72e5485d71d2d9407418b1cd45020706e7841e67e789cb34980b6609fd68699"
     },
     "author": "Claude (claude-opus-5-5), author session",
-    "notes": "Expected outcomes derived by the author from the specification alone, then derived blind in round 4, authorized by the maintainer after the task's three rounds were used. Approved against 0.1.0.",
+    "notes": "Expected outcomes derived by the author from the specification alone, then derived blind in round 4, authorized by the maintainer after the task's three rounds were used. Approved against 0.1.0. Re-pinned to 0.1.1 by reviews/2026-12-22-encoding.md: decision 0006 alters no expectation in this vector.",
     "reviews": [
       {
         "reviewer": "blind agent session r4",

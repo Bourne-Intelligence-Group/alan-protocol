@@ -1,0 +1,1237 @@
+{
+ "v0.1/encoding/derived-identities": {
+  "summary": "Identities are computed from their logical parts, including names with quotes, backslashes, HTML-sensitive characters, a line separator and a noncharacter, and identities nested inside other identities.",
+  "cases": [
+   {
+    "case": "c1",
+    "op": "identity",
+    "args": {
+     "type": "intent",
+     "subject": "alice",
+     "generation": 1,
+     "sequence": 3,
+     "ordinal": 0
+    },
+    "derive": [
+     "utf8"
+    ]
+   },
+   {
+    "case": "c2",
+    "op": "identity",
+    "args": {
+     "type": "intent",
+     "subject": "a\"\\<&\u2028\uffff",
+     "generation": 1,
+     "sequence": 9007199254740991,
+     "ordinal": 0
+    },
+    "derive": [
+     "utf8"
+    ]
+   },
+   {
+    "case": "c3",
+    "op": "identity",
+    "args": {
+     "type": "observation",
+     "kind": "input",
+     "logical_id": "order-7"
+    },
+    "derive": [
+     "utf8"
+    ]
+   },
+   {
+    "case": "c4",
+    "op": "identity",
+    "args": {
+     "type": "observation",
+     "kind": "input",
+     "logical_id": "a\"\\<&\u2028\uffff"
+    },
+    "derive": [
+     "utf8"
+    ]
+   },
+   {
+    "case": "c5",
+    "op": "identity",
+    "args": {
+     "type": "observation",
+     "kind": "adapter",
+     "logical_id": {
+      "identity_string_of_case": "c1"
+     }
+    },
+    "derive": [
+     "utf8"
+    ]
+   },
+   {
+    "case": "c6",
+    "op": "identity",
+    "args": {
+     "type": "external_key",
+     "namespace": "store-a",
+     "intent_identity": {
+      "identity_string_of_case": "c1"
+     }
+    },
+    "derive": [
+     "utf8"
+    ]
+   },
+   {
+    "case": "c7",
+    "op": "identity",
+    "args": {
+     "type": "external_key",
+     "namespace": "a\"\\<&\u2028\uffff",
+     "intent_identity": {
+      "identity_string_of_case": "c2"
+     }
+    },
+    "derive": [
+     "utf8"
+    ]
+   }
+  ]
+ },
+ "v0.1/encoding/member-order": {
+  "summary": "Payloads and a program are given as logical documents whose members are listed out of order, with names chosen so that UTF-8, UTF-16 and case-insensitive orders differ. Two payloads are also given as bytes, one in UTF-16 order and one in UTF-8 order.",
+  "cases": [
+   {
+    "case": "c1",
+    "op": "write",
+    "args": {
+     "document": "payload",
+     "value": {
+      "\ud800\udc00": {
+       "int": "0"
+      },
+      "\ufffd": {
+       "int": "1"
+      },
+      "b": {
+       "int": "2"
+      },
+      "B": {
+       "int": "3"
+      },
+      "\u00e9": {
+       "int": "4"
+      },
+      "e\u0301": {
+       "int": "5"
+      },
+      "10": {
+       "int": "6"
+      },
+      "9": {
+       "int": "7"
+      },
+      "a\u20ac": {
+       "int": "8"
+      },
+      "ab": {
+       "int": "9"
+      }
+     }
+    },
+    "derive": [
+     "utf8",
+     "length"
+    ]
+   },
+   {
+    "case": "c2",
+    "op": "write",
+    "args": {
+     "document": "program",
+     "value": {
+      "semantics": "alan-protocol/program/0.1",
+      "output": {
+       "z": {
+        "kind": "str",
+        "max_bytes": 3,
+        "allowed": [
+         "b",
+         "a",
+         "\ud800\udc00",
+         "\ufffd"
+        ]
+       },
+       "a": {
+        "kind": "int"
+       }
+      },
+      "inputs": {},
+      "effects": {},
+      "code": [
+       {
+        "op": "end",
+        "outcome": "succeeded"
+       }
+      ]
+     }
+    },
+    "derive": [
+     "utf8",
+     "length",
+     "identity"
+    ]
+   },
+   {
+    "case": "c3",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"\ud800\udc00\":{\"int\":\"1\"},\"\ufffd\":{\"int\":\"2\"}}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c4",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"\ufffd\":{\"int\":\"2\"},\"\ud800\udc00\":{\"int\":\"1\"}}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c5",
+    "op": "read",
+    "args": {
+     "document": "program",
+     "bytes": {
+      "utf8": "{\"code\":[{\"outcome\":\"succeeded\",\"op\":\"end\"}],\"effects\":{},\"inputs\":{},\"output\":{},\"semantics\":\"alan-protocol/program/0.1\"}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   }
+  ]
+ },
+ "v0.1/encoding/program-identity": {
+  "summary": "Programs are given as logical documents: the smallest one, one that differs from it only in its outcome, and one that uses every instruction, a schema with every kind, and text that JSON libraries often escape.",
+  "cases": [
+   {
+    "case": "c1",
+    "op": "write",
+    "args": {
+     "document": "program",
+     "value": {
+      "semantics": "alan-protocol/program/0.1",
+      "output": {},
+      "inputs": {},
+      "effects": {},
+      "code": [
+       {
+        "op": "end",
+        "outcome": "succeeded"
+       }
+      ]
+     }
+    },
+    "derive": [
+     "utf8",
+     "length",
+     "identity"
+    ]
+   },
+   {
+    "case": "c2",
+    "op": "write",
+    "args": {
+     "document": "program",
+     "value": {
+      "semantics": "alan-protocol/program/0.1",
+      "output": {},
+      "inputs": {},
+      "effects": {},
+      "code": [
+       {
+        "op": "end",
+        "outcome": "failed"
+       }
+      ]
+     }
+    },
+    "derive": [
+     "utf8",
+     "length",
+     "identity"
+    ]
+   },
+   {
+    "case": "c3",
+    "op": "write",
+    "args": {
+     "document": "program",
+     "value": {
+      "semantics": "alan-protocol/program/0.1",
+      "output": {
+       "done": {
+        "kind": "bool"
+       }
+      },
+      "inputs": {
+       "order": {
+        "to": {
+         "kind": "str",
+         "max_bytes": 256
+        },
+        "count": {
+         "kind": "int"
+        }
+       }
+      },
+      "effects": {
+       "mail": {
+        "capability": "smtp",
+        "input": {
+         "to": {
+          "kind": "str",
+          "max_bytes": 256
+         },
+         "body": {
+          "kind": "str",
+          "max_bytes": 65536
+         }
+        },
+        "output": {
+         "id": {
+          "kind": "str",
+          "max_bytes": 64,
+          "allowed": [
+           "b",
+           "a"
+          ]
+         }
+        }
+       }
+      },
+      "code": [
+       {
+        "op": "receive",
+        "obligation": "order",
+        "bind": {
+         "to": "to",
+         "count": "n"
+        }
+       },
+       {
+        "op": "add",
+        "dst": "n",
+        "a": {
+         "ref": "n",
+         "offset": "-9223372036854775808"
+        },
+        "b": {
+         "lit": {
+          "int": "1"
+         }
+        }
+       },
+       {
+        "op": "branch",
+        "a": {
+         "ref": "n"
+        },
+        "b": {
+         "lit": {
+          "int": "0"
+         }
+        },
+        "target": 3,
+        "otherwise": 7
+       },
+       {
+        "op": "request",
+        "effect": "mail",
+        "payload": {
+         "to": {
+          "ref": "to"
+         },
+         "body": {
+          "lit": {
+           "str": "<b>caf\u00e9</b> & \u2028"
+          }
+         }
+        },
+        "dst": "call"
+       },
+       {
+        "op": "await",
+        "effect": "mail",
+        "request": "call",
+        "bind": {
+         "valid": "ok",
+         "id": "id"
+        }
+       },
+       {
+        "op": "set",
+        "dst": "done",
+        "a": {
+         "lit": {
+          "bool": true
+         }
+        }
+       },
+       {
+        "op": "jump",
+        "target": 8
+       },
+       {
+        "op": "end",
+        "outcome": "failed"
+       },
+       {
+        "op": "end",
+        "outcome": "succeeded"
+       }
+      ]
+     }
+    },
+    "derive": [
+     "utf8",
+     "length",
+     "identity"
+    ]
+   }
+  ]
+ },
+ "v0.1/encoding/strict-documents": {
+  "summary": "One small program is read in its canonical bytes and in variations of them: added whitespace, repeated, unknown, misspelled or missing members, null, defaults written out, and other spellings of a structural integer.",
+  "cases": [
+   {
+    "case": "c1",
+    "op": "read",
+    "args": {
+     "document": "program",
+     "bytes": {
+      "utf8": "{\"code\":[{\"op\":\"end\",\"outcome\":\"succeeded\"}],\"effects\":{},\"inputs\":{},\"output\":{},\"semantics\":\"alan-protocol/program/0.1\"}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c2",
+    "op": "read",
+    "args": {
+     "document": "program",
+     "bytes": {
+      "utf8": "{\"code\":[{\"op\":\"end\",\"outcome\":\"succeeded\"}],\"effects\": {},\"inputs\":{},\"output\":{},\"semantics\":\"alan-protocol/program/0.1\"}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c3",
+    "op": "read",
+    "args": {
+     "document": "program",
+     "bytes": {
+      "utf8": "{\"code\":[{\"op\":\"end\",\"outcome\":\"succeeded\"}],\"effects\":{},\"inputs\":{},\"output\":{},\"semantics\":\"alan-protocol/program/0.1\"}\n"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c4",
+    "op": "read",
+    "args": {
+     "document": "program",
+     "bytes": {
+      "utf8": "\ufeff{\"code\":[{\"op\":\"end\",\"outcome\":\"succeeded\"}],\"effects\":{},\"inputs\":{},\"output\":{},\"semantics\":\"alan-protocol/program/0.1\"}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c5",
+    "op": "read",
+    "args": {
+     "document": "program",
+     "bytes": {
+      "utf8": "{\"code\":[{\"op\":\"end\",\"outcome\":\"succeeded\"}],\"effects\":{},\"inputs\":{},\"output\":{},\"semantics\":\"alan-protocol/program/0.1\"}{}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c6",
+    "op": "read",
+    "args": {
+     "document": "program",
+     "bytes": {
+      "utf8": "{\"code\":[{\"op\":\"end\",\"outcome\":\"succeeded\"}],\"effects\":{},\"inputs\":{},\"output\":{},\"semantics\":\"alan-protocol/program/0.1\""
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c7",
+    "op": "read",
+    "args": {
+     "document": "program",
+     "bytes": {
+      "utf8": ""
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c8",
+    "op": "read",
+    "args": {
+     "document": "program",
+     "bytes": {
+      "utf8": "{\"code\":[{\"op\":\"end\",\"outcome\":\"succeeded\"}],\"effects\":{},\"effects\":{},\"inputs\":{},\"output\":{},\"semantics\":\"alan-protocol/program/0.1\"}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c9",
+    "op": "read",
+    "args": {
+     "document": "program",
+     "bytes": {
+      "utf8": "{\"code\":[{\"op\":\"end\",\"outcome\":\"failed\",\"outcome\":\"succeeded\"}],\"effects\":{},\"inputs\":{},\"output\":{},\"semantics\":\"alan-protocol/program/0.1\"}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c10",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"a\":{\"int\":\"1\"},\"a\":{\"int\":\"2\"}}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c11",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"A\":{\"int\":\"1\"},\"a\":{\"int\":\"2\"}}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c12",
+    "op": "read",
+    "args": {
+     "document": "program",
+     "bytes": {
+      "utf8": "{\"code\":[{\"op\":\"end\",\"Outcome\":\"succeeded\"}],\"effects\":{},\"inputs\":{},\"output\":{},\"semantics\":\"alan-protocol/program/0.1\"}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c13",
+    "op": "read",
+    "args": {
+     "document": "program",
+     "bytes": {
+      "utf8": "{\"code\":[{\"op\":\"end\",\"outcome\":\"succeeded\"}],\"effects\":{},\"extra\":{},\"inputs\":{},\"output\":{},\"semantics\":\"alan-protocol/program/0.1\"}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c14",
+    "op": "read",
+    "args": {
+     "document": "program",
+     "bytes": {
+      "utf8": "{\"code\":[{\"op\":\"end\",\"outcome\":\"succeeded\"}],\"inputs\":{},\"output\":{},\"semantics\":\"alan-protocol/program/0.1\"}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c15",
+    "op": "read",
+    "args": {
+     "document": "program",
+     "bytes": {
+      "utf8": "{\"code\":[{\"op\":\"end\",\"outcome\":\"succeeded\"}],\"effects\":{},\"inputs\":null,\"output\":{},\"semantics\":\"alan-protocol/program/0.1\"}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c16",
+    "op": "read",
+    "args": {
+     "document": "program",
+     "bytes": {
+      "utf8": "{\"code\":[{\"op\":\"jump\",\"target\":0}],\"effects\":{},\"inputs\":{},\"output\":{},\"semantics\":\"alan-protocol/program/0.1\"}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c17",
+    "op": "read",
+    "args": {
+     "document": "program",
+     "bytes": {
+      "utf8": "{\"code\":[{\"op\":\"jump\",\"target\":-0}],\"effects\":{},\"inputs\":{},\"output\":{},\"semantics\":\"alan-protocol/program/0.1\"}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c18",
+    "op": "read",
+    "args": {
+     "document": "program",
+     "bytes": {
+      "utf8": "{\"code\":[{\"op\":\"jump\",\"target\":0.0}],\"effects\":{},\"inputs\":{},\"output\":{},\"semantics\":\"alan-protocol/program/0.1\"}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c19",
+    "op": "read",
+    "args": {
+     "document": "program",
+     "bytes": {
+      "utf8": "{\"code\":[{\"op\":\"jump\",\"target\":0e0}],\"effects\":{},\"inputs\":{},\"output\":{},\"semantics\":\"alan-protocol/program/0.1\"}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c20",
+    "op": "read",
+    "args": {
+     "document": "program",
+     "bytes": {
+      "utf8": "{\"code\":[{\"op\":\"jump\",\"target\":\"0\"}],\"effects\":{},\"inputs\":{},\"output\":{},\"semantics\":\"alan-protocol/program/0.1\"}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c21",
+    "op": "read",
+    "args": {
+     "document": "program",
+     "bytes": {
+      "utf8": "{\"code\":[{\"a\":{\"lit\":{\"int\":\"1\"},\"offset\":\"-1\"},\"dst\":\"x\",\"op\":\"set\"},{\"op\":\"end\",\"outcome\":\"succeeded\"}],\"effects\":{},\"inputs\":{},\"output\":{},\"semantics\":\"alan-protocol/program/0.1\"}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c22",
+    "op": "read",
+    "args": {
+     "document": "program",
+     "bytes": {
+      "utf8": "{\"code\":[{\"a\":{\"lit\":{\"int\":\"1\"}},\"dst\":\"x\",\"op\":\"set\"},{\"op\":\"end\",\"outcome\":\"succeeded\"}],\"effects\":{},\"inputs\":{},\"output\":{},\"semantics\":\"alan-protocol/program/0.1\"}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c23",
+    "op": "read",
+    "args": {
+     "document": "program",
+     "bytes": {
+      "utf8": "{\"code\":[{\"a\":{\"lit\":{\"int\":\"1\"},\"offset\":\"0\"},\"dst\":\"x\",\"op\":\"set\"},{\"op\":\"end\",\"outcome\":\"succeeded\"}],\"effects\":{},\"inputs\":{},\"output\":{},\"semantics\":\"alan-protocol/program/0.1\"}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c24",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{}}}}}}}}}}}}}}}}}}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   }
+  ]
+ },
+ "v0.1/encoding/strings": {
+  "summary": "Strings with control characters, HTML-sensitive characters, line separators, noncharacters and combining characters are written, and the same or other spellings of strings are read. Bytes that are not UTF-8 are given in hexadecimal.",
+  "cases": [
+   {
+    "case": "c1",
+    "op": "write",
+    "args": {
+     "document": "payload",
+     "value": {
+      "a": {
+       "str": "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f\u007f\u0080"
+      }
+     }
+    },
+    "derive": [
+     "utf8",
+     "length"
+    ]
+   },
+   {
+    "case": "c2",
+    "op": "write",
+    "args": {
+     "document": "payload",
+     "value": {
+      "a": {
+       "str": "\"\\/"
+      }
+     }
+    },
+    "derive": [
+     "utf8",
+     "length"
+    ]
+   },
+   {
+    "case": "c3",
+    "op": "write",
+    "args": {
+     "document": "payload",
+     "value": {
+      "a": {
+       "str": "<>&'\u2028\u2029"
+      }
+     }
+    },
+    "derive": [
+     "utf8",
+     "length"
+    ]
+   },
+   {
+    "case": "c4",
+    "op": "write",
+    "args": {
+     "document": "payload",
+     "value": {
+      "a": {
+       "str": "\ufdd0\ufdef\ufffe\uffff\ud83f\udffe\udbff\udfff"
+      }
+     }
+    },
+    "derive": [
+     "utf8",
+     "length"
+    ]
+   },
+   {
+    "case": "c5",
+    "op": "write",
+    "args": {
+     "document": "payload",
+     "value": {
+      "\uffff": {
+       "bool": true
+      },
+      "\ud83f\udfff": {
+       "bool": false
+      }
+     }
+    },
+    "derive": [
+     "utf8",
+     "length"
+    ]
+   },
+   {
+    "case": "c6",
+    "op": "write",
+    "args": {
+     "document": "payload",
+     "value": {
+      "a": {
+       "str": "\u00e9e\u0301\u212b\u00c5"
+      }
+     }
+    },
+    "derive": [
+     "utf8",
+     "length"
+    ]
+   },
+   {
+    "case": "c7",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"a\":{\"str\":\"\uffff\"}}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c8",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"a\":{\"str\":\"\\u0000\"}}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c9",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"a\":{\"str\":\"\\/\"}}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c10",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"a\":{\"str\":\"\\u003c\"}}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c11",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"a\":{\"str\":\"\\uffff\"}}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c12",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"a\":{\"str\":\"\\u001F\"}}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c13",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"a\":{\"str\":\"\\u000a\"}}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c14",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"a\":{\"str\":\"\\ud83d\\ude00\"}}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c15",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"a\":{\"str\":\"\\ud800\"}}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c16",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"a\":{\"str\":\"\\udc00\"}}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c17",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"a\":{\"str\":\"\n\"}}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c18",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "hex": "7b2261223a7b22737472223a22ff227d7d"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c19",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "hex": "7b2261223a7b22737472223a22c0af227d7d"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c20",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "hex": "7b2261223a7b22737472223a22eda080227d7d"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   }
+  ]
+ },
+ "v0.1/encoding/typed-values": {
+  "summary": "Payloads hold integers at and beyond the ends of the range, in canonical and other spellings, and values whose type member is wrong.",
+  "cases": [
+   {
+    "case": "c1",
+    "op": "write",
+    "args": {
+     "document": "payload",
+     "value": {
+      "min": {
+       "int": "-9223372036854775808"
+      },
+      "max": {
+       "int": "9223372036854775807"
+      },
+      "zero": {
+       "int": "0"
+      },
+      "minus-one": {
+       "int": "-1"
+      }
+     }
+    },
+    "derive": [
+     "utf8",
+     "length"
+    ]
+   },
+   {
+    "case": "c2",
+    "op": "write",
+    "args": {
+     "document": "payload",
+     "value": {
+      "i": {
+       "int": "5"
+      },
+      "s": {
+       "str": "5"
+      },
+      "t": {
+       "bool": true
+      },
+      "f": {
+       "bool": false
+      },
+      "e": {
+       "str": ""
+      }
+     }
+    },
+    "derive": [
+     "utf8",
+     "length"
+    ]
+   },
+   {
+    "case": "c3",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"a\":{\"int\":\"9223372036854775807\"}}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c4",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"a\":{\"int\":\"9223372036854775808\"}}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c5",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"a\":{\"int\":\"-9223372036854775808\"}}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c6",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"a\":{\"int\":\"-9223372036854775809\"}}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c7",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"a\":{\"int\":\"-0\"}}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c8",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"a\":{\"int\":\"+1\"}}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c9",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"a\":{\"int\":\"01\"}}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c10",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"a\":{\"int\":\"1.0\"}}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c11",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"a\":{\"int\":\"1e3\"}}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c12",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"a\":{\"int\":\" 1\"}}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c13",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"a\":{\"int\":\"\"}}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c14",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"a\":{\"int\":\"\u0665\"}}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c15",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"a\":{\"int\":5}}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c16",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"a\":{\"int\":null}}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c17",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"a\":null}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c18",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"a\":\"x\"}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c19",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"a\":{\"Int\":\"5\"}}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c20",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"a\":{\"float\":\"5\"}}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c21",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"a\":{\"int\":\"5\",\"str\":\"5\"}}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c22",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"a\":{}}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c23",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{\"a\":{\"bool\":\"true\"}}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   },
+   {
+    "case": "c24",
+    "op": "read",
+    "args": {
+     "document": "payload",
+     "bytes": {
+      "utf8": "{}"
+     }
+    },
+    "derive": "accepted (and identity for a program), or error"
+   }
+  ]
+ }
+}

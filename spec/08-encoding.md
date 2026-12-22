@@ -44,7 +44,7 @@ Conclusion: JCS can be the canonical form only if value integers are not JSON nu
 
 ## Value and document encoding
 
-**[ENC-10]** A protocol document is I-JSON (RFC 7493) in the canonical form of RFC 8785, with ENC-1 to ENC-9 applied on top. RFC 8785's rules on member ordering (by UTF-16 code units), whitespace and string escaping are the canonical form. A document whose bytes differ from that form is rejected ([ENC-6]).
+**[ENC-10]** A protocol document is I-JSON (RFC 7493) in the canonical form of RFC 8785, with ENC-1 to ENC-9 applied on top. RFC 8785's rules on member ordering (by UTF-16 code units), whitespace and string escaping are the canonical form. A document whose bytes differ from that form is rejected ([ENC-6]). One rule of I-JSON does not apply: I-JSON forbids Unicode noncharacters (U+FDD0 to U+FDEF, and the last two code points of each plane, such as U+FFFF) in strings and member names, and a protocol document MAY contain them, since they are scalar values ([VAL-1]). An implementation MUST accept them, and their canonical form is their UTF-8 bytes, unescaped, as for any other character outside the control range.
 
 **[ENC-16]** *Typed values.* A value ([VAL-1]) is a one-member object whose member name is its type: `{"int": D}`, `{"str": S}` or `{"bool": B}`, where D is a JSON string, S a JSON string and B `true` or `false`. The type is part of the value: `{"int": "5"}` and `{"str": "5"}` are different values, and no implementation may convert one into the other.
 

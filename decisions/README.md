@@ -9,6 +9,7 @@ Each decision records what was decided, by whom, when, and why. Normative decisi
 | [0003](0003-limits-peer-truthfulness-security.md) | Size limits (ND-5), peer truthfulness, repository security | 2026-12-21 | Decided; instruction value superseded by 0004 |
 | [0004](0004-instruction-limit.md) | Instruction limit 32,768; depth 16 kept (ND-7) | 2026-12-21 | Decided |
 | [0005](0005-approve-0.1.0.md) | Specification 0.1.0 approved | 2026-12-21 | Decided |
+| [0006](0006-noncharacters-encoding-vectors.md) | Noncharacters allowed in strings; encoding vectors | 2026-12-22 | Decided |
 
 ## Open normative decisions
 

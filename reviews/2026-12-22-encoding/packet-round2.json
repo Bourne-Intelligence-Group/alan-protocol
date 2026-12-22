@@ -1,0 +1,45 @@
+{
+ "v0.1/encoding/member-order": {
+  "summary": "Payloads and a program are given as logical documents whose members are listed out of order, with names chosen so that UTF-8, UTF-16 and case-insensitive orders differ. Two payloads are also given as bytes, one in UTF-16 order and one in UTF-8 order.",
+  "cases": [
+   {
+    "case": "c2",
+    "op": "write",
+    "args": {
+     "document": "program",
+     "value": {
+      "semantics": "alan-protocol/program/0.1",
+      "output": {
+       "z": {
+        "kind": "str",
+        "max_bytes": 4,
+        "allowed": [
+         "b",
+         "a",
+         "\ud800\udc00",
+         "\ufffd"
+        ]
+       },
+       "a": {
+        "kind": "int"
+       }
+      },
+      "inputs": {},
+      "effects": {},
+      "code": [
+       {
+        "op": "end",
+        "outcome": "succeeded"
+       }
+      ]
+     }
+    },
+    "derive": [
+     "utf8",
+     "length",
+     "identity"
+    ]
+   }
+  ]
+ }
+}

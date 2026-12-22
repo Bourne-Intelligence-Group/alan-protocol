@@ -1,0 +1,20 @@
+{
+ "reviewer_model": "claude-sonnet-5-6",
+ "vectors": {
+  "v0.1/encoding/member-order": {
+   "cases": {
+    "c2": {
+     "result": {
+      "utf8": "{\"code\":[{\"op\":\"end\",\"outcome\":\"succeeded\"}],\"effects\":{},\"inputs\":{},\"output\":{\"a\":{\"kind\":\"int\"},\"z\":{\"allowed\":[\"b\",\"a\",\"𐀀\",\"�\"],\"kind\":\"str\",\"max_bytes\":4}},\"semantics\":\"alan-protocol/program/0.1\"}",
+      "length": 206,
+      "identity": "program:enc-1:sha256:18e566090f937bc86392b7be0d24da58414145c82123c76afc04628ce85421d8"
+     }
+    }
+   },
+   "reasons": {},
+   "ambiguities": [
+    "VAL-4 calls allowed a finite set, but enc-1 states no order for its array; read as an ordinary JSON array whose submitted order is preserved (RFC 8785 does not sort arrays)."
+   ]
+  }
+ }
+}

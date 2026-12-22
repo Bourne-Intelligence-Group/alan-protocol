@@ -16,7 +16,7 @@ This repository is the protocol's only normative source. It holds the specificat
 
 ## Status
 
-**Specification 0.1.0, approved** 2026-12-21 ([decision 0005](decisions/0005-approve-0.1.0.md)). All 52 vectors are approved. The vector batch is a milestone toward conformance, not evidence of complete conformance: it covers each area of version 0.1 with selected cases, not every clause and combination.
+**Specification 0.1.1.** Version 0.1.0 was approved on 2026-12-21 ([decision 0005](decisions/0005-approve-0.1.0.md)); 0.1.1 allows Unicode noncharacters in strings and adds vectors for exact bytes and identities ([decision 0006](decisions/0006-noncharacters-encoding-vectors.md)). All 58 vectors are approved. The vector batch is a milestone toward conformance, not evidence of complete conformance: it covers each area of version 0.1 with selected cases, not every clause and combination.
 
 ## Implementations
 
