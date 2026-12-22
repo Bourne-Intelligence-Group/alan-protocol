@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/Bourne-Intelligence-Group/alan-protocol/schema/program.schema.json",
   "title": "ALAN protocol 0.1 program document (logical structure, spec 02 PROG-1 to PROG-4)",
-  "description": "The logical structure of a program document. Well-formedness rules that a schema cannot express (targets in range, declared names, bind fields) are in PROG-4. The canonical byte encoding is pending ND-1.",
+  "description": "The logical structure of a program document. Well-formedness rules that a schema cannot express (targets in range, declared names, bind fields) are in PROG-4. The canonical byte encoding is enc-1, in spec 08.",
   "type": "object",
   "additionalProperties": false,
   "required": ["semantics", "inputs", "effects", "output", "code"],

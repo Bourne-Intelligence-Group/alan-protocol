@@ -15,3 +15,4 @@ The initial batch is a milestone toward conformance. It covers part of the speci
 | `release` | Release of unknown calls and duplicates |
 | `peer` | Fencing and adoption |
 | `replay` | Replay reports and logical corruption |
+| `encoding` | Exact canonical bytes, refused spellings and identities ([format](../schema/README.md#encoding-vectors)) |

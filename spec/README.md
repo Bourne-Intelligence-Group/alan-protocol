@@ -1,6 +1,6 @@
 # ALAN protocol specification
 
-**Version 0.1.0.** Approved by the maintainer on 2026-12-21 ([decision 0005](../decisions/0005-approve-0.1.0.md)). No normative decision is open. A later change follows the rules for revisions in [chapter 00](00-conventions.md).
+**Version 0.1.1.** Version 0.1.0 was approved by the maintainer on 2026-12-21 ([decision 0005](../decisions/0005-approve-0.1.0.md)). Version 0.1.1 adds one clarification to [ENC-10], on Unicode noncharacters ([decision 0006](../decisions/0006-noncharacters-encoding-vectors.md)); stores and program documents of version 0.1 keep their labels. No normative decision is open. A later change follows the rules for revisions in [chapter 00](00-conventions.md).
 
 | Chapter | Subject |
 | --- | --- |

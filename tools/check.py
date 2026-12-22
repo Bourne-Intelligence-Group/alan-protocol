@@ -6,7 +6,8 @@
 
 Checks:
   * every clause the specification cites (e.g. [EFF-4]) is defined exactly once;
-  * every vector, with its generators expanded, satisfies schema/vector.schema.json (a JSON Schema subset is
+  * every vector, with its generators expanded, satisfies schema/vector.schema.json, or
+    schema/encoding-vector.schema.json under encoding/ (a JSON Schema subset is
     implemented below: enough for the schemas in this repository);
   * a vector's ID matches its path, and every clause it lists exists;
   * an approved vector depends on no open decision, has at least one blind
@@ -177,7 +178,8 @@ def check_vectors(defined, errors):
         except ValueError as e:
             errors.append(f"{rel}: not JSON: {e}")
             continue
-        for e in validate(schemas, schemas.docs["vector.schema.json"], v, "vector.schema.json", rel):
+        kind = "encoding-vector.schema.json" if p.parent.name == "encoding" else "vector.schema.json"
+        for e in validate(schemas, schemas.docs[kind], v, kind, rel):
             errors.append(e)
         if not isinstance(v, dict):
             continue
